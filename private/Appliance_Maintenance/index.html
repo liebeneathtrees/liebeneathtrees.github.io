@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Roper Washer and Dryer Guide: maintenance, troubleshooting and parts</title>
+<meta name="description" content="Maintenance checklists, step-by-step how-tos, troubleshooting and a parts list for a Roper direct-drive top-load washer and matching electric dryer (Whirlpool built).">
+<meta name="theme-color" content="#12475c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22#12475c%22/%3E%3Crect x=%2212%22 y=%229%22 width=%2240%22 height=%2246%22 rx=%225%22 fill=%22#f4f8fa%22/%3E%3Crect x=%2212%22 y=%229%22 width=%2240%22 height=%229%22 rx=%224%22 fill=%22#c9dbe2%22/%3E%3Ccircle cx=%2219%22 cy=%2213.5%22 r=%222%22 fill=%22#12475c%22/%3E%3Ccircle cx=%2226%22 cy=%2213.5%22 r=%222%22 fill=%22#12475c%22/%3E%3Ccircle cx=%2232%22 cy=%2236%22 r=%2213%22 fill=%22#12475c%22/%3E%3Ccircle cx=%2232%22 cy=%2236%22 r=%229.5%22 fill=%22#5fb8d8%22/%3E%3Cpath d=%22M22.5 37 Q27 32 32 37 T41.5 37 L41.5 40 A9.5 9.5 0 0 1 22.5 40 Z%22 fill=%22#ffffff%22 opacity=%22.85%22/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="beneathtrees">
+<meta property="og:title" content="Roper Washer and Dryer Guide">
+<meta property="og:description" content="Maintenance checklists, step-by-step how-tos, troubleshooting and a parts list for a Roper direct-drive top-load washer and matching electric dryer (Whirlpool built).">
+<meta property="og:url" content="https://beneathtrees.org/private/Roper_Washer_Dryer_Guide/">
+<meta property="og:image" content="https://beneathtrees.org/share-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+// Color theme first, so the page never flashes the wrong colors. Light is the default; Auto follows the device.
+var RWD_THEME_KEY = 'rwd.theme.v1';
+var rwdThemeMem = null; // used when storage is blocked
+function rwdThemePref() { if (rwdThemeMem) return rwdThemeMem; var p = 'light'; try { p = localStorage.getItem(RWD_THEME_KEY) || 'light'; } catch (e) { /* storage blocked */ } return p; }
+function rwdThemeApply() {
+  var pref = rwdThemePref();
+  var dark = pref === 'dark' || (pref === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+}
+rwdThemeApply();
+</script>
+<style>
+:root{
+  --bg:#eef3f5;--card:#ffffff;--card2:#f4f8fa;--ink:#132a33;--ink2:#2c4651;--ink3:#4a6370;
+  --acc:#12607d;--on-acc:#ffffff;--acc-pale:#dcedf3;--head:#12475c;--on-head:#ffffff;--head2:#1d5a71;--head3:#27677f;
+  --go:#2a6611;--go-pale:#e3f1dc;--warn:#7f4400;--warn-pale:#fbeed8;--bad:#a8232a;--bad-pale:#fbe3e4;
+  --line:#cbd9df;--line2:#a9bfc8;--shadow:0 1px 3px rgba(10,40,60,.08),0 4px 14px rgba(10,40,60,.07);
+  --r:12px;color-scheme:light;
+}
+html[data-theme="dark"]{
+  --bg:#0c171c;--card:#132229;--card2:#1a2d35;--ink:#e8f1f4;--ink2:#c3d4da;--ink3:#9fb4bc;
+  --acc:#7fcbe6;--on-acc:#062029;--acc-pale:#173a47;--head:#0a2a36;--on-head:#e8f1f4;--head2:#163d4c;--head3:#1f4b5c;
+  --go:#a8e28c;--go-pale:#183a2a;--warn:#ffc46e;--warn-pale:#3a2c14;--bad:#ff9d9d;--bad-pale:#3d1a22;
+  --line:#2a414b;--line2:#3c5662;--shadow:0 1px 3px rgba(0,0,0,.35),0 6px 18px rgba(0,0,0,.3);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:17px;line-height:1.55;-webkit-text-size-adjust:100%}
+.bt-skip{position:absolute;left:-9999px;top:8px;z-index:100000;padding:10px 16px;border-radius:8px;background:#12475c;color:#ffffff;font:600 15px/1.2 system-ui,sans-serif;text-decoration:none;}.bt-skip:focus{left:8px;outline:3px solid #ffbf47;outline-offset:2px;}
+#main:focus{outline:none}
+a{color:var(--acc)}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #ffbf47;outline-offset:2px}
+h1,h2,h3{line-height:1.2;margin:0 0 .5em}
+h1{font-size:1.7rem}h2{font-size:1.3rem;margin-top:1.2em}h3{font-size:1.08rem;margin-top:1em}
+p{margin:.4em 0 .8em}
+small,.muted{color:var(--ink3)}
+button{font:inherit;color:inherit;cursor:pointer}
+/* header */
+#rw-head{background:var(--head);color:var(--on-head);position:sticky;top:0;z-index:50;box-shadow:var(--shadow)}
+.rw-head-in{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:8px 14px;min-height:60px}
+.rw-brand{display:flex;align-items:center;gap:10px;background:none;border:0;color:var(--on-head);padding:4px;text-align:left}
+.rw-brand svg{width:40px;height:40px;flex:none}
+.rw-brand b{display:block;font-size:1.1rem;line-height:1.15}
+.rw-brand small{display:block;color:var(--on-head);opacity:.92;font-size:.82rem}
+.rw-tabs{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.rw-tab{background:none;border:0;color:var(--on-head);padding:8px 12px;border-radius:8px;font-weight:600}
+.rw-tab:hover{background:var(--head2)}
+.rw-tab.on{background:var(--head3)}
+.rw-acts{display:flex;gap:4px}
+.rw-ibtn{background:var(--head2);border:0;color:var(--on-head);width:40px;height:40px;border-radius:10px;font-weight:700;font-size:1.05rem}
+.rw-ibtn:hover{background:var(--head3)}
+main{max-width:1100px;margin:0 auto;padding:18px 14px 30px}
+.rw-foot{max-width:1100px;margin:0 auto;padding:16px 14px 90px;color:var(--ink3);font-size:.9rem;border-top:1px solid var(--line)}
+/* bottom bar on phones */
+#rw-bottom{display:none}
+@media (max-width:820px){
+  .rw-tabs{display:none}
+  .rw-acts{margin-left:auto}
+  #rw-bottom{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--card);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+  #rw-bottom button{flex:1;background:none;border:0;padding:6px 2px;border-radius:10px;font-size:.78rem;font-weight:600;color:var(--ink2);display:flex;flex-direction:column;align-items:center;gap:2px}
+  #rw-bottom button span{font-size:1.2rem;line-height:1}
+  #rw-bottom button.on{background:var(--acc-pale);color:var(--ink)}
+}
+/* cards and blocks */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:var(--shadow);margin:0 0 14px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.tile{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;box-shadow:var(--shadow);color:var(--ink);text-decoration:none}
+.tile:hover{border-color:var(--acc)}
+.tile b{display:block;font-size:1.05rem;color:var(--acc)}
+.tile span{color:var(--ink2);font-size:.95rem}
+.note{border-left:4px solid var(--acc);background:var(--acc-pale);padding:10px 14px;border-radius:8px;margin:10px 0}
+.note.warn{border-color:var(--warn);background:var(--warn-pale)}
+.note.bad{border-color:var(--bad);background:var(--bad-pale)}
+.tag{display:inline-block;font-size:.78rem;font-weight:700;padding:1px 8px;border-radius:99px;border:1px solid var(--line2);color:var(--ink2);background:var(--card2);white-space:nowrap;vertical-align:middle}
+.tag.w{color:var(--acc);border-color:var(--acc)}
+.tag.d{color:var(--warn);border-color:var(--warn)}
+.tag.easy{color:var(--go);border-color:var(--go)}
+.tag.mid{color:var(--warn);border-color:var(--warn)}
+.tag.pro{color:var(--bad);border-color:var(--bad)}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}
+.fbtn{background:var(--card);border:1px solid var(--line2);border-radius:99px;padding:6px 14px;font-weight:600;color:var(--ink2)}
+.fbtn[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.btn{background:var(--card);border:1px solid var(--line2);border-radius:10px;padding:7px 14px;font-weight:600;color:var(--ink)}
+.btn:hover{border-color:var(--acc)}
+/* checklists */
+.chk{list-style:none;padding:0;margin:0}
+.chk li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line)}
+.chk li:first-child{border-top:0}
+.chk input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:var(--acc)}
+.chk label{flex:1}
+.chk .tag{margin-right:6px}
+/* how-to steps */
+ol.steps{padding-left:1.4em}
+ol.steps li{margin:.35em 0}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 10px}
+/* troubleshooting */
+details.sym{background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin:0 0 10px;box-shadow:var(--shadow)}
+details.sym summary{cursor:pointer;padding:12px 16px;font-weight:700;list-style-position:inside}
+details.sym[open] summary{border-bottom:1px solid var(--line)}
+.causes{padding:4px 16px 12px}
+.cause{padding:10px 0;border-top:1px solid var(--line)}
+.cause:first-child{border-top:0}
+.cause b{display:block}
+/* tables */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{text-align:left;padding:8px 10px;border-top:1px solid var(--line);vertical-align:top}
+th{background:var(--card2);border-top:0;font-size:.85rem;color:var(--ink2)}
+td code{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700}
+.parts-cards{display:none}
+@media (max-width:640px){
+  .tbl-wrap.parts{display:none}
+  .parts-cards{display:block}
+  h1{font-size:1.45rem}
+  .card{padding:14px}
+}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;margin:0 0 10px}
+.pc code{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;font-size:1.05rem}
+.family a{display:block;padding:6px 0}
+@media print{
+  #rw-head,#rw-bottom,.rw-foot,.filters,.noprint,.bt-skip{display:none!important}
+  body{background:#fff;color:#000;font-size:12pt}
+  .card,.tile,details.sym,.pc{box-shadow:none;border-color:#999;break-inside:avoid}
+  main{padding:0}
+}
+</style>
+</head>
+<body>
+<a class="bt-skip" href="#main" onclick="event.preventDefault();var m=document.getElementById('main');if(m){m.focus();m.scrollIntoView();}">Skip to content</a>
+<header id="rw-head"><div class="rw-head-in">
+  <button type="button" class="rw-brand" onclick="nav('#/')" aria-label="Roper Washer and Dryer Guide home">
+    <svg aria-hidden="true" focusable="false" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#12475c"/><rect x="12" y="9" width="40" height="46" rx="5" fill="#f4f8fa"/><rect x="12" y="9" width="40" height="9" rx="4" fill="#c9dbe2"/><circle cx="19" cy="13.5" r="2" fill="#12475c"/><circle cx="26" cy="13.5" r="2" fill="#12475c"/><circle cx="32" cy="36" r="13" fill="#12475c"/><circle cx="32" cy="36" r="9.5" fill="#5fb8d8"/><path d="M22.5 37 Q27 32 32 37 T41.5 37 L41.5 40 A9.5 9.5 0 0 1 22.5 40 Z" fill="#ffffff" opacity=".85"/></svg>
+    <span><b>Roper Washer and Dryer Guide</b><small>Maintenance, troubleshooting and parts</small></span>
+  </button>
+  <nav class="rw-tabs" aria-label="Main">
+    <button type="button" class="rw-tab" data-v="home" onclick="nav('#/')">Home</button>
+    <button type="button" class="rw-tab" data-v="schedule" onclick="nav('#/schedule')">Schedule</button>
+    <button type="button" class="rw-tab" data-v="howto" onclick="nav('#/howto')">How-tos</button>
+    <button type="button" class="rw-tab" data-v="trouble" onclick="nav('#/trouble')">Troubleshoot</button>
+    <button type="button" class="rw-tab" data-v="parts" onclick="nav('#/parts')">Parts</button>
+  </nav>
+  <div class="rw-acts">
+    <button type="button" class="rw-ibtn" id="rw-theme" onclick="rwdThemeCycle()" title="Theme: Light" aria-label="Change theme (now Light)"><span aria-hidden="true">&#9728;</span></button>
+    <button type="button" class="rw-ibtn" onclick="nav('#/help')" title="Help and FAQ" aria-label="Help and FAQ">?</button>
+  </div>
+</div></header>
+<main id="main" tabindex="-1"></main>
+<footer class="rw-foot">Roper Washer and Dryer Guide v<span id="rw-ver"></span> · <a href="#/safety">Safety</a> · <a href="#/sources">Sources</a> · <a href="#/help">Help</a> · <a href="https://beneathtrees.org/" target="_blank" rel="noopener">beneathtrees.org</a><br>A personal maintenance guide. Not affiliated with or endorsed by Roper or Whirlpool Corporation. Part numbers come from parts retailers’ diagrams for the believed model families and should be checked against your own model tags.</footer>
+<nav id="rw-bottom" aria-label="Main">
+  <button type="button" data-v="home" onclick="nav('#/')"><span aria-hidden="true">&#8962;</span>Home</button>
+  <button type="button" data-v="schedule" onclick="nav('#/schedule')"><span aria-hidden="true">&#9745;</span>Schedule</button>
+  <button type="button" data-v="howto" onclick="nav('#/howto')"><span aria-hidden="true">&#9874;</span>How-tos</button>
+  <button type="button" data-v="trouble" onclick="nav('#/trouble')"><span aria-hidden="true">&#9888;</span>Fix</button>
+  <button type="button" data-v="parts" onclick="nav('#/parts')"><span aria-hidden="true">&#9881;</span>Parts</button>
+</nav>
+<script>
+// ═══ Roper Washer and Dryer Guide: data ═══
+var RWD = globalThis.RWD = { version: '1.0.0', built: '2026-12-05' };
+
+// The owner’s two units. Model numbers are believed from photos (5 Dec 2026); tags not yet read.
+var UNITS = {
+  w: {
+    name: 'Washer', model: 'Roper RTW4440 or RTW4640 family (believed)',
+    facts: [
+      'Top-load, Whirlpool direct-drive design (motor couples straight to the transmission; no drive belt)',
+      'Porcelain-on-steel wash basket; Heavy Duty, Super Capacity, 8 cycles, 3 speed combinations',
+      'Mechanical timer: pull the timer knob to start, push it in to stop (from the lid label)',
+      'Lid label reference SM 8525148-A'
+    ],
+    tag: 'Usually on the back of the control console or on the cabinet near the top rear; some units also show it under the lid. You will need to pull the washer out to see the back.'
+  },
+  d: {
+    name: 'Dryer', model: 'Roper RED4440 family, electric, 29 in. wide (believed)',
+    facts: [
+      'Electric, 240 volt, on a double circuit breaker',
+      'Heavy Duty, Super Capacity, 7 cycles, 4 temperatures (fabric temp, knits low, perm press medium, cotton high)',
+      'Auto Sense Dry (automatic cycles end by temperature), Timed Dry, No Heat Fluff, End of Cycle Signal',
+      'Front lint screen in the top of the cabinet'
+    ],
+    tag: 'Usually on the door frame (open the door and look around the opening) or on the back panel.'
+  }
+};
+
+// Sources, cited by key.
+var SOURCES = {
+  label: { t: 'Washer lid label (photographed by the owner, 5 Dec 2026)', u: '', n: 'Firsthand: operating steps, fire warning, installation clearances, and “Replace inlet hoses every 5 years.”' },
+  wpvent: { t: 'Whirlpool Product Help: How to check venting', u: 'https://producthelp.whirlpool.com/Laundry/Dryers/Dryer_Product_Assistance/How_to_check_venting', n: '4 in. metal duct, no foil or plastic, clean the outside venting every 1 to 2 years, hood at least 12 in. above the ground, lint screen every load.' },
+  wpodor: { t: 'Whirlpool Product Help: Removing odors from the interior of a washer', u: 'https://producthelp.whirlpool.com/Laundry/Washers/Product_Info/Washer_Cleaning_and_Care/Removing_Odors_from_the_Interior_of_a_Washer', n: 'Monthly or every 30 washes, 1 cup liquid chlorine bleach, no detergent, leave the lid open. Written for newer models with a Clean Washer cycle; adapted here for a mechanical timer.' },
+  nfpa: { t: 'NFPA fact sheet: Home fires involving clothes dryers and washing machines', u: 'https://www.energy.gov/sites/default/files/2016/06/f32/NFPA_DryerFactSheet.pdf', n: 'About 17,700 home fires a year involving dryers or washers (2006 data); failure to clean was the leading cause (29%).' },
+  kit: { t: 'Maytag/Whirlpool: Dryer maintenance kit for 29 in. models (4392065RC)', u: 'https://www.maytag.com/accessories/laundry-accessories/dryer/p.29-dryer-repair-kit.4392065rc.html', n: 'Belt, 2 drum support rollers, idler pulley, 4 tri-rings and a clip; fits many 29 in. dryers built since 1965.' },
+  spwasher: { t: 'Sears PartsDirect: Roper RTW4440XQ0 washer parts', u: 'https://www.searspartsdirect.com/model/626usghz1a-000893/roper-rtw4440xq0-washer-parts', n: 'Washer part numbers and the symptoms they fix.' },
+  fixwasher: { t: 'Fix.com: Roper RTW4440XQ0 washer', u: 'https://www.fix.com/models/washer/roper/id346434/rtw4440xq0/', n: 'Most-reported repairs: agitator dogs, motor coupling, clutch, lid switch, tub seal.' },
+  apdryer: { t: 'AppliancePartsPros: Roper RED4440VQ1 dryer parts', u: 'https://www.appliancepartspros.com/parts-for-roper-red4440vq1.html', n: 'Dryer part numbers (belt, rollers, idler, fuses, thermostats, element, motor, switch).' },
+  psdryer: { t: 'PartSelect: Roper RED4440VQ1 dryer parts', u: 'https://www.partselect.com/Models/RED4440VQ1/Parts/', n: 'Cross-check for dryer part numbers and repair videos.' }
+};
+
+// Maintenance schedule. u: w washer, d dryer, b both. h: how-to id.
+var SCHEDULE = [
+  { id: 'load', name: 'Every load', items: [
+    { u: 'd', t: 'Clean the lint screen (before or after every load).', h: 'lint', s: 'wpvent' },
+    { u: 'd', t: 'Never dry anything that has had gasoline, cooking oil or other flammable liquids on it, even after washing.', s: 'label' },
+    { u: 'w', t: 'Pick the load size that matches the clothes, and load them loosely around the agitator.', s: 'label' },
+    { u: 'w', t: 'Leave the lid open after the last load so the tub can dry out.', s: 'wpodor' }
+  ]},
+  { id: 'month', name: 'Monthly', items: [
+    { u: 'w', t: 'Run an empty clean-out wash with 1 cup of plain liquid chlorine bleach.', h: 'cleanwash', s: 'wpodor' },
+    { u: 'd', t: 'With the dryer running on heat, check outside that the vent hood flap opens and the air feels strong and warm.', h: 'vent', s: 'wpvent' },
+    { u: 'b', t: 'Look under and around both units for water, lint buildup, or anything stored against them.', s: 'nfpa' }
+  ]},
+  { id: 'six', name: 'Every 6 months', items: [
+    { u: 'd', t: 'Wash the lint screen in warm soapy water (fabric softener leaves a film you cannot see).', h: 'lint', s: 'wpvent' },
+    { u: 'd', t: 'Vacuum the lint screen slot with a long crevice tool.', h: 'lint', s: 'wpvent' },
+    { u: 'w', t: 'Check the inlet hoses for bulges, cracks, or rust or drips at the ends.', h: 'hoses', s: 'label' },
+    { u: 'b', t: 'Check that both units sit level and do not rock.', h: 'level' }
+  ]},
+  { id: 'year', name: 'Yearly', items: [
+    { u: 'd', t: 'Clean the whole vent duct, from the dryer to the outside hood (Whirlpool says every 1 to 2 years, sooner if drying slows down).', h: 'vent', s: 'wpvent' },
+    { u: 'd', t: 'Unplug the dryer, then vacuum lint from behind and under it and from inside the cabinet.', h: 'inside', s: 'nfpa' },
+    { u: 'w', t: 'Clean the filter screens where the hoses meet the washer.', h: 'screens' },
+    { u: 'w', t: 'Check that the drain hose is not kinked and is held firmly in the standpipe or tub.', h: 'hoses' }
+  ]},
+  { id: 'five', name: 'Every 5 years', items: [
+    { u: 'w', t: 'Replace both inlet hoses (the washer’s own label says every 5 years). Braided stainless hoses resist bursting better than plain rubber.', h: 'hoses', s: 'label' }
+  ]}
+];
+
+// How-tos. lvl: easy, mid (some disassembly), pro (call a pro if unsure).
+var HOWTOS = [
+  { id: 'lint', u: 'd', lvl: 'easy', time: '2 to 10 minutes', t: 'Clean the lint screen and its slot',
+    tools: 'Soft brush, dish soap, vacuum with a long crevice tool',
+    steps: [
+      'Pull the lint screen straight up out of the top of the dryer.',
+      'Roll the lint off with your fingers and throw it away. Every load.',
+      'Every 6 months: run water over the screen. If water beads up and sits on it, scrub both sides with warm soapy water and a soft brush, rinse, and let it dry completely before putting it back.',
+      'With the screen out, vacuum down into the slot as far as the crevice tool reaches.',
+      'Push the screen fully back in. Never run the dryer without it.'
+    ],
+    note: 'A clogged screen or slot makes drying slow and makes the heater run hotter.', s: ['wpvent', 'nfpa'] },
+  { id: 'vent', u: 'd', lvl: 'easy', time: '30 to 60 minutes', t: 'Clean and check the dryer vent',
+    tools: 'Dryer vent brush kit (rods that fit a drill), screwdriver or nut driver, foil tape for metal duct, vacuum',
+    steps: [
+      'Turn the dryer off and unplug it (or switch off its double breaker).',
+      'Pull the dryer out carefully so you do not crush or tear the duct.',
+      'Loosen the clamp and take the duct off the back of the dryer.',
+      'Vacuum lint out of the dryer’s exhaust outlet.',
+      'Run the brush through the duct from the inside and from the outside hood. Remove lint, nests or debris from the hood and make sure its flap swings freely.',
+      'Check the duct: it should be 4 in. rigid or semi-rigid metal, as short and straight as possible. Replace any white vinyl or thin foil duct, and anything crushed or kinked.',
+      'Reconnect with a clamp and foil tape (not screws, which catch lint). Push the dryer back without crushing the duct.',
+      'Run the dryer on high heat and check outside that the flap opens and the air is strong.'
+    ],
+    note: 'Signs the vent needs cleaning now: loads take longer than one cycle, the top of the dryer or the room gets very hot, or a burning smell. The outside hood should be at least 12 in. above the ground and clear of plants and snow.', s: ['wpvent', 'nfpa'] },
+  { id: 'inside', u: 'd', lvl: 'mid', time: '45 to 90 minutes', t: 'Vacuum inside the dryer cabinet',
+    tools: 'Putty knife, 1/4 in. nut driver, Phillips screwdriver, vacuum, flashlight, gloves',
+    steps: [
+      'Unplug the dryer. An electric dryer runs on 240 volts; turning the knob off is not enough.',
+      'Take out the lint screen and the two screws inside the lint screen slot.',
+      'Slide a putty knife under the front edge of the top, about 2 in. in from each corner, and push to release each spring clip. Lift the top and lean it back against the wall.',
+      'Remove the two screws at the top inside corners of the front panel. Lift the front panel slightly up off its lower clips, and unplug the door switch wires (note or photograph where they go).',
+      'Support the drum while you set the front panel aside.',
+      'Vacuum lint from the floor of the cabinet, around the motor and blower housing, and around the heater box at the back. Use a flashlight to check for lint packed around the motor.',
+      'While it is open, spin the drum by hand and look at the belt for cracks or a shiny flat spot. Check the idler pulley and rear rollers for wobble or noise (see the Parts page).',
+      'Reassemble in reverse order and reconnect the door switch wires exactly as before. Plug in and test.'
+    ],
+    note: 'Steps are typical for Whirlpool-built 29 in. electric dryers of this design. Check your model tag and the repair videos on the parts sites if anything looks different. Skip this one if you are not comfortable with it; the vent and lint screen matter most.', s: ['psdryer', 'apdryer', 'nfpa'] },
+  { id: 'cleanwash', u: 'w', lvl: 'easy', time: '1 hour (one wash cycle)', t: 'Monthly clean-out wash',
+    tools: '1 cup plain liquid chlorine bleach',
+    steps: [
+      'Empty the washer.',
+      'Set the load size to the largest setting and the temperature to hot.',
+      'Pull the timer knob to start the fill and let the tub fill.',
+      'Add 1 cup of plain liquid chlorine bleach to the water. Do not add detergent. Do not use thickened or splash-less bleach, which can make suds.',
+      'Let it run a full Regular cycle.',
+      'Wipe the lid, the top of the tub and under the rim with a damp cloth, then leave the lid open to dry.'
+    ],
+    note: 'Whirlpool’s directions are for newer washers with a Clean Washer cycle (1 cup bleach, monthly or every 30 washes); this adapts them to a mechanical timer. More bleach can damage the washer over time.', s: ['wpodor'] },
+  { id: 'hoses', u: 'w', lvl: 'easy', time: '20 to 30 minutes', t: 'Check or replace the inlet hoses',
+    tools: 'Two new braided stainless washer hoses (usually 4 or 5 ft, 3/4 in. hose thread), new rubber washers if not included, pliers, a bucket and towels',
+    steps: [
+      'Turn off both faucets behind the washer. Unplug the washer.',
+      'Pull the washer out far enough to reach the back.',
+      'Put a towel down. Unscrew each hose from the washer first, then from the faucet, and drain it into the bucket.',
+      'Check the new hoses have a flat rubber washer in each end. Note which faucet is hot (usually left) and which washer inlet is hot (marked H).',
+      'Screw each hose on hand-tight, then about a quarter turn more with pliers. Do not overtighten.',
+      'Turn the faucets on slowly and check every connection for drips. Run a short fill to check again.',
+      'Check the drain hose: no kinks, and its end held firmly in the standpipe so it cannot jump out.',
+      'Push the washer back without kinking the hoses, and leave a few inches behind it.',
+      'Write the date on a piece of tape on one hose.'
+    ],
+    note: 'Replace hoses that bulge, crack, or have rust at the ends right away. Turning the faucets off when you leave home for a long time also limits flooding.', s: ['label'] },
+  { id: 'screens', u: 'w', lvl: 'easy', time: '20 minutes', t: 'Clean the inlet filter screens',
+    tools: 'Needle-nose pliers, old toothbrush, bucket and towels',
+    steps: [
+      'Turn off both faucets and unplug the washer.',
+      'Unscrew the hoses from the back of the washer.',
+      'Look inside each inlet on the washer: there is a small wire or plastic screen. Pull it out gently with needle-nose pliers.',
+      'Rinse and brush off grit and scale. If a screen is torn, replace the inlet valve rather than run without it.',
+      'Push the screens back in, reconnect the hoses, turn the water on slowly and check for drips.'
+    ],
+    note: 'Clogged screens cause slow filling, or cold or hot water missing.', s: ['spwasher'] },
+  { id: 'level', u: 'b', lvl: 'easy', time: '15 minutes', t: 'Level the washer and dryer',
+    tools: 'Level, adjustable wrench or pliers, a helper',
+    steps: [
+      'Put a level on top of each unit, front to back and side to side.',
+      'Dryer: screw the front legs in or out until it is level and all four corners touch the floor.',
+      'Washer: the front legs screw in and out and have lock nuts. The rear legs on this design adjust themselves: tip the washer forward a few inches and set it back down.',
+      'Rock each unit corner to corner. It should not move.',
+      'Tighten the washer’s front lock nuts up against the cabinet so the legs cannot turn.'
+    ],
+    note: 'A washer that walks or bangs in spin is usually unlevel or overloaded on one side. See Troubleshoot if it continues.', s: ['spwasher'] },
+  { id: 'dryerkit', u: 'd', lvl: 'mid', time: '1 to 2 hours', t: 'Replace the dryer belt, rollers and idler pulley',
+    tools: 'Maintenance kit 4392065 (29 in. models), putty knife, 1/4 in. and 5/16 in. nut drivers, Phillips screwdriver, flat screwdriver, vacuum, gloves',
+    steps: [
+      'Unplug the dryer. Open the top and remove the front panel as in “Vacuum inside the dryer cabinet”.',
+      'Reach under the drum, push the idler pulley toward the motor to slacken the belt, and slip the belt off the motor shaft.',
+      'Lift the drum out the front, with the belt still on it.',
+      'Pry off the tri-ring on each rear roller, slide the old rollers off, clean the shafts, and fit the new rollers with the new tri-rings.',
+      'Replace the idler pulley and its shaft as the kit shows.',
+      'Vacuum the whole cabinet while it is empty.',
+      'Put the new belt around the drum, ribbed side against the drum, with a pencil line to keep it in place. Set the drum back on the rollers.',
+      'Thread the belt around the idler pulley and the motor pulley (the idler pushes the belt tight). Turn the drum by hand to check the belt runs straight.',
+      'Refit the front panel and door switch wires, close the top, plug in and test.'
+    ],
+    note: 'Do this when the dryer starts to squeal, thump or rumble. The kit is the Whirlpool kit for many 29 in. dryers; check that it lists your model before buying.', s: ['kit', 'apdryer', 'psdryer'] },
+  { id: 'coupling', u: 'w', lvl: 'mid', time: '1 to 2 hours', t: 'Replace the washer’s motor coupling',
+    tools: 'Coupling 285753A, flat screwdriver, 1/4 in. and 5/16 in. nut drivers, 3/8 in. socket, putty knife, towels',
+    steps: [
+      'Unplug the washer and turn off both faucets. Bail or drain out any water in the tub.',
+      'Remove the two screws holding the control console, tip the console back, and unplug the lid switch connector.',
+      'Use a flat screwdriver to release the two spring clips at the top back of the cabinet. Tip the cabinet forward and lift it off.',
+      'Pull the two clips that hold the pump to the motor, and set the pump aside with its hoses still attached.',
+      'Remove the two clips that hold the motor, and pull the motor away from the gearcase.',
+      'Remove the old coupling halves and rubber center from the motor shaft and gearcase shaft.',
+      'Fit the new coupling halves (tap them on gently), set the rubber center between them, and push the motor back into place. Refit the clips.',
+      'Refit the pump and clips, then the cabinet, the cabinet clips, the lid switch connector and the console. Test with a small load.'
+    ],
+    note: 'This is the most common repair on these washers. The coupling is designed to break first if the washer is overloaded, which protects the motor and transmission. Symptom: the motor runs or hums but the tub neither agitates nor spins. Check the parts sites’ repair videos for this exact model before starting.', s: ['fixwasher', 'spwasher'] },
+  { id: 'dogs', u: 'w', lvl: 'easy', time: '20 to 30 minutes', t: 'Replace the agitator dogs',
+    tools: 'Agitator dog set 80040, 7/16 in. socket on an extension, flat screwdriver, towel',
+    steps: [
+      'Unplug the washer and make sure the tub is empty.',
+      'Pull off the fabric softener dispenser or cap at the top of the agitator.',
+      'Remove the bolt inside with a 7/16 in. socket on an extension.',
+      'Lift the upper section of the agitator straight up and out.',
+      'Pull the cam assembly out of the top of the upper section. The dogs are the small plastic teeth around it; worn ones are rounded or broken.',
+      'Fit the new dogs (and a new cam, part 285748, if it is cracked) in the same direction as the old ones.',
+      'Reassemble and check: the upper agitator should turn freely one way by hand and lock the other way.'
+    ],
+    note: 'Symptom: the bottom of the agitator moves back and forth but the top spiral does not turn, so clothes do not roll over.', s: ['fixwasher', 'spwasher'] }
+];
+
+// Troubleshooting. Each symptom lists likely causes in rough order of how often they happen.
+// lvl: easy (anyone), mid (some disassembly), pro (call a technician if unsure).
+var TROUBLE = [
+  { u: 'w', t: 'Will not start or fill', c: [
+    { c: 'No power', k: 'Check the plug and the breaker or GFCI outlet.', lvl: 'easy' },
+    { c: 'Timer knob not pulled out', k: 'This washer starts when you pull the timer knob out and stops when you push it in (lid label).', lvl: 'easy' },
+    { c: 'Faucets off, or kinked hoses', k: 'Open both faucets fully and straighten the hoses.', lvl: 'easy' },
+    { c: 'Clogged inlet screens', k: 'Fills slowly or not at all on one temperature. <a href="#/howto/screens">Clean the screens</a>.', lvl: 'easy' },
+    { c: 'Failed water inlet valve (WPW10144820)', k: 'Screens clean, water on, still no fill on one or both sides.', lvl: 'mid' },
+    { c: 'Failed timer', k: 'Everything else checks out. A technician can test it.', lvl: 'pro' }
+  ]},
+  { u: 'w', t: 'Motor runs or hums, but no agitation and no spin', c: [
+    { c: 'Broken motor coupling (285753A)', k: 'The most common failure on these washers. You may see bits of black rubber or plastic under the washer. <a href="#/howto/coupling">How to replace it</a>.', lvl: 'mid' },
+    { c: 'Overloaded tub', k: 'Remove part of the load and try again. Overloading is what usually breaks the coupling.', lvl: 'easy' },
+    { c: 'Worn transmission or failed motor', k: 'Coupling is fine. Get a quote first; on an older washer this repair can cost more than the washer is worth.', lvl: 'pro' }
+  ]},
+  { u: 'w', t: 'The top of the agitator does not turn', c: [
+    { c: 'Worn agitator dogs (80040)', k: 'The bottom moves but the top spiral does not, and clothes do not roll over. <a href="#/howto/dogs">How to replace them</a>.', lvl: 'easy' }
+  ]},
+  { u: 'w', t: 'Agitates but will not spin', c: [
+    { c: 'Lid switch (WP8318084)', k: 'The washer will not spin with the lid open by design. If it still will not spin with the lid closed, check the lid switch and the tab under the lid that presses it.', lvl: 'mid' },
+    { c: 'Water not draining', k: 'See “Will not drain”.', lvl: 'easy' },
+    { c: 'Worn clutch (285785)', k: 'Spins slowly, or a burning smell. Clothes come out very wet.', lvl: 'mid' },
+    { c: 'Broken motor coupling', k: 'If it also stopped agitating.', lvl: 'mid' }
+  ]},
+  { u: 'w', t: 'Will not drain', c: [
+    { c: 'Kinked or blocked drain hose', k: 'Pull the washer out and check the drain hose and standpipe.', lvl: 'easy' },
+    { c: 'Sock or small item in the pump (WPW10288040)', k: 'Unplug, drain the tub by hand, take the hoses off the pump and clear it. Replace the pump if it is cracked or leaking.', lvl: 'mid' },
+    { c: 'Broken motor coupling', k: 'If it also will not agitate or spin.', lvl: 'mid' }
+  ]},
+  { u: 'w', t: 'Leaking', c: [
+    { c: 'Inlet hose connections', k: 'Check the rubber washers in the hose ends and tighten a quarter turn. Leaks behind the washer during fill.', lvl: 'easy' },
+    { c: 'Drain hose or drain overflow', k: 'Check the clamp at the pump and that the standpipe is not overflowing.', lvl: 'easy' },
+    { c: 'Too many suds', k: 'Use less detergent, or a low-sudsing detergent. Suds overflow the tub.', lvl: 'easy' },
+    { c: 'Pump seal', k: 'Water under the front during drain or spin.', lvl: 'mid' },
+    { c: 'Tub seal (W10814296 or WP8577376, confirm with your tag)', k: 'Water or oily black water under the middle of the washer. Often needs a new transmission seal too.', lvl: 'pro' }
+  ]},
+  { u: 'w', t: 'Bangs, shakes or walks during spin', c: [
+    { c: 'Load out of balance', k: 'Stop, spread the clothes evenly, and wash big single items (rugs, comforters) with a few towels.', lvl: 'easy' },
+    { c: 'Not level', k: '<a href="#/howto/level">Level the washer</a> and lock the front legs.', lvl: 'easy' },
+    { c: 'Worn suspension springs (WP63907) or tub snubber pad', k: 'Continues with balanced loads on a level floor.', lvl: 'mid' }
+  ]},
+  { u: 'w', t: 'Burning smell', c: [
+    { c: 'Overload or slipping clutch', k: 'Stop the washer, unplug it, and remove part of the load. If the smell comes back, see “Agitates but will not spin”.', lvl: 'easy' },
+    { c: 'Motor overheating', k: 'Smell of hot electrical parts. Unplug it and have it checked before using it again.', lvl: 'pro' }
+  ]},
+  { u: 'd', t: 'Will not start (no sound at all)', c: [
+    { c: 'No power', k: 'An electric dryer uses a double 240 volt breaker. Switch it fully off and then on. Check the plug is fully in.', lvl: 'easy' },
+    { c: 'Door switch (WP3406107)', k: 'The drum light does not come on, or the switch does not click when you press it.', lvl: 'mid' },
+    { c: 'Blown thermal fuse (WP3392519)', k: 'On this design the fuse stops the motor, so the dryer does nothing. A blown fuse almost always means the vent is blocked: <a href="#/howto/vent">clean the vent</a> before replacing it.', lvl: 'mid' },
+    { c: 'Failed timer, start switch or motor (279827)', k: 'Fuse and door switch test fine. A technician can test these.', lvl: 'pro' }
+  ]},
+  { u: 'd', t: 'Hums but the drum does not turn', c: [
+    { c: 'Broken belt (341241)', k: 'The drum spins very freely by hand. <a href="#/howto/dryerkit">Replace with the kit</a>.', lvl: 'mid' },
+    { c: 'Something jammed in the drum or blower', k: 'Unplug it and check for items caught at the drum seal or lint screen slot.', lvl: 'easy' },
+    { c: 'Failed motor (279827)', k: 'Belt is fine and the drum turns by hand.', lvl: 'pro' }
+  ]},
+  { u: 'd', t: 'Runs but no heat', c: [
+    { c: 'One half of the 240 volt breaker tripped', k: 'The motor can run on half the breaker while the heater cannot. Switch the breaker fully off, then on.', lvl: 'easy' },
+    { c: 'Wrong setting', k: 'Check it is not on No Heat Fluff or Fabric Temp at the cool end.', lvl: 'easy' },
+    { c: 'Thermal cut-off or high limit thermostat (279816, WP3977767)', k: 'These open if the dryer overheats. Usually caused by a blocked vent.', lvl: 'mid' },
+    { c: 'Burned out heating element (279838)', k: 'Test with a meter for continuity, or look for a break in the coil.', lvl: 'mid' },
+    { c: 'Cycling thermostat (WP3387134)', k: 'Elements and fuses test fine.', lvl: 'mid' }
+  ]},
+  { u: 'd', t: 'Takes too long to dry', c: [
+    { c: 'Lint screen or slot clogged', k: '<a href="#/howto/lint">Clean the screen and slot</a>.', lvl: 'easy' },
+    { c: 'Blocked or crushed vent', k: 'The most common cause. Check the outside flap opens and the air is strong. <a href="#/howto/vent">Clean the vent</a>.', lvl: 'easy' },
+    { c: 'Clothes too wet from the washer', k: 'If clothes come out of the washer dripping, the washer is not spinning fully (see the washer’s “Agitates but will not spin”).', lvl: 'easy' },
+    { c: 'Load too big', k: 'Dry smaller loads.', lvl: 'easy' },
+    { c: 'Heating partly failing', k: 'Some heat but weak. See “Runs but no heat”.', lvl: 'mid' }
+  ]},
+  { u: 'd', t: 'Squeals, thumps or rumbles', c: [
+    { c: 'Worn drum support rollers (349241T)', k: 'Thumping or rumbling that follows drum speed.', lvl: 'mid' },
+    { c: 'Worn idler pulley (WP691366)', k: 'High squeal, often worse at the start of a load.', lvl: 'mid' },
+    { c: 'Belt with a flat spot', k: 'Rhythmic thump. All three come in the <a href="#/howto/dryerkit">maintenance kit</a>.', lvl: 'mid' },
+    { c: 'Worn drum felt seal (W10612022) or front glides', k: 'Scraping, or lint and black marks on clothes at the front of the drum.', lvl: 'mid' },
+    { c: 'Coins, buttons or a bra wire', k: 'Rattling or scraping. Check the drum and lint slot.', lvl: 'easy' }
+  ]},
+  { u: 'd', t: 'Burning smell or very hot outside', c: [
+    { c: 'Lint near the heater or a blocked vent', k: 'Stop the dryer, unplug it, and do not use it until you have cleaned the lint screen, vent and cabinet. Failure to clean is the leading cause of dryer fires.', lvl: 'easy' },
+    { c: 'Electrical fault', k: 'Smell of hot plastic or wiring, or scorch marks at the cord or terminal block. Unplug and call a technician.', lvl: 'pro' }
+  ]},
+  { u: 'd', t: 'Automatic cycle never ends, or ends with clothes still damp', c: [
+    { c: 'Vent restriction', k: 'Auto Sense Dry ends by temperature; poor airflow throws it off. <a href="#/howto/vent">Clean the vent</a>.', lvl: 'easy' },
+    { c: 'Setting', k: 'Use the “more dry” end of Auto Sense Dry, or Timed Dry for heavy items.', lvl: 'easy' },
+    { c: 'Cycling thermostat (WP3387134) or timer', k: 'Timed Dry works but Auto does not advance.', lvl: 'pro' }
+  ]}
+];
+
+// Parts. Numbers are from parts retailers’ diagrams for the believed model families. WP is Whirlpool’s current prefix for the same part.
+var PARTS = [
+  { u: 'w', p: 'Motor coupling', n: '285753A', f: 'Motor runs, no agitation or spin', s: 'spwasher' },
+  { u: 'w', p: 'Agitator dog set (4)', n: '80040', f: 'Top of agitator does not turn', s: 'spwasher' },
+  { u: 'w', p: 'Agitator cam', n: '285748', f: 'Top of agitator does not turn (cam cracked)', s: 'spwasher' },
+  { u: 'w', p: 'Lid switch', n: 'WP8318084', f: 'Will not spin', s: 'spwasher' },
+  { u: 'w', p: 'Water inlet valve', n: 'WPW10144820', f: 'Will not fill, or leaks at the back', s: 'spwasher' },
+  { u: 'w', p: 'Drain pump', n: 'WPW10288040', f: 'Will not drain, leaks during drain', s: 'spwasher' },
+  { u: 'w', p: 'Clutch', n: '285785', f: 'Spins slowly, burning smell', s: 'spwasher' },
+  { u: 'w', p: 'Tub seal', n: 'W10814296 or WP8577376', f: 'Leaks under the middle (two numbers listed; confirm with your tag)', s: 'spwasher' },
+  { u: 'w', p: 'Suspension spring', n: 'WP63907', f: 'Bangs or vibrates in spin', s: 'spwasher' },
+  { u: 'w', p: 'Inlet hoses (pair)', n: 'Any braided stainless, 3/4 in. hose thread', f: 'Replace every 5 years', s: 'label' },
+  { u: 'd', p: 'Maintenance kit, 29 in. (belt, 2 rollers, idler)', n: '4392065', f: 'Squeals, thumps, broken belt', s: 'kit' },
+  { u: 'd', p: 'Drive belt', n: '341241', f: 'Drum does not turn', s: 'apdryer' },
+  { u: 'd', p: 'Rear drum support roller kit', n: '349241T', f: 'Thumping or rumbling', s: 'apdryer' },
+  { u: 'd', p: 'Idler pulley', n: 'WP691366', f: 'Squealing', s: 'apdryer' },
+  { u: 'd', p: 'Thermal fuse', n: 'WP3392519', f: 'Will not start (clean the vent first)', s: 'apdryer' },
+  { u: 'd', p: 'Thermal cut-off kit', n: '279816', f: 'No heat', s: 'apdryer' },
+  { u: 'd', p: 'High limit thermostat', n: 'WP3977767', f: 'No heat', s: 'apdryer' },
+  { u: 'd', p: 'Cycling thermostat', n: 'WP3387134', f: 'No heat, too hot, Auto does not end', s: 'apdryer' },
+  { u: 'd', p: 'Heating element', n: '279838', f: 'No heat', s: 'apdryer' },
+  { u: 'd', p: 'Door switch', n: 'WP3406107', f: 'Will not start, no drum light', s: 'apdryer' },
+  { u: 'd', p: 'Drive motor', n: '279827', f: 'Hums or will not run', s: 'apdryer' },
+  { u: 'd', p: 'Blower wheel', n: 'WP694089', f: 'Loud rattle, slow drying', s: 'apdryer' },
+  { u: 'd', p: 'Drum felt seal', n: 'W10612022', f: 'Scraping, lint or marks on clothes', s: 'apdryer' }
+];
+</script>
+<script>
+// ═══ Roper Washer and Dryer Guide: app ═══
+var main = document.getElementById('main');
+var UNIT_TAG = { w: '<span class="tag w">Washer</span>', d: '<span class="tag d">Dryer</span>', b: '<span class="tag">Both</span>' };
+var LVL_TAG = { easy: '<span class="tag easy">Easy</span>', mid: '<span class="tag mid">Some disassembly</span>', pro: '<span class="tag pro">Call a technician if unsure</span>' };
+var filt = { schedule: 'all', trouble: 'all', parts: 'all' };
+
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function nav(h) { if (location.hash === h) { route(); } else { location.hash = h; } }
+function srcLink(k) {
+  var s = SOURCES[k]; if (!s) return '';
+  return s.u ? '<a href="' + s.u + '" target="_blank" rel="noopener">' + esc(s.t) + ' &#8599;</a>' : esc(s.t);
+}
+function srcLine(keys) {
+  if (!keys || !keys.length) return '';
+  return '<p class="muted"><small>Sources: ' + keys.map(srcLink).join('; ') + '</small></p>';
+}
+function howto(id) { for (var i = 0; i < HOWTOS.length; i++) if (HOWTOS[i].id === id) return HOWTOS[i]; return null; }
+function filterBar(view, opts) {
+  return '<div class="filters" role="group" aria-label="Show">' + opts.map(function (o) {
+    return '<button type="button" class="fbtn" aria-pressed="' + (filt[view] === o[0]) + '" onclick="setFilt(\'' + view + '\',\'' + o[0] + '\')">' + o[1] + '</button>';
+  }).join('') + '</div>';
+}
+var UNIT_OPTS = [['all', 'Both units'], ['w', 'Washer'], ['d', 'Dryer']];
+function setFilt(view, v) { filt[view] = v; route(); }
+function show(u, f) { return f === 'all' || u === f || u === 'b'; }
+
+// ── Pages ──
+function pageHome() {
+  var h = '<h1>Roper Washer and Dryer Guide</h1>';
+  h += '<p>A maintenance guide for a Roper (Whirlpool built) direct-drive top-load washer and its matching electric dryer: what to do and when, how to do it, what to check when something goes wrong, and the parts to order.</p>';
+  h += '<div class="note warn"><b>Model numbers not yet confirmed.</b> This guide is based on the believed model families from photos. When you read the model and serial tags, compare them with the <a href="#/parts">Parts</a> page before ordering anything.</div>';
+  h += '<div class="grid">';
+  h += '<a class="tile" href="#/schedule"><b>Schedule</b><span>Checklists for every load, monthly, every 6 months, yearly and every 5 years.</span></a>';
+  h += '<a class="tile" href="#/howto"><b>How-tos</b><span>' + HOWTOS.length + ' step-by-step jobs, from the lint screen to the motor coupling.</span></a>';
+  h += '<a class="tile" href="#/trouble"><b>Troubleshoot</b><span>' + TROUBLE.length + ' symptoms with likely causes, checks and whether it is a DIY job.</span></a>';
+  h += '<a class="tile" href="#/parts"><b>Parts</b><span>' + PARTS.length + ' common parts with part numbers.</span></a>';
+  h += '<a class="tile" href="#/safety"><b>Safety</b><span>Read this before opening either unit.</span></a>';
+  h += '</div>';
+  h += '<h2>Your units</h2><div class="grid">';
+  ['w', 'd'].forEach(function (k) {
+    var u = UNITS[k];
+    h += '<div class="card"><h3 style="margin-top:0">' + UNIT_TAG[k] + ' ' + esc(u.model) + '</h3><ul>' + u.facts.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>';
+    h += '<p><b>Model tag:</b> ' + esc(u.tag) + '</p></div>';
+  });
+  h += '</div>';
+  h += '<h2>The three things that matter most</h2><ol>';
+  h += '<li><b>Clean the dryer lint screen every load and the vent every year.</b> Failure to clean is the leading cause of dryer fires (<a href="#/sources">NFPA</a>). <a href="#/howto/vent">How to clean the vent</a>.</li>';
+  h += '<li><b>Replace the washer inlet hoses every 5 years</b>, as the washer’s own label says. <a href="#/howto/hoses">How to replace them</a>.</li>';
+  h += '<li><b>Do not overload the washer.</b> On a direct-drive washer, overloading breaks the motor coupling, the most common repair.</li>';
+  h += '</ol>';
+  return h;
+}
+
+function pageSchedule() {
+  var f = filt.schedule;
+  var h = '<h1>Maintenance schedule</h1><p>Tick items off as you go. Ticks are not saved; they clear when you leave the page. Use Print for a paper copy.</p>';
+  h += filterBar('schedule', UNIT_OPTS);
+  h += '<p class="noprint"><button type="button" class="btn" onclick="window.print()">Print</button> <button type="button" class="btn" onclick="clearTicks()">Clear ticks</button></p>';
+  SCHEDULE.forEach(function (g) {
+    var items = g.items.filter(function (it) { return show(it.u, f); });
+    if (!items.length) return;
+    h += '<section class="card"><h2 style="margin-top:0">' + esc(g.name) + '</h2><ul class="chk">';
+    items.forEach(function (it, i) {
+      var id = 'c-' + g.id + '-' + i;
+      var ht = it.h ? howto(it.h) : null;
+      h += '<li><input type="checkbox" id="' + id + '"><label for="' + id + '">' + UNIT_TAG[it.u] + esc(it.t) + '</label>' + (ht ? ' <a class="noprint" href="#/howto/' + ht.id + '">How</a>' : '') + '</li>';
+    });
+    h += '</ul></section>';
+  });
+  h += '<p class="muted"><small>Intervals come from Whirlpool’s help pages, the washer’s lid label and the NFPA; see <a href="#/sources">Sources</a>. Clean the vent sooner if drying slows down.</small></p>';
+  return h;
+}
+function clearTicks() { var b = main.querySelectorAll('.chk input'); for (var i = 0; i < b.length; i++) b[i].checked = false; }
+
+function pageHowtos() {
+  var h = '<h1>How-tos</h1><p>Unplug the unit first for anything beyond the lint screen. For the washer, also turn off both faucets. See <a href="#/safety">Safety</a>.</p><div class="grid">';
+  HOWTOS.forEach(function (x) {
+    h += '<a class="tile" href="#/howto/' + x.id + '"><b>' + esc(x.t) + '</b><span>' + UNIT_TAG[x.u] + ' ' + LVL_TAG[x.lvl] + ' ' + esc(x.time) + '</span></a>';
+  });
+  return h + '</div>';
+}
+
+function pageHowto(id) {
+  var x = howto(id);
+  if (!x) return '<h1>Not found</h1><p><a href="#/howto">All how-tos</a></p>';
+  var h = '<p class="noprint"><a href="#/howto">&#8592; All how-tos</a></p><h1>' + esc(x.t) + '</h1>';
+  h += '<div class="meta">' + UNIT_TAG[x.u] + LVL_TAG[x.lvl] + '<span class="tag">' + esc(x.time) + '</span></div>';
+  h += '<div class="card"><p><b>You need:</b> ' + esc(x.tools) + '</p><ol class="steps">' + x.steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol></div>';
+  if (x.note) h += '<div class="note">' + esc(x.note) + '</div>';
+  h += srcLine(x.s);
+  h += '<p class="noprint"><button type="button" class="btn" onclick="window.print()">Print</button></p>';
+  return h;
+}
+
+function pageTrouble() {
+  var f = filt.trouble;
+  var h = '<h1>Troubleshoot</h1><p>Open a symptom to see likely causes, most common first. <span class="tag easy">Easy</span> means no tools or simple checks; <span class="tag mid">Some disassembly</span> means unplugging and opening panels; <span class="tag pro">Call a technician if unsure</span> means electrical testing or major parts.</p>';
+  h += filterBar('trouble', UNIT_OPTS);
+  TROUBLE.forEach(function (s) {
+    if (!show(s.u, f)) return;
+    h += '<details class="sym"><summary>' + UNIT_TAG[s.u] + ' ' + esc(s.t) + '</summary><div class="causes">';
+    s.c.forEach(function (c) { h += '<div class="cause"><b>' + esc(c.c) + ' ' + LVL_TAG[c.lvl] + '</b>' + c.k + '</div>'; });
+    h += '</div></details>';
+  });
+  h += srcLine(['fixwasher', 'spwasher', 'apdryer', 'wpvent', 'label']);
+  return h;
+}
+
+function pageParts() {
+  var f = filt.parts;
+  var rows = PARTS.filter(function (p) { return show(p.u, f); });
+  var h = '<h1>Parts</h1>';
+  h += '<div class="note warn"><b>Confirm with your model tag before ordering.</b> These numbers come from parts diagrams for the Roper RTW4440 washer and RED4440 dryer. Enter your full model number on a parts site to check each one. A <code>WP</code> prefix is Whirlpool’s current number for the same part.</div>';
+  h += filterBar('parts', UNIT_OPTS);
+  h += '<div class="tbl-wrap parts"><table><thead><tr><th>Unit</th><th>Part</th><th>Part number</th><th>Fixes</th><th>Source</th></tr></thead><tbody>';
+  rows.forEach(function (p) { h += '<tr><td>' + UNIT_TAG[p.u] + '</td><td>' + esc(p.p) + '</td><td><code>' + esc(p.n) + '</code></td><td>' + esc(p.f) + '</td><td>' + srcLink(p.s) + '</td></tr>'; });
+  h += '</tbody></table></div><div class="parts-cards">';
+  rows.forEach(function (p) { h += '<div class="pc">' + UNIT_TAG[p.u] + ' <b>' + esc(p.p) + '</b><br><code>' + esc(p.n) + '</code><br><small>' + esc(p.f) + '</small><br><small>' + srcLink(p.s) + '</small></div>'; });
+  h += '</div>';
+  return h;
+}
+
+function pageSafety() {
+  var h = '<h1>Safety</h1>';
+  h += '<div class="note bad"><b>Unplug before you open anything.</b> The electric dryer runs on 240 volts, and parts inside can be live with the knob turned off. Unplug it or switch off its double breaker. Unplug the washer and turn off both faucets before working on it.</div>';
+  h += '<ul>';
+  h += '<li><b>Dryer fire risk.</b> About 17,700 U.S. home fires a year involved dryers or washers (2006 data); failure to clean was the leading cause, at 29% (NFPA). Clean the lint screen every load and the vent every year.</li>';
+  h += '<li><b>Vent duct:</b> 4 in. rigid or semi-rigid metal only. White vinyl and thin foil duct can crush, trap lint and burn (Whirlpool).</li>';
+  h += '<li><b>Never dry anything that has had gasoline, oil (including cooking oil) or other flammable liquids on it</b>, even after washing (washer label).</li>';
+  h += '<li><b>Stop and unplug</b> if you smell burning, see smoke, or the dryer’s top or the room gets unusually hot. Do not use it again until it has been cleaned or checked.</li>';
+  h += '<li><b>Sharp edges:</b> wear gloves inside both cabinets; sheet metal edges cut easily.</li>';
+  h += '<li><b>Water and electricity:</b> mop up leaks before working near the washer’s plug or outlet. The washer outlet should be a grounded (three-prong) outlet.</li>';
+  h += '<li><b>Installation clearances</b> from the washer label, for a closet or recess: 4 in. behind, 0 in. at the sides, 19 in. above to a shelf.</li>';
+  h += '</ul>';
+  h += '<p>This guide does not say any repair is safe for you to do. The level tags are a rough guide; if you are not sure, call a technician.</p>';
+  h += srcLine(['nfpa', 'wpvent', 'label']);
+  return h;
+}
+
+function pageHelp() {
+  var h = '<h1>Help and FAQ</h1>';
+  h += '<h2>How do I use this guide?</h2><p>Start with <a href="#/schedule">Schedule</a> for routine care. Each item links to a <a href="#/howto">how-to</a>. When something goes wrong, open <a href="#/trouble">Troubleshoot</a>, find the symptom, and work down the list of causes. <a href="#/parts">Parts</a> lists the part numbers to search for.</p>';
+  h += '<h2>Which models is this for?</h2><p>A Roper washer believed to be the RTW4440 or RTW4640 family (Whirlpool direct drive) and a Roper electric dryer believed to be the RED4440 family. The model tags had not been read when this guide was written (5 Dec 2026). When they are, the part numbers will be checked and this guide updated.</p>';
+  h += '<h2>Where is my data stored?</h2><p>Only your theme choice (light, dark or auto) is saved, in this browser’s storage under the key <code>rwd.theme.v1</code>. Checklist ticks are not saved. There is nothing to back up.</p>';
+  h += '<h2>Can I print it?</h2><p>Yes. Use the Print button on the Schedule page or any how-to, or your browser’s print command on any page. The header and menus are left off the printout.</p>';
+  h += '<h2>Keyboard</h2><p>Every button and link works with Tab and Enter. Troubleshooting symptoms open with Enter or Space. The first Tab on a page shows a “Skip to content” link.</p>';
+  h += '<h2>Is this official?</h2><p>No. It is a personal guide, not affiliated with or endorsed by Roper or Whirlpool Corporation. Facts come from the <a href="#/sources">sources</a> listed.</p>';
+  h += '<h2>More from beneathtrees.org</h2><nav class="family" aria-label="More guides from beneathtrees.org">';
+  h += '<a href="https://beneathtrees.org/private/" target="_blank" rel="noopener">Other private guides &#8599;</a>';
+  h += '<a href="https://beneathtrees.org/" target="_blank" rel="noopener">All guides at beneathtrees.org &#8599;</a></nav>';
+  h += '<p class="muted"><small>Version ' + RWD.version + ', built ' + RWD.built + '.</small></p>';
+  return h;
+}
+
+function pageSources() {
+  var h = '<h1>Sources</h1><p>Every fact in this guide comes from one of these. Steps marked as adapted or typical are noted on their page.</p><div class="card"><ul>';
+  Object.keys(SOURCES).forEach(function (k) { var s = SOURCES[k]; h += '<li style="margin:.5em 0">' + srcLink(k) + '<br><small>' + esc(s.n) + '</small></li>'; });
+  return h + '</ul></div>';
+}
+
+// ── Router ──
+var VIEWS = { '': ['home', pageHome], 'schedule': ['schedule', pageSchedule], 'howto': ['howto', pageHowtos], 'trouble': ['trouble', pageTrouble], 'parts': ['parts', pageParts], 'safety': ['home', pageSafety], 'help': ['', pageHelp], 'sources': ['', pageSources] };
+var TITLES = { '': '', 'schedule': 'Schedule', 'howto': 'How-tos', 'trouble': 'Troubleshoot', 'parts': 'Parts', 'safety': 'Safety', 'help': 'Help', 'sources': 'Sources' };
+var lastPath = null;
+function route() {
+  var parts = location.hash.replace(/^#\/?/, '').split('/');
+  var key = parts[0] || '', html, tab, title;
+  if (key === 'howto' && parts[1]) { html = pageHowto(parts[1]); tab = 'howto'; var x = howto(parts[1]); title = x ? x.t : 'How-tos'; }
+  else { var v = VIEWS[key] || VIEWS['']; html = v[1](); tab = v[0]; title = TITLES[key] || ''; }
+  main.innerHTML = html;
+  document.title = 'Roper Washer and Dryer Guide' + (title ? ': ' + title : ': maintenance, troubleshooting and parts');
+  var b = document.querySelectorAll('.rw-tab, #rw-bottom button');
+  for (var i = 0; i < b.length; i++) {
+    var on = b[i].getAttribute('data-v') === tab;
+    b[i].classList.toggle('on', on);
+    if (on) b[i].setAttribute('aria-current', 'page'); else b[i].removeAttribute('aria-current');
+  }
+  var path = location.hash;
+  if (path !== lastPath) { window.scrollTo(0, 0); lastPath = path; }
+}
+
+// ── Theme ──
+var THEME_ORDER = ['light', 'dark', 'auto'], THEME_NAME = { light: 'Light', dark: 'Dark', auto: 'Auto' }, THEME_ICON = { light: '&#9728;', dark: '&#9790;', auto: '&#9680;' };
+function rwdThemeShow() {
+  var p = rwdThemePref(), b = document.getElementById('rw-theme');
+  if (!b) return;
+  b.innerHTML = '<span aria-hidden="true">' + THEME_ICON[p] + '</span>';
+  b.title = 'Theme: ' + THEME_NAME[p];
+  b.setAttribute('aria-label', 'Change theme (now ' + THEME_NAME[p] + ')');
+}
+function rwdThemeCycle() {
+  var p = rwdThemePref(), n = THEME_ORDER[(THEME_ORDER.indexOf(p) + 1) % 3];
+  rwdThemeMem = n;
+  try { localStorage.setItem(RWD_THEME_KEY, n); } catch (e) { /* storage blocked: theme lasts this visit only */ }
+  rwdThemeApply(); rwdThemeShow();
+}
+if (window.matchMedia) { try { window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () { rwdThemeApply(); }); } catch (e) { /* old browser */ } }
+
+document.getElementById('rw-ver').textContent = RWD.version;
+window.addEventListener('hashchange', route);
+rwdThemeShow();
+route();
+</script>
+</body>
+</html>
