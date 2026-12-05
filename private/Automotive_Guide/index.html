@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Garage Guide: care and repair notes for a 2003 Tacoma, 2013 Kia Soul and 2009 Pontiac Vibe</title>
+<meta name="description" content="A personal garage guide for three vehicles: checked specs, part numbers, fluids and torque values, how-to jobs with videos, general car care, and a service log saved in your browser.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1d242d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22#1d242d%22/%3E%3Cpath d=%22M8 44 L12 33 C13 30 15 29 18 29 L46 29 C49 29 51 30 52 33 L56 44 L56 50 L8 50 Z%22 fill=%22#f2a33a%22/%3E%3Cpath d=%22M17 31 L21 22 C22 20 23 19 26 19 L38 19 C41 19 42 20 43 22 L47 31 Z%22 fill=%22#f2a33a%22/%3E%3Cpath d=%22M22 30 L25 23 L31 23 L31 30 Z M34 30 L34 23 L39 23 L42 30 Z%22 fill=%22#1d242d%22/%3E%3Ccircle cx=%2218%22 cy=%2250%22 r=%226%22 fill=%22#1d242d%22/%3E%3Ccircle cx=%2218%22 cy=%2250%22 r=%223.2%22 fill=%22#c9d2dc%22/%3E%3Ccircle cx=%2246%22 cy=%2250%22 r=%226%22 fill=%22#1d242d%22/%3E%3Ccircle cx=%2246%22 cy=%2250%22 r=%223.2%22 fill=%22#c9d2dc%22/%3E%3Cg transform=%22rotate%28-40 32 39%29%22%3E%3Crect x=%2229.5%22 y=%2233%22 width=%225%22 height=%2218%22 rx=%222%22 fill=%22#eef2f6%22/%3E%3Cpath d=%22M26 28 a6 6 0 1 0 12 0 l-3 0 l0 3 l-6 0 l0 -3 Z%22 fill=%22#eef2f6%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="beneathtrees">
+<meta property="og:title" content="Garage Guide">
+<meta property="og:description" content="A personal garage guide for three vehicles: checked specs, part numbers, fluids and torque values, how-to jobs with videos, general car care, and a service log saved in your browser.">
+<meta property="og:url" content="https://beneathtrees.org/private/Garage_Guide/">
+<meta property="og:image" content="https://beneathtrees.org/share-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script data-file="js/theme-early.js">
+// Color theme first, so the page never flashes the wrong colors. Auto (follow the device) is the default.
+var GG_THEME_KEY = 'gg.theme.v1';
+function ggThemePref() { var p = 'auto'; try { p = localStorage.getItem(GG_THEME_KEY) || 'auto'; } catch (e) { /* storage blocked */ } return p; }
+function ggThemeApply() {
+  var pref = ggThemePref();
+  var dark = pref === 'dark' || (pref === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+}
+ggThemeApply();
+</script>
+<style data-file="css/app.css">
+/* Garage Guide: shop-floor slate with an amber accent. Text pairs meet 4.5:1 in both themes. */
+:root,html[data-theme="light"]{
+  --bg:#f3f1ec;--bg2:#e9e5dc;--card:#ffffff;--card2:#f7f5f0;--ink:#1b1f24;--ink2:#333b45;--ink3:#4f5965;
+  --acc:#9a4f00;--on-acc:#ffffff;--acc-pale:#fbecd6;--go:#2a6611;--go-pale:#e3f1dc;--warn:#844600;--warn-pale:#fbeed8;--bad:#ad2229;--bad-pale:#fbe3e4;
+  --line:#d9d3c7;--line2:#bfb7a8;--shadow:0 1px 3px rgba(40,30,10,.08),0 4px 14px rgba(40,30,10,.06);
+  --r:12px;--head-h:62px;--f-body:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--f-head:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;
+  color-scheme:light;
+}
+html[data-theme="dark"]{
+  --bg:#12161b;--bg2:#1a2028;--card:#1d242d;--card2:#252e39;--ink:#eef2f6;--ink2:#c9d2dc;--ink3:#a9b4c0;
+  --acc:#f2a33a;--on-acc:#1a1205;--acc-pale:#3a2c16;--go:#8fd48a;--go-pale:#1d3522;--warn:#ffc46e;--warn-pale:#3a2c14;--bad:#ff9d9d;--bad-pale:#3d1a22;
+  --line:#2f3946;--line2:#435163;--shadow:0 1px 3px rgba(0,0,0,.35),0 6px 18px rgba(0,0,0,.3);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.55;-webkit-text-size-adjust:100%}
+a{color:var(--acc)}
+h1,h2,h3,h4{font-family:var(--f-head);color:var(--ink);line-height:1.2;margin:0 0 .5em;font-weight:700}
+h1{font-size:clamp(1.6rem,4vw,2.2rem)}h2{font-size:1.35rem}h3{font-size:1.1rem}
+p{margin:0 0 .8em}
+ul,ol{margin:0 0 .8em;padding-left:1.4em}
+li{margin:0 0 .35em}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{background:var(--card2);border:1px solid var(--line2);border-radius:8px;padding:8px 10px;min-height:42px;max-width:100%;width:100%}
+textarea{min-height:84px;resize:vertical}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.bt-skip{position:absolute;left:-9999px;top:8px;z-index:100000;padding:10px 16px;border-radius:8px;background:#12161b;color:#ffffff;font:600 15px/1.2 system-ui,sans-serif;text-decoration:none;}.bt-skip:focus{left:8px;outline:3px solid #ffbf47;outline-offset:2px;}#main:focus{outline:none}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em;background:var(--card2);border:1px solid var(--line);border-radius:5px;padding:1px 5px;overflow-wrap:anywhere}
+
+/* header */
+#gg-head{position:sticky;top:0;z-index:50;background:var(--card);border-bottom:1px solid var(--line);box-shadow:var(--shadow)}
+.gg-head-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:0 16px;height:var(--head-h)}
+.gg-brand{display:flex;align-items:center;gap:10px;color:var(--ink);flex-shrink:0;cursor:pointer;background:none;border:0;padding:0;text-align:left}
+.gg-brand svg{width:40px;height:40px}
+.gg-brand b{font-family:var(--f-head);font-size:1.2rem;display:block;line-height:1.1}
+.gg-brand small{display:block;font-size:.72rem;color:var(--ink3);letter-spacing:.06em;text-transform:uppercase}
+.gg-tabs{display:flex;gap:2px;margin-left:auto}
+.gg-tab{background:none;border:0;padding:9px 12px;border-radius:9px;cursor:pointer;font-weight:600;color:var(--ink2);font-size:.95rem}
+.gg-tab:hover{background:var(--acc-pale);color:var(--ink)}
+.gg-tab.on{background:var(--acc-pale);color:var(--ink);box-shadow:inset 0 -3px 0 var(--acc)}
+.gg-acts{display:flex;gap:6px}
+.gg-ibtn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line2);background:var(--card2);cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;color:var(--ink)}
+.gg-ibtn:hover{border-color:var(--acc)}
+
+/* bottom bar + More sheet (phones) */
+#gg-bottom{display:none}
+.gg-sheet-wrap{position:fixed;inset:0;background:rgba(5,8,12,.6);z-index:80;display:none;align-items:flex-end}
+.gg-sheet-wrap.open{display:flex}
+.gg-sheet{background:var(--card);width:100%;border-radius:18px 18px 0 0;padding:10px 12px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -6px 30px rgba(0,0,0,.4);max-height:85vh;overflow:auto}
+.gg-sheet-grab{width:42px;height:5px;border-radius:3px;background:var(--line2);margin:2px auto 10px}
+.gg-sheet button{display:flex;align-items:center;gap:12px;width:100%;padding:13px 10px;border:0;background:none;border-radius:10px;font-size:1rem;text-align:left;cursor:pointer;color:var(--ink)}
+.gg-sheet button:hover{background:var(--acc-pale)}
+@media (max-width:980px){
+  .gg-tabs{display:none}.gg-acts{margin-left:auto}
+  #gg-bottom{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--card);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+  #gg-bottom button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 2px;font-size:.76rem;color:var(--ink2);border-radius:10px;cursor:pointer;min-height:52px}
+  #gg-bottom button span{font-size:1.25rem;line-height:1.2}
+  #gg-bottom button.on{color:var(--ink);background:var(--acc-pale);font-weight:700}
+  main{padding-bottom:90px!important}
+  .gg-foot{padding-bottom:96px!important}
+}
+@media (max-width:420px){.gg-brand small{display:none}.gg-brand b{font-size:1.06rem}}
+
+/* layout */
+main{max-width:1180px;margin:0 auto;padding:20px 16px 50px;min-height:60vh}
+.view{animation:ggIn .18s ease}
+@keyframes ggIn{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.view{animation:none}}
+.gg-lead{font-size:1.06rem;color:var(--ink2);max-width:72ch}
+.gg-note{font-size:.9rem;color:var(--ink3)}
+.gg-sec{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin:0 0 16px;box-shadow:var(--shadow);min-width:0}
+.gg-sec{scroll-margin-top:calc(var(--head-h) + 12px)}
+.gg-sec>h2:first-child,.gg-sec>h3:first-child{margin-top:0}
+.gg-grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.gg-grid2>*{min-width:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;min-height:44px;border-radius:10px;border:1px solid var(--line2);background:var(--card2);cursor:pointer;font-weight:700;font-size:.95rem;text-decoration:none;color:var(--ink)}
+.btn:hover{border-color:var(--acc)}
+.btn-primary{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.btn-s{padding:5px 11px;min-height:36px;font-size:.88rem}
+.gg-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.gg-crumb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.92rem;color:var(--ink3);margin:0 0 12px}
+.gg-crumb a{font-weight:600;padding:6px 2px}
+.gg-callout{border-left:5px solid var(--acc);background:var(--acc-pale);padding:12px 14px;border-radius:var(--r);margin:12px 0;color:var(--ink)}
+.gg-callout.warn{border-left-color:var(--warn);background:var(--warn-pale)}
+.gg-callout.ok{border-left-color:var(--go);background:var(--go-pale)}
+.gg-callout.bad{border-left-color:var(--bad);background:var(--bad-pale)}
+.gg-callout>b:first-child{display:block;margin-bottom:2px}
+.gg-callout p:last-child,.gg-callout ul:last-child{margin-bottom:0}
+.gg-pill{display:inline-block;font-size:.78rem;font-weight:700;padding:2px 9px;border-radius:99px;background:var(--acc-pale);color:var(--ink);border:1px solid var(--line2);white-space:nowrap}
+.gg-eyebrow{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);font-weight:700;margin-bottom:6px}
+
+/* hero */
+.gg-hero{border-radius:16px;border:1px solid var(--line2);background:linear-gradient(135deg,var(--card2),var(--card));padding:26px 24px;margin-bottom:18px}
+
+/* tiles */
+.gg-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px;margin:0 0 16px}
+.gg-tile{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);text-align:left;box-shadow:var(--shadow);width:100%;color:var(--ink);text-decoration:none}
+.gg-tile:hover{border-color:var(--acc)}
+.gg-tile>.ic{font-size:1.5rem;width:46px;height:46px;flex:0 0 46px;display:flex;align-items:center;justify-content:center;border-radius:12px;background:var(--acc-pale)}
+.gg-tile b{display:block;font-family:var(--f-head)}
+.gg-tile small{color:var(--ink3);display:block}
+
+/* tables */
+.gg-tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;margin:0 0 10px}
+table.gg-t{border-collapse:collapse;width:100%;font-size:.94rem}
+.gg-t th,.gg-t td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.gg-t th{background:var(--card2);font-weight:700;color:var(--ink2)}
+.gg-t tr:last-child td{border-bottom:0}
+.gg-t td.src{font-size:.85rem;white-space:nowrap}
+.gg-mk{display:inline-block;min-width:1.4em;font-weight:700}
+.gg-mk.ok{color:var(--go)}.gg-mk.note{color:var(--warn)}.gg-mk.warn{color:var(--bad)}
+@media (max-width:640px){
+  table.gg-stack thead{display:none}
+  table.gg-stack,table.gg-stack tbody,table.gg-stack tr,table.gg-stack td{display:block;width:100%}
+  table.gg-stack tr{border-bottom:1px solid var(--line);padding:6px 0}
+  table.gg-stack tr:last-child{border-bottom:0}
+  table.gg-stack td{border:0;padding:3px 12px}
+  table.gg-stack td::before{content:attr(data-label);display:block;font-size:.76rem;font-weight:700;color:var(--ink3);text-transform:uppercase;letter-spacing:.04em}
+  table.gg-stack td:first-child{font-weight:700}
+  table.gg-stack td.src{white-space:normal}
+}
+
+/* steps, videos, sources */
+.gg-steps{margin:0;padding-left:1.5em}
+.gg-steps li{margin:0 0 .6em}
+.gg-vids{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px}
+.gg-vids a{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);background:var(--card2);height:100%}
+.gg-vids a:hover{border-color:var(--acc)}
+.gg-vids .pl{flex:0 0 auto;width:34px;height:24px;border-radius:6px;background:var(--bad);color:#ffffff;display:flex;align-items:center;justify-content:center;font-size:.8rem}
+html[data-theme="dark"] .gg-vids .pl{background:#b3262d}
+.gg-vids small{display:block;color:var(--ink3)}
+.gg-src li{margin:0 0 10px}
+.gg-src small{color:var(--ink3)}
+.gg-faq details{border:1px solid var(--line);border-radius:10px;padding:0 14px;margin:0 0 8px;background:var(--card2)}
+.gg-faq summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px}
+.gg-faq details[open] summary{border-bottom:1px solid var(--line);margin-bottom:8px}
+.gg-fam{list-style:none;padding:0;margin:8px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:8px}
+.gg-fam a{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);background:var(--card2)}
+.gg-fam a:hover{border-color:var(--acc)}
+.gg-fam small{display:block;color:var(--ink3)}
+.gg-chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.gg-chip{border:1px solid var(--line2);background:var(--card2);border-radius:99px;padding:8px 14px;min-height:40px;cursor:pointer;font-weight:600;font-size:.92rem;color:var(--ink)}
+.gg-chip:hover{border-color:var(--acc)}
+.gg-chip[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+
+/* service log */
+.gg-form{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:10px 14px;align-items:end}
+.gg-form label{display:flex;flex-direction:column;gap:4px;font-size:.88rem;font-weight:600;color:var(--ink2);min-width:0}
+.gg-form label.wide{grid-column:1/-1}
+.gg-entries{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.gg-entries>li{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0}
+.gg-entries .hd{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+.gg-entries .meta{font-size:.88rem;color:var(--ink3)}
+.gg-entries p{margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.gg-stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:10px;margin:0 0 12px}
+.gg-stat{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.gg-stat small{display:block;color:var(--ink3);font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.gg-stat b{display:block;font-size:1.15rem}
+.gg-foot{max-width:1180px;margin:0 auto;padding:18px 16px 30px;font-size:.88rem;color:var(--ink3);text-align:center}
+.gg-foot a{color:var(--acc)}
+#gg-toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:10px;z-index:99;font-size:.92rem;display:none}
+@media print{#gg-head,#gg-bottom,.gg-foot,.gg-noprint{display:none!important}body{background:#fff!important;color:#000}.gg-sec{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<a class="bt-skip" href="#main" onclick="event.preventDefault();var m=document.getElementById('main');if(m){m.focus();m.scrollIntoView();}">Skip to content</a>
+<header id="gg-head"><div class="gg-head-in">
+  <button type="button" class="gg-brand" onclick="nav('#/')" aria-label="Garage Guide home">
+    <svg aria-hidden="true" focusable="false" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#1d242d"/><path d="M8 44 L12 33 C13 30 15 29 18 29 L46 29 C49 29 51 30 52 33 L56 44 L56 50 L8 50 Z" fill="#f2a33a"/><path d="M17 31 L21 22 C22 20 23 19 26 19 L38 19 C41 19 42 20 43 22 L47 31 Z" fill="#f2a33a"/><path d="M22 30 L25 23 L31 23 L31 30 Z M34 30 L34 23 L39 23 L42 30 Z" fill="#1d242d"/><circle cx="18" cy="50" r="6" fill="#1d242d"/><circle cx="18" cy="50" r="3.2" fill="#c9d2dc"/><circle cx="46" cy="50" r="6" fill="#1d242d"/><circle cx="46" cy="50" r="3.2" fill="#c9d2dc"/><g transform="rotate(-40 32 39)"><rect x="29.5" y="33" width="5" height="18" rx="2" fill="#eef2f6"/><path d="M26 28 a6 6 0 1 0 12 0 l-3 0 l0 3 l-6 0 l0 -3 Z" fill="#eef2f6"/></g></svg>
+    <span><b>Garage Guide</b><small>Tacoma · Soul · Vibe</small></span>
+  </button>
+  <nav class="gg-tabs" aria-label="Main">
+    <button type="button" class="gg-tab" data-v="home" onclick="nav('#/')">Home</button>
+    <button type="button" class="gg-tab" data-v="tacoma" onclick="nav('#/tacoma')">Tacoma</button>
+    <button type="button" class="gg-tab" data-v="soul" onclick="nav('#/soul')">Soul</button>
+    <button type="button" class="gg-tab" data-v="vibe" onclick="nav('#/vibe')">Vibe</button>
+    <button type="button" class="gg-tab" data-v="jobs" onclick="nav('#/jobs')">Jobs</button>
+    <button type="button" class="gg-tab" data-v="care" onclick="nav('#/care')">Care</button>
+    <button type="button" class="gg-tab" data-v="log" onclick="nav('#/log')">Service log</button>
+    <button type="button" class="gg-tab" data-v="library" onclick="nav('#/library')">Library</button>
+  </nav>
+  <div class="gg-acts">
+    <button type="button" class="gg-ibtn" onclick="ggThemeCycle()" title="Theme: Auto, Light or Dark" aria-label="Change theme"><span class="gg-theme-i">🖥️</span></button>
+    <button type="button" class="gg-ibtn" onclick="nav('#/help')" title="Help and FAQ" aria-label="Help and FAQ">?</button>
+  </div>
+</div></header>
+<main id="main" tabindex="-1"></main>
+<footer class="gg-foot">Garage Guide v<span id="gg-ver"></span> · <a href="#/sources">Sources</a> · <a href="#/help">Help</a> · <a href="https://beneathtrees.org/" target="_blank" rel="noopener">beneathtrees.org</a><br>A personal reference. Always confirm a part by VIN at the counter and a torque value in the factory service manual before you rely on it.</footer>
+<nav id="gg-bottom" aria-label="Main">
+  <button type="button" data-v="home" onclick="nav('#/')"><span>🏠</span>Home</button>
+  <button type="button" data-v="cars" onclick="ggMore(true,'cars')" aria-haspopup="dialog"><span>🚗</span>Vehicles</button>
+  <button type="button" data-v="jobs" onclick="nav('#/jobs')"><span>🔧</span>Jobs</button>
+  <button type="button" data-v="log" onclick="nav('#/log')"><span>📒</span>Log</button>
+  <button type="button" data-v="more" onclick="ggMore(true,'more')" aria-haspopup="dialog"><span>☰</span>More</button>
+</nav>
+<div id="gg-more" class="gg-sheet-wrap" onclick="if(event.target===this)ggMore(false)"><div class="gg-sheet" role="dialog" aria-modal="true" aria-label="Menu"><div class="gg-sheet-grab"></div>
+  <div data-sheet="cars">
+  <button type="button" onclick="ggMore(false);nav('#/tacoma')"><span>🛻</span>2003 Toyota Tacoma</button>
+  <button type="button" onclick="ggMore(false);nav('#/soul')"><span>🚙</span>2013 Kia Soul</button>
+  <button type="button" onclick="ggMore(false);nav('#/vibe')"><span>🚗</span>2009 Pontiac Vibe</button>
+  </div>
+  <div data-sheet="more">
+  <button type="button" onclick="ggMore(false);nav('#/care')"><span>🧽</span>General care</button>
+  <button type="button" onclick="ggMore(false);nav('#/library')"><span>📚</span>Library</button>
+  <button type="button" onclick="ggMore(false);nav('#/sources')"><span>🔗</span>Sources</button>
+  <button type="button" onclick="ggMore(false);nav('#/help')"><span>❓</span>Help and FAQ</button>
+  <button type="button" onclick="ggThemeCycle()"><span class="gg-theme-i">🖥️</span><span class="gg-theme-n">Theme: Auto</span></button>
+  </div>
+  <button type="button" onclick="ggMore(false)"><span>✖️</span>Close</button>
+</div></div>
+<div id="gg-toast" role="status"></div>
+<script data-file="data/core.js">
+// Garage Guide data. Each fact carries a mark: ok = matched a cited source (checked 5 Dec 2026),
+// note = from the owner's notes or the earlier AI guides and not confirmed, warn = sources disagree or a correction.
+var GG = {
+  version: '1.1.1',
+  built: '2026-12-05',
+  STORE: { log: 'gg.log.v1' }
+};
+
+// Sources: id -> [title, url, what it supports]
+GG.src = {
+  kiaCap: ['Kia Soul 2012/2013 owner’s manual, lubricants and capacities (p. 389)', 'https://www.manualsdir.com/manuals/286103/kia-soul-2012-soul-2013.html?page=389', 'Oil, transaxle fluids'],
+  kiaCool: ['Kia Soul 2012/2013 owner’s manual, capacities (p. 390)', 'https://www.manualsdir.com/manuals/286103/kia-soul-2012-soul-2013.html?page=390', 'Coolant, brake fluid, fuel tank'],
+  kiaTire: ['Kia Soul 2012/2013 owner’s manual, tires and wheels (p. 388)', 'https://www.manualsdir.com/manuals/286103/kia-soul-2012-soul-2013.html?page=388', 'Tire sizes, pressures, lug nut torque'],
+  kiaVisc: ['Kia Soul 2012/2013 owner’s manual, oil viscosity (p. 391)', 'https://www.manualsdir.com/manuals/286103/kia-soul-2012-soul-2013.html?page=391', 'SAE 5W-20 recommended'],
+  kiaMedia: ['Kia Media: 2013 Kia Soul specifications', 'https://kiamedia.com/us/en/models/soul/2013/specifications', 'Engine output, transmissions, weights'],
+  kiaO2: ['KiaPartsNow: Kia Soul oxygen sensors (OEM)', 'https://www.kiapartsnow.com/oem-kia-soul-oxygen_sensor.html', 'OEM sensor numbers by year'],
+  kiaPlug: ['KiaPartsNow: 2013 Kia Soul spark plug (OEM)', 'https://www.kiapartsnow.com/oem-2013-kia-soul-spark_plug.html', 'OEM plug 18846-10060'],
+  kiaPcv: ['KiaPartsNow: 2013 Kia Soul PCV valve (OEM)', 'https://www.kiapartsnow.com/oem-2013-kia-soul-pcv_valve.html', 'OEM PCV numbers'],
+  wm5055: ['Walmart: DENSO 234-5055 Air/Fuel Sensor (fits 2012-2016 Kia Soul)', 'https://www.walmart.com/ip/DENSO-234-5055-Air-Fuel-Sensor/42398989', 'Upstream A/F sensor fitment'],
+  pg5055: ['PartsGeek: 2012-2016 Kia Soul, Denso 234-5055, upstream', 'https://www.partsgeek.com/fj9415v-kia-soul-air-fuel-ratio-sensor.html', 'Upstream A/F sensor fitment'],
+  pg27093: ['PartsGeek: 2012-2016 Kia Soul, NGK/NTK 27093, upstream', 'https://www.partsgeek.com/fy8lr8b-kia-soul-air-fuel-ratio-sensor.html', 'Upstream A/F sensor fitment'],
+  te27093: ['Transend: NTK 27093 specifications', 'https://transend.us/products/emission-control/sensors/air-fuel-ratio-sensor/ntk-27093', '5 wires, wideband, 18 mm thread'],
+  ngkSilz: ['NGK 93815 (SILZKR6B10E) fitment listing', 'https://stockwiseauto.com/ngk-93815-spark-plug?Year=2013', 'Kia Soul 1.6L 2012-2019, 0.040 in. pre-gap'],
+  denso3499: ['FinditParts: Denso 3499 fitment and specs', 'https://www.finditparts.com/products/7201013/denso-3499', 'Toyota, Scion and Lexus fitment; 1.1 mm gap; 14.3 mm hex'],
+  apPlugs: ['AutoPartsPrime: 2013 Kia Soul spark plugs', 'https://autopartsprime.com/sc/2013-kia-soul-spark-plugs-wires', 'Catalog plugs for the 1.6L'],
+  ngkO2: ['NGK: Oxygen sensor installation', 'https://ngksparkplugs.com/en/resources/oxygen-sensor-installation', 'Torque and handling'],
+  r19v120: ['NHTSA recall 19V-120 (Kia SC176): catalytic converter overheating, 2012-2016 Soul 1.6L GDI', 'https://auto-recalls.justia.com/kia/soul/2012/19v120000', 'Recall summary'],
+  r23v652: ['NHTSA consumer alert: Kia and Hyundai park-outside recall (23V-652)', 'https://www.nhtsa.gov/press-releases/consumer-alert-kia-and-hyundai-park-outside', 'ABS module fire risk, 2011-2013 Soul'],
+  ccSoul: ['CarComplaints: 2013 Kia Soul recall list', 'https://www.carcomplaints.com/Kia/Soul/2013/recalls/', 'Recall list'],
+  epaTamper: ['EPA fact sheet: aftermarket defeat devices and tampering', 'https://www.epa.gov/system/files/documents/2021-11/epafactsheetreaftermarketddsandtampering.pdf', 'Federal tampering rules'],
+  coil: ['FinditParts: Denso 673-8305 ignition coil', 'https://cf.finditparts.com/products/7384869/denso-673-8305', 'Listed for Kia Soul 2012-2019 (engine not stated)'],
+  ph9688: ['FinditParts: FRAM PH9688', 'https://www.finditparts.com/products/299286/fram-ph9688', 'Kia spin-on filter'],
+
+  tSpec: ['2003 Toyota Tacoma owner’s manual, specifications (p. 292)', 'https://www.manualowl.com/am/Toyota/2003-Tacoma/Manual/5408?page=292', 'Engine, spark plugs, valve clearance'],
+  tOil: ['2003 Toyota Tacoma owner’s manual, oil and cooling (p. 293)', 'https://www.manualowl.com/am/Toyota/2003-Tacoma/Manual/5408?page=293', 'Oil grade and capacity, belt tension'],
+  tAtf: ['2003 Toyota Tacoma owner’s manual, coolant and transmission (p. 294)', 'https://www.manualowl.com/am/Toyota/2003-Tacoma/Manual/5408?page=294', 'Coolant type, ATF, manual transmission'],
+  tDiff: ['2003 Toyota Tacoma owner’s manual, differentials and transfer (p. 295)', 'https://www.manualowl.com/am/Toyota/2003-Tacoma/Manual/5408?page=295', 'Gear oils and capacities'],
+  tPs: ['2003 Toyota Tacoma owner’s manual, power steering fluid (p. 271)', 'https://www.manualowl.com/am/Toyota/2003-Tacoma/Manual/5408?page=271', 'ATF DEXRON II or III'],
+  tLug: ['2003 Toyota Tacoma owner’s manual, wheel nuts (p. 236)', 'https://www.manualowl.com/am/Toyota/2003-Tacoma/Manual/5408?page=236', '83 ft-lbf'],
+  tCars: ['Cars.com: 2003 Tacoma PreRunner specs', 'https://www.cars.com/research/toyota-tacoma-2003/specs/102387/', '150 hp, 177 lb-ft'],
+  tFilter: ['ToyotaPartsDeal: 2003 Tacoma oil filter (OEM)', 'https://www.toyotapartsdeal.com/oem-2003-toyota-tacoma-oil_filter.html', '90915-20003, replaced by 90915-YZZD1'],
+  ph3614: ['FinditParts: FRAM PH3614', 'https://finditparts.com/products/299158/fram-ph3614', 'Listed for Tacoma 1995-2023'],
+  twYzzd3: ['TacomaWorld: YZZD3 filter on a 2003 2.7L', 'https://www.tacomaworld.com/threads/toyota-oem-90915-yzzd3-for-a-2003-2-7l.715855', 'Owners report the taller filter fits'],
+  ccTaco: ['CarComplaints: 2003 Toyota Tacoma recall list', 'https://m.carcomplaints.com/Toyota/Tacoma/2003/recalls', 'Recall list'],
+  r05v225: ['NHTSA recall 05V-225 documents (lower ball joint)', 'https://static.nhtsa.gov/odi/rcl/2005/RCRN-05V225-7841.pdf', 'Ball joint recall'],
+  frameNews: ['Denver7: Free repairs running out for Toyota trucks with rusting frames', 'https://www.denver7.com/money/consumer/dont-waste-your-money/free-repairs-running-out-for-toyota-trucks-and-suvs-with-rusting-frames', 'Frame programs and their end'],
+
+  vCap: ['2009 Pontiac Vibe owner’s manual, capacities (p. 264)', 'https://www.manualsdir.com/manuals/743987/pontiac-2009-vibe.html?page=264', 'Oil, coolant, ATF, fuel'],
+  vSpec: ['2009 Pontiac Vibe owner’s manual, engine specifications (p. 265)', 'https://www.manualsdir.com/manuals/743987/pontiac-2009-vibe.html?page=265', 'Plug gap, manual transmission, wheel nut torque'],
+  vFluids: ['2009 Pontiac Vibe owner’s manual, recommended fluids (p. 286)', 'https://www.manualsdir.com/manuals/743987/pontiac-2009-vibe.html?page=286', 'GM6094M oil, DEX-COOL, T-IV'],
+  vOil: ['2009 Pontiac Vibe owner’s manual, engine oil (p. 182)', 'https://www.manualowl.com/am/Pontiac/2009-Vibe/Manual/1114?page=182', 'SAE 5W-20'],
+  vPdf: ['GM: 2009 Pontiac Vibe owner’s manual (full PDF)', 'https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2k09vibe.pdf', 'Whole manual'],
+  vCars: ['Cars.com: 2009 Pontiac Vibe GT specs', 'https://www.cars.com/research/pontiac-vibe-2009/specs/295027/', '158 hp, 162 lb-ft'],
+  vMw: ['MotorWeek: 2009 Pontiac Vibe road test', 'https://www.motorweek.org/reviews/road_tests/2009_pontiac_vibe', 'Shared with the Toyota Matrix'],
+  vPlug: ['GMPartsGiant: 2009 Pontiac Vibe spark plug (OEM)', 'https://gmpartsgiant.com/oem-2009-pontiac-vibe-spark_plug.html', 'GM 19185432 for the 2.4L'],
+  vFilter: ['AutoPartsPrime: 2009 Pontiac Vibe oil filters', 'https://www.autopartsprime.com/p/2009-pontiac-vibe-oil-filter', 'WIX 51394 and others for the 2.4L'],
+  ccVibe: ['CarComplaints: 2009 Pontiac Vibe recall list', 'https://www.carcomplaints.com/Pontiac/Vibe/2009/recalls/index.shtml', 'Recall list'],
+  w2az: ['Wikipedia: Toyota AZ engine (2AZ-FE)', 'https://en.wikipedia.org/wiki/2AZ-FE', 'Oil consumption reports, TSBs'],
+
+  tSched: ['Toyota: 2003 Scheduled Maintenance Guide (Internet Archive copy)', 'https://archive.org/download/3FEREPAIRMANUAL/2003%20Sched%20Mtn.pdf', 'Normal and special operating condition schedules', 'Toyota 2003 schedule'],
+  tWm: ['2003 Toyota Tacoma Warranty and Maintenance Guide, 30,000 mile service (p. 48)', 'https://www.manualowl.com/am/Toyota/2003-Tacoma/Manual/5409?page=48', 'Coolant, plugs, 2WD wheel bearings', 'Tacoma W&M guide'],
+  tTis: ['Toyota Technical Information System (TIS)', 'https://techinfo.toyota.com/', 'Official repair manuals and bulletins; paid subscriptions, including short-term access', 'Toyota TIS'],
+  tHaynes: ['Haynes: Toyota Tacoma 1995-2004 manual', 'https://www.haynes.com/en-us/toyota/tacoma/1995-2004', 'Paid print and online manual', 'Haynes Tacoma'],
+  tWorld: ['TacomaWorld forum', 'https://www.tacomaworld.com/', 'Largest Tacoma owner forum; first-generation sections'],
+  tChain: ['TacomaWorld: timing chain guides thread (2002 2.7L)', 'https://www.tacomaworld.com/threads/timing-chain-guides.678439', 'What owners check; a water pump bearing turned out to be the noise', 'TacomaWorld chain thread'],
+
+  kiaSched: ['Kia Soul 2012/2013 owner’s manual, normal maintenance schedule (p. 327)', 'https://www.manualsdir.com/manuals/286103/kia-soul-2012-soul-2013.html?page=327', 'Canadian edition in km; intervals converted to miles', 'Kia schedule'],
+  kiaSevere: ['Kia Soul 2012/2013 owner’s manual, severe usage conditions (p. 331)', 'https://www.manualsdir.com/manuals/286103/kia-soul-2012-soul-2013.html?page=331', 'Condition letters A to K; some intervals unreadable in this copy', 'Kia severe schedule'],
+  kiaTech: ['KiaTechInfo (Kia’s official service information)', 'https://www.kiatechinfo.com/', 'Factory shop manual and wiring diagrams; paid access', 'KiaTechInfo'],
+  kiaTsb: ['Kia TSB ENG222: Excessive oil consumption, Nu/Gamma/Theta/Kappa engines (NHTSA copy)', 'https://static.nhtsa.gov/odi/tsbs/2022/MC-10206642-0001.pdf', 'Covers the 2012-2016 Soul 1.6L Gamma GDI; 1 quart per 1,000 miles test', 'TSB ENG222'],
+  kiaSettle: ['Kia engine class settlement website', 'https://www.kiaengineclasssettlement.com/', 'Official claim site', 'Settlement site'],
+  kiaSettleNews: ['ClassAction.org: Hyundai and Kia engine failure settlement', 'https://classaction.org/blog/new-hyundai-kia-engine-failure-settlement-covers-2m-additional-vehicles', '2012-2016 Soul 1.6L GDI; 15 years or 150,000 miles; KSDS update required', 'Settlement summary'],
+  kiaGdi: ['The Drive: Important advice for anybody with a GDI engine', 'https://www.thedrive.com/guides-and-gear/important-advice-for-anybody-with-a-gdi-engine', 'Why intake valves carbon up; walnut blasting; a 2013 Soul example', 'The Drive on GDI carbon'],
+  kiaForum: ['KiaSoulForums', 'https://www.kiasoulforums.com/', 'Owner forum with first-generation sections'],
+
+  vSched: ['2009 Pontiac Vibe owner’s manual, maintenance schedule (pp. 272-280)', 'https://www.manualsdir.com/manuals/743987/pontiac-2009-vibe.html?page=272', 'Intervals, severe conditions, additional services', 'Vibe schedule'],
+  vHaynes: ['Haynes: Pontiac Vibe 2003-2010 manual', 'https://www.haynes.com/en-us/pontiac/vibe/2003-2010-0', 'Paid print and online manual', 'Haynes Vibe'],
+  vZe7: ['CarComplaints: Toyota ZE7 oil consumption warranty program (2009 Matrix listing)', 'https://carcomplaints.com/Toyota/Matrix/2009/tsbs/tsb-ze7-part-status-.shtml', 'Toyota 2AZ program; the Vibe is not listed', 'Toyota ZE7'],
+  vCck: ['CarCareKiosk: 2009 Pontiac Vibe 2.4L videos', 'https://www.carcarekiosk.com/videos/Pontiac/Vibe/2009', 'Short how-to clips for your exact engine', 'CarCareKiosk Vibe'],
+
+  libCharm: ['Operation CHARM: car repair manuals for everyone (unofficial)', 'https://charm.li/', 'Unofficial free archive of factory-style service information, 1982-2013, including Toyota, Kia and Pontiac. Not affiliated with any automaker.', 'Operation CHARM (unofficial)'],
+  libChilton: ['Chilton Library (Gale), free with many public library cards', 'https://www.gale.com/public/chiltonlibrary', 'Repair procedures, diagrams and maintenance schedules', 'Chilton Library'],
+  libBitog: ['Bob Is The Oil Guy forums', 'https://bobistheoilguy.com/forums/', 'Oil, filter and oil consumption discussions', 'BITOG'],
+  libCck: ['CarCareKiosk', 'https://www.carcarekiosk.com/', 'Short how-to videos by year, model and engine'],
+  lib1a: ['1A Auto video library', 'https://www.1aauto.com/', 'Model-specific repair videos (also on YouTube)', '1A Auto'],
+
+  nhtsa: ['NHTSA: check recalls by VIN', 'https://www.nhtsa.gov/recalls', 'Free VIN lookup'],
+  epaMold: ['EPA: A Brief Guide to Mold, Moisture, and Your Home', 'https://www.epa.gov/mold/brief-guide-mold-moisture-and-your-home', 'Drying times, humidity, protection'],
+  cdcMold: ['CDC: Mold cleanup guidelines', 'https://www.cdc.gov/mold-health/about/clean-up.html', 'Cleanup safety'],
+  edStore: ['Edmunds: How to prep your car for long-term storage', 'https://www.edmunds.com/car-care/how-to-prep-your-car-for-long-term-storage.html', 'Fuel, battery, tires, brakes'],
+  aaaStore: ['AAA: Tips for parking and storing your car', 'https://mwg.aaa.com/via/car/parked-car-storage-tips', 'Short and long storage'],
+  notes: ['Your Soul tune-up and diagnostics log (earlier AI conversation)', '', 'Owner history; claims checked where marked', 'Your tune-up log'],
+  oilGuide: ['Your Walmart oil filter guide (earlier AI conversation)', '', 'Filter numbers; most not re-checked', 'Your filter guide'],
+  psGuide: ['Your Tacoma rack and pump guide (earlier AI conversation)', '', 'Method notes; checked where marked', 'Your rack guide'],
+  moldGuide: ['Your mold removal notes (earlier AI conversation)', '', 'Method notes; checked against EPA where marked', 'Your mold notes']
+};
+
+// YouTube videos (independent creators; titles as listed on YouTube). Opened in a new tab, never embedded.
+GG.vid = {
+  soulMap: ['How to Replace MAP Sensor 2014-2019 Kia Soul 1.6L L4', 'yhwTMP0T-OA', 'Second-generation Soul; the 2013 layout is similar but not identical'],
+  soulMap2: ['2018 Kia Soul MAP sensor location and tips to change', 'tTbbaXkpNqY', 'Second-generation Soul'],
+  soulO2up: ['How to Replace Upstream O2 Sensor 2014-2019 Kia Soul 1.6L L4', 'ufX3qtKipb0', 'Second-generation Soul; same sensor family'],
+  soulO2dn: ['Kia Soul 2012 Oxygen Sensor Replacement - Downstream O2 Sensor', '75lENK0Daog', 'First-generation Soul'],
+  soulPlug: ['2013 Kia soul spark plug replacement', 'rxbZwPAz_j8', 'Your model year'],
+  soulPlug2: ['How to change 2012-2019 kia soul spark plugs and coilpacks', 'yOsXylgkBGM', 'Plugs and coils'],
+  soulKnock: ['Knock Sensor Kia Soul 1.6L 2012-2016 Location and Replacement', 'pKooPxejDdc', 'Shows the intake side of your engine'],
+  tRack1: ['How to Replace the Steering Rack on a 1st Gen Toyota Tacoma', 'EeiosqbMKec', 'First generation (1995-2004)'],
+  tRack2: ['1st Generation Toyota Tacoma Steering Rack Replacement', 'Impz7_zvsLY', 'First generation (1995-2004)'],
+  tLines: ['How to Install 1996-2004 Toyota Tacoma Rack and Pinion Lines', '55sBD2AH7jI', 'Pressure and return lines'],
+  tPump1: ['2003 Tacoma Part 2: Power Steering Pump Replacement', '7DGbVcyD67Q', 'Your model year'],
+  tPump2: ['Toyota Tacoma Power Steering Pump Replacement- DIY (1996-2001 Tacoma & 4runner)', 'pLodrh7GP1I', 'Earlier first-generation trucks'],
+  vPlug1: ['How to replace spark plugs 2.4L Toyota Camry, Rav4, Solara, Matrix, Scion XB, TC, and Pontiac Vibe', 'oG2oRX3iILo', 'Same 2AZ-FE engine'],
+  vPlug2: ['Pontiac Vibe Or Toyota Matrix Spark Plug Replacement', '4QCmAuuQ56Y', 'Check that it shows the 2.4L, not the 1.8L'],
+  tBj: ['How to Replace Front Lower Ball Joints 1995-2004 Toyota Tacoma (1A Auto)', 'A3c84BvG9eU', 'First generation'],
+  lift1: ['How To SAFELY Lift Your Car On Jack Stands', 'qcM4aqh9QwU', 'Floor jack and stands basics'],
+  lift2: ['How to Safely Lift Your ENTIRE Car (All 4 Wheels Off the Ground)', 'T3TkqrroT1M', 'All four corners'],
+  mold1: ['How to Remove Surface Mold & Mildew from Car Seats • Cars Simplified', 'ylEL_jf0r0c', 'Cloth seats'],
+  mold2: ['How To Kill & Remove White Mold From Cloth Seats (Cheap DIY)', 'j6VjcB7CVEM', 'White mold on cloth, like yours']
+};
+// Video page links that are not on YouTube
+GG.extVid = {
+  vOil: ['CarCareKiosk: 2009 Pontiac Vibe 2.4L oil and filter change', 'https://www.carcarekiosk.com/video/2009_Pontiac_Vibe_2.4L_4_Cyl./oil/change_oil_and_oil_filter', 'Your exact model and engine'],
+  soulOilCck: ['CarCareKiosk: 2012 Kia Soul 1.6L oil and filter change', 'https://www.carcarekiosk.com/video/2012_Kia_Soul_1.6L_4_Cyl./oil/change_oil_and_oil_filter', 'Same generation and engine'],
+  soulOilFix: ['iFixit: 2013 Kia Soul oil change (photo guide)', 'https://www.ifixit.com/Guide/2013+Kia+Soul+Oil+Change/45173', 'Your model year'],
+  soulBrkF: ['1A Auto: How to replace front brakes 2010-2013 Kia Soul', 'https://www.1aauto.com/how-to-replace-front-brakes-2010-2013-kia-soul/video/67331', 'Your generation'],
+  soulBrkR: ['1A Auto: How to replace rear brakes 2010-2013 Kia Soul', 'https://www.1aauto.com/how-to-replace-rear-brakes-2010-2013-kia-soul/video/67306', 'Your generation'],
+  tBrkF: ['1A Auto: How to replace front brakes 1995-2004 Toyota Tacoma 2WD', 'https://www.1aauto.com/how-to-replace-front-brakes-1995-2004-toyota-tacoma-2wd/video/65220', '2WD truck shown; your 4WD front hub differs, so follow a 4WD procedure for the rotor'],
+  tBleed: ['1A Auto: How to bleed brakes 1995-2004 Toyota Tacoma', 'https://www.1aauto.com/how-to-bleed-brakes-1995-2004-toyota-tacoma/video/65292', 'First generation'],
+  tUbj: ['1A Auto: How to replace front upper ball joints 1995-2004 Toyota Tacoma', 'https://www.1aauto.com/how-to-replace-front-upper-ball-joints-1995-2004-toyota-tacoma/video/65134', 'First generation'],
+  vBrkF: ['1A Auto: How to replace front brakes 2009-2010 Pontiac Vibe', 'https://1aauto.com/how-to-replace-front-brakes-09-10-pontiac-vibe/video/46051', 'Your model'],
+  vBrkR: ['1A Auto: How to replace rear brakes 2009-2010 Pontiac Vibe', 'https://www.1aauto.com/how-to-replace-rear-brakes-2009-10-pontiac-vibe/video/50432', 'Your model'],
+  vBatt: ['CarCareKiosk: 2009 Pontiac Vibe 2.4L battery replacement', 'https://www.carcarekiosk.com/video/2009_Pontiac_Vibe_2.4L_4_Cyl./battery/replace_battery', 'Your exact model and engine'],
+  vHead: ['CarCareKiosk: 2009 Pontiac Vibe 2.4L headlight bulb', 'https://www.carcarekiosk.com/video/2009_Pontiac_Vibe_2.4L_4_Cyl./lights/headlight', 'Your exact model and engine'],
+  vWiper: ['CarCareKiosk: 2009 Pontiac Vibe 2.4L front wiper blades', 'https://www.carcarekiosk.com/video/2009_Pontiac_Vibe_2.4L_4_Cyl./windshield_wiper_blade_front/replace_wiper_blades', 'Your exact model and engine'],
+  vCool: ['CarCareKiosk: 2009 Pontiac Vibe 2.4L coolant flush', 'https://www.carcarekiosk.com/video/2009_Pontiac_Vibe_2.4L_4_Cyl./coolant_antifreeze/flush_coolant', 'Your exact model and engine']
+};
+</script>
+<script data-file="data/vehicles.js">
+// Vehicles. Table rows: [item, value, mark, [source ids]]. Marks: ok, note, warn (see core.js).
+GG.cars = [
+{
+  id: 'tacoma', icon: '🛻', name: '2003 Toyota Tacoma', short: 'Tacoma', engine: '2.7L 4-cylinder (3RZ-FE)',
+  blurb: 'Your truck: first-generation Tacoma extended cab, four-wheel drive, 2.7L four (3RZ-FE), manual transmission, cruise control. Values below are for the 4WD manual truck; the tire size and load figures are on your door jamb label.',
+  alerts: [
+    ['warn', 'Recalls to check by VIN', 'Five NHTSA recalls list the 2003 Tacoma, including <b>05V-225</b> (lower ball joint can separate from the knuckle and cause loss of steering control) and <b>12V-542</b> (rusted spare tire carrier can drop the spare). Enter your VIN at <a href="https://www.nhtsa.gov/recalls" target="_blank" rel="noopener">nhtsa.gov/recalls ↗</a> to see whether each one was done.', ['ccTaco', 'r05v225', 'nhtsa']],
+    ['note', 'Frame rust', 'Toyota ran frame corrosion programs for older Tacomas, and the free repairs have expired by age. Inspect the frame rails behind the front wheels and near the rear spring hangers with a hammer and a flashlight before you put the truck on jack stands.', ['frameNews']]
+  ],
+  specs: [
+    ['Engine', '3RZ-FE, inline 4, 2,694 cc (164.3 cu in), bore and stroke 3.74 × 3.74 in (95 × 95 mm)', 'ok', ['tSpec']],
+    ['Output', '150 hp at 4,800 rpm, 177 lb-ft at 3,600 rpm', 'ok', ['tCars']],
+    ['Fuel', 'Unleaded, 87 octane or higher', 'ok', ['tSpec']],
+    ['Valve clearance (cold)', 'Intake 0.006–0.010 in (0.15–0.25 mm); exhaust 0.010–0.014 in (0.25–0.35 mm)', 'ok', ['tSpec']],
+  ],
+  parts: [
+    ['Spark plugs (factory list)', 'Denso K16R-U11 or NGK BKR5EYA-11', 'ok', ['tSpec']],
+    ['Spark plug gap', '0.043 in (1.1 mm)', 'ok', ['tSpec']],
+    ['Oil filter, Toyota', '90915-YZZD1 (replaces 90915-20003)', 'ok', ['tFilter']],
+    ['Oil filter, taller Toyota', '90915-YZZD3 is used by some 2.7L owners; holds a little more oil. Not in Toyota’s list for this engine.', 'note', ['twYzzd3']],
+    ['Oil filter, FRAM', 'PH3614 (listed for Tacoma 1995-2023)', 'ok', ['ph3614']],
+    ['Other Walmart filters', 'Super Tech ST3614, FRAM Tough Guard TG3614, FRAM Ultra XG3614, Mobil 1 M1-102A. Confirm in the store’s parts finder.', 'note', ['oilGuide']]
+  ],
+  fluids: [
+    ['Engine oil', 'SAE 5W-30, API SL Energy-Conserving or ILSAC', 'ok', ['tOil']],
+    ['Oil capacity (4WD 3RZ-FE, yours)', '5.7 qt (5.4 L) with filter; 5.0 qt (4.7 L) without', 'ok', ['tOil']],
+    ['Coolant', 'Toyota Long Life Coolant or an equivalent ethylene-glycol coolant for aluminum engines. No alcohol antifreeze, no plain water.', 'ok', ['tAtf']],
+    ['Power steering', 'Automatic transmission fluid, DEXRON II or III. Check with the engine running, using the HOT or COLD range on the dipstick.', 'ok', ['tPs']],
+    ['Manual transmission (yours)', '75W-90 gear oil, API GL-4 or GL-5; 2.6 qt (2.5 L)', 'ok', ['tAtf']],
+    ['Front differential (4WD, yours)', 'Hypoid gear oil API GL-5, 75W-90; 1.2 qt (1.15 L)', 'ok', ['tDiff']],
+    ['Rear differential', 'Hypoid gear oil API GL-5, SAE 90 above 0 °F (80W or 80W-90 below); 2.6 to 3.1 qt depending on wheelbase and locker', 'ok', ['tDiff']],
+    ['Transfer case (4WD, yours)', 'Gear oil API GL-4 or GL-5, 75W-90; 1.1 qt (1.0 L)', 'ok', ['tDiff']],
+    ['Clutch fluid', 'DOT 3 (SAE J1703 or FMVSS 116)', 'ok', ['tAtf']]
+  ],
+  torque: [
+    ['Wheel lug nuts', '83 ft-lb (110 N·m)', 'ok', ['tLug']],
+    ['Power steering pump belt tension', '100 lbf, +20/-15 (new belt values differ; see the manual)', 'ok', ['tOil']],
+    ['Spark plugs, rack bolts, tie rod nuts, line fittings', 'Not in the owner’s manual. Use the factory service manual or the rack’s instruction sheet.', 'note', []]
+  ],
+  issues: [
+    ['Lower ball joints', 'Covered by recall 05V-225 when done. Worn joints on any truck this age deserve a check whenever the front end is apart.', ['ccTaco']],
+    ['Frame and spare carrier rust', 'See the alerts above. Rust also attacks brake and fuel lines on the frame.', ['ccTaco', 'frameNews']]
+  ],
+  codes: [],
+  schedule: {
+    note: 'Toyota prints two schedules. Use the special operating conditions column if you often drive on dusty or unpaved roads, tow, make short trips in freezing weather, or haul heavy loads.',
+    rows: [
+      ['Engine oil and filter', 'Normal: every 7,500 mi or 6 months. Special conditions: every 5,000 mi or 4 months.', 'ok', ['tSched']],
+      ['Rotate tires', 'Same as the oil change', 'ok', ['tSched']],
+      ['Ball joints and dust covers', 'Inspect every 15,000 mi (every 5,000 mi under special conditions)', 'ok', ['tSched']],
+      ['Spark plugs (non-platinum, as fitted to the 3RZ)', 'Replace every 30,000 mi or 24 months', 'ok', ['tSched', 'tWm']],
+      ['Engine coolant', 'Replace at 30,000 mi or 24 months, then every 30,000 mi', 'ok', ['tSched', 'tWm']],
+      ['Air filter', 'Replace every 30,000 mi or 24 months; inspect more often on dusty roads', 'ok', ['tSched']],
+      ['Drive belts', 'Inspect at 60,000 mi, then every 15,000 mi', 'ok', ['tSched']],
+      ['Valve clearance', 'Inspect at 60,000 and 120,000 mi', 'ok', ['tSched']],
+      ['Rear differential oil', 'Inspect on the normal schedule; replace every 15,000 mi under special conditions', 'ok', ['tSched']],
+      ['Front differential oil', 'Inspect on the normal schedule; replace every 15,000 mi under special conditions', 'ok', ['tSched']],
+      ['Transfer case oil', 'Replace every 30,000 mi under special conditions', 'ok', ['tSched']],
+      ['Manual transmission oil (yours)', 'Under special conditions: replace at 30,000 and 90,000 mi, inspect at 60,000 and 120,000 mi', 'ok', ['tSched']],
+      ['Timing belt', 'None. The 3RZ-FE uses a timing chain; the guide’s timing belt line is for the V6.', 'ok', ['tSched']]
+    ]
+  },
+  library: ['tSched', 'tWm', 'tSpec', 'libCharm', 'libChilton', 'tTis', 'tHaynes', 'ccTaco', 'nhtsa', 'tWorld', 'tChain', 'lib1a'],
+  jobs: ['recalls', 'oil', 'brakes', 'fluids', 'gearoil', 'basics', 'taco-chain', 'taco-front', 'rack', 'lifting'],
+  extVideos: ['tBrkF', 'tBleed', 'tUbj'],
+  videos: ['tBj', 'tRack1', 'tRack2', 'tLines', 'tPump1', 'tPump2', 'lift1'],
+  links: ['tSpec', 'nhtsa']
+},
+{
+  id: 'soul', icon: '🚙', name: '2013 Kia Soul', short: 'Soul', engine: '1.6L 4-cylinder GDI (Gamma)',
+  blurb: 'Your car: first-generation 2013 Soul with the 1.6L direct-injection (GDI) engine and the 6-speed manual. You remembered a 1.7L; the 2013 Soul came only with a 1.6L GDI or a 2.0L, so the GDI one is the 1.6L. Part numbers below were looked up for a 2013 1.6L; the marks show which ones a catalog confirmed.',
+  alerts: [
+    ['bad', 'Open fire-risk recall: park outside until fixed', 'Recall <b>23V-652</b> covers the 2011-2013 Soul. Brake fluid can leak inside the ABS module and short it, which can start an engine compartment fire even when the car is parked. NHTSA advised owners to park outside and away from buildings until the repair is done. Check your VIN and ask a Kia dealer for the fix.', ['r23v652', 'nhtsa']],
+    ['warn', 'Engine recall tied to the catalytic converter', 'Recall <b>19V-120</b> (Kia SC176) covers 2012-2016 Soul 1.6L GDI cars. High exhaust temperature can damage the catalytic converter, then the pistons, and in the worst case a connecting rod. The fix is an engine computer update; Kia replaces a damaged converter, and the engine if the damage is extensive. With your P0420 history and oil burning, ask the dealer whether your VIN had it done and to inspect for damage.', ['r19v120', 'ccSoul']],
+    ['warn', 'Oil burning: Kia has a test, and a settlement may apply', 'Kia service bulletin <b>ENG222</b> covers the 2012-2016 Soul 1.6L GDI. A dealer seals the dipstick, you drive 1,000 miles, and more than 1 quart used counts as excessive. The fix is a combustion chamber cleaning first, then an engine replacement if it still fails. Separately, the 2023 Hyundai and Kia engine settlement gives these engines a 15-year or 150,000-mile warranty for connecting rod bearing failure, but only with the free knock sensor (KSDS) software update installed. Whether Kia pays for the oil test repair on a car this old is up to warranty or goodwill, so ask. See the <a href="#/jobs/soul-oiltest">oil consumption job</a>.', ['kiaTsb', 'kiaSettleNews', 'kiaSettle']]
+  ],
+  specs: [
+    ['Engine', '1.6L 4-cylinder, aluminum block and head, dual CVVT, gasoline direct injection; 1,591 cc; 11.0:1 compression', 'ok', ['kiaMedia']],
+    ['Output', '138 hp at 6,300 rpm, 123 lb-ft at 4,850 rpm', 'ok', ['kiaMedia']],
+    ['Transmission', 'Yours: 6-speed manual (a 6-speed automatic was also offered)', 'ok', ['kiaMedia']],
+    ['Curb weight', '2,615 lb with the manual', 'ok', ['kiaMedia']],
+    ['Fuel tank', '12.7 gal (48 L)', 'ok', ['kiaMedia', 'kiaCool']],
+    ['Tires', 'Base: 195/65R15. Other factory sizes: 205/55R16, 235/45R18.', 'ok', ['kiaMedia', 'kiaTire']],
+    ['Tire pressure (cold)', '33 psi front and rear; 35 psi for sustained speeds over 100 mph; compact spare 60 psi', 'ok', ['kiaTire']]
+  ],
+  parts: [
+    ['Upstream A/F sensor (Bank 1 Sensor 1)', '<b>Denso 234-5055</b> or <b>NTK 27093</b>: 5-wire wideband air/fuel sensor, listed for 2012-2016 Soul 1.6L upstream. Kia OEM 39210-2B210 (front, 2012-2013 1.6L).', 'ok', ['wm5055', 'pg5055', 'pg27093', 'te27093', 'kiaO2']],
+    ['Not this one', 'NTK 24388 (and Denso 234-4528) is a 4-wire narrowband sensor: wrong connector for your car, as you found.', 'warn', ['notes']],
+    ['Downstream O2 (Bank 1 Sensor 2)', 'Kia OEM 39210-2B220 (rear, 2012-2016 1.6L). Match an aftermarket sensor to this number by VIN.', 'ok', ['kiaO2']],
+    ['Spark plugs (your choice)', '<b>Denso 3499 (SC16HR11)</b>, a hotter plug you chose to fight fouling from oil consumption. It is working, so keep using it. 12 mm thread, 26.5 mm reach, pre-gapped 0.043 in (1.1 mm); leave the gap as it comes. Denso catalogs it for Toyota, Scion and Lexus models, so buy it by part number rather than by looking up the Soul.', 'ok', ['denso3499', 'notes']],
+    ['Catalog plug (reference only)', 'Kia 18846-10060 (set of 4, 2012-2013 1.6L) or NGK SILZKR6B10E (stock no. 93815), pre-gapped 0.040 in. What a parts lookup for the Soul will offer.', 'ok', ['kiaPlug', 'ngkSilz', 'apPlugs']],
+    ['Spark plug socket', '14 mm thin-wall plug socket (Denso lists a 14.3 mm hex). Your earlier notes said 5/8 in (16 mm), which is too big for these plugs.', 'warn', ['denso3499']],
+    ['Ignition coil', 'Denso 673-8305 (listed for Kia Soul 2012-2019; engine not stated, so confirm 1.6L by VIN)', 'note', ['coil']],
+    ['PCV valve', 'Kia 26740-32804 (1.6L Gamma only) or 26740-2G000', 'ok', ['kiaPcv']],
+    ['Oil filter', 'FRAM PH9688; Walmart: Super Tech ST9688, FRAM TG9688, XG9688, Mobil 1 M1-104A', 'note', ['ph9688', 'oilGuide']],
+    ['Intake manifold gasket set', 'Kia OEM or a Fel-Pro set looked up by VIN. The Fel-Pro MS97223 named in your notes could not be confirmed for this engine.', 'warn', ['notes']]
+  ],
+  fluids: [
+    ['Engine oil grade', 'Kia recommends SAE 5W-20 (API SM or ILSAC GF-4 or above); the manual’s chart also shows 5W-30. Your notes suggested 5W-30 full synthetic for an engine that burns oil. 5W-30 is within the chart; 10W-30 is shown only for warmer temperatures.', 'warn', ['kiaVisc', 'kiaCap', 'notes']],
+    ['Oil capacity', '3.49 qt (3.3 L), drain and refill. Check the dipstick after the first start.', 'ok', ['kiaCap']],
+    ['Coolant', 'Ethylene-glycol antifreeze and distilled water; 6.87 qt (6.5 L)', 'ok', ['kiaCool']],
+    ['Manual transaxle (yours)', 'API GL-4, SAE 75W-85, fill for life; 1.9-2.0 qt', 'ok', ['kiaCap']],
+    ['Brake and clutch fluid', 'DOT 3 or DOT 4; 0.7-0.8 qt', 'ok', ['kiaCool']]
+  ],
+  torque: [
+    ['Wheel lug nuts', '65-79 lb-ft (88-107 N·m)', 'ok', ['kiaTire']],
+    ['Upstream and downstream O2 sensors (M18)', '26-33 ft-lb, or hand tight plus 1/2 to 3/4 turn (NGK’s general figure for M18 sensors)', 'ok', ['ngkO2']],
+    ['Spark plugs', 'Your notes give 11-14 ft-lb (15-20 N·m). Not confirmed in a Kia source; check the plug maker’s chart.', 'note', ['notes']],
+    ['MAP sensor bolt', 'Your notes give about 7 ft-lb (84 in-lb). Not confirmed; snug only, it threads into plastic or aluminum.', 'note', ['notes']]
+  ],
+  issues: [
+    ['Oil burning', 'Your notes record heavy oil consumption and fouled plugs. The hotter Denso 3499 plugs have stopped the fouling, by your own report. Recall 19V-120 links overheated converters to piston damage on this engine, so have the recall checked before spending more on cleaning products.', ['notes', 'r19v120']],
+    ['Catalyst efficiency (P0420)', 'Can follow oil burning, misfires, or a large solvent soak. See the codes log and the O2 sensor job.', ['notes']]
+  ],
+  codes: [
+    ['P0130', 'O2 sensor circuit, Bank 1 Sensor 1 (upstream)', 'Fixed. First replacement (NTK 24388) had the wrong connector; the correct 5-wire wideband sensor (Denso 234-5055 / NTK 27093) cleared it.'],
+    ['P0420', 'Catalyst system efficiency below threshold, Bank 1', 'Appeared after a Seafoam cylinder soak that made heavy smoke. Plan from your notes: highway drive, clear the code, watch 100-150 miles; Cataclean considered; downstream spacer considered (see the O2 job for the legal note).']
+  ],
+  schedule: {
+    note: 'The free copy of this manual is the Canadian edition, in kilometers. Miles below are converted and rounded the way Kia’s US schedules round them. Kia also lists severe usage conditions (short trips, long idling, dusty or salted roads, heavy traffic in heat, hills, towing or a roof rack, stop-and-go driving) that shorten several intervals.',
+    rows: [
+      ['Engine oil and filter', 'Every 7,500 mi (12,000 km) or 12 months. Your engine uses oil, so check the dipstick at every fill-up as well.', 'ok', ['kiaSched']],
+      ['Fuel additive', 'Every 7,500 mi (12,000 km) or 12 months if you do not use TOP TIER detergent gasoline', 'ok', ['kiaSched']],
+      ['Rotate tires', 'Every 7,500 mi (12,000 km) or 12 months', 'ok', ['kiaSched']],
+      ['Climate control (cabin) filter', 'Replace about every 15,000 mi (24,000 km) or 12 months', 'note', ['kiaSched']],
+      ['Air cleaner filter', 'Inspect at the scheduled services; replace when dirty and more often on dusty roads', 'note', ['kiaSched', 'kiaSevere']],
+      ['Drive belt', 'Inspect first at 60,000 mi (96,000 km) or 72 months, then every 15,000 mi (24,000 km) or 24 months', 'ok', ['kiaSched']],
+      ['Valve clearance', 'Inspect at 60,000 mi (96,000 km) or 48 months', 'ok', ['kiaSched']],
+      ['Engine coolant', 'Replace first at 120,000 mi (192,000 km) or 120 months, then every 30,000 mi (48,000 km) or 24 months. At this age the first change is due by time.', 'ok', ['kiaSched']],
+      ['Spark plugs (catalog iridium)', 'Listed under the 105,000 mi (168,000 km) service in this copy. Your Denso 3499 plugs: keep checking the tips at the 15,000-20,000 mi checks in your notes.', 'note', ['kiaSched', 'notes']],
+      ['Manual transaxle fluid (yours)', 'Inspect every 37,500 mi (60,000 km) or 48 months; Kia calls it fill for life', 'ok', ['kiaSched', 'kiaCap']],
+      ['Brake fluid, lines, pads, ball joints, exhaust, fuel lines', 'Inspect visually at the scheduled services', 'ok', ['kiaSched']]
+    ]
+  },
+  library: ['kiaSched', 'kiaSevere', 'kiaCap', 'libCharm', 'libChilton', 'kiaTech', 'kiaTsb', 'kiaSettle', 'kiaSettleNews', 'ccSoul', 'nhtsa', 'kiaForum', 'kiaGdi', 'libBitog'],
+  jobs: ['recalls', 'soul-oiltest', 'soul-carbon', 'oil', 'brakes', 'fluids', 'gearoil', 'basics', 'soul-tuneup', 'map', 'o2', 'lifting'],
+  extVideos: ['soulOilFix', 'soulOilCck', 'soulBrkF', 'soulBrkR'],
+  videos: ['soulPlug', 'soulPlug2', 'soulMap', 'soulMap2', 'soulO2up', 'soulO2dn', 'soulKnock'],
+  links: ['kiaCap', 'nhtsa']
+},
+{
+  id: 'vibe', icon: '🚗', name: '2009 Pontiac Vibe', short: 'Vibe', engine: '2.4L 4-cylinder (Toyota 2AZ-FE)',
+  blurb: 'Your car: the larger 2.4L engine (you remembered 2.3 or 2.5; 2009 Vibes came with a 1.8L or a 2.4L) and a 5-speed manual, which on the 2.4L points to the front-wheel-drive GT. Built by Toyota alongside the Matrix and nearly identical to it, so Toyota Matrix 2.4L guides, videos and parts apply. Recalls and warranty programs are the exception: they are issued by brand.',
+  alerts: [
+    ['bad', 'Airbag inflator recalls: check now', 'Three recalls (<b>16V-340</b>, <b>17V-006</b>, <b>18V-024</b>) cover the passenger frontal airbag inflator, which may rupture and send metal fragments at occupants. Another (<b>14V-168</b>) covers the driver airbag connection. Check your VIN and get any open one done before carrying a front passenger.', ['ccVibe', 'nhtsa']],
+    ['warn', 'Other recalls on this model', 'Power window master switch can overheat and melt (12V-491, 15V-689); accelerator pedal sticking and floor mat entrapment (10V-018, 10V-024); brake vacuum port (09V-392, a small batch).', ['ccVibe']]
+  ],
+  specs: [
+    ['Engine', 'Toyota 2AZ-FE, 2.4L inline 4, VIN engine code 0', 'ok', ['vSpec', 'w2az']],
+    ['Output', '158 hp at 6,000 rpm, 162 lb-ft at 4,000 rpm', 'ok', ['vCars', 'vMw']],
+    ['Transmission', 'Yours: 5-speed manual (automatics were also offered)', 'ok', ['vMw', 'vCars']],
+    ['Fuel tank', '13.2 gal (50 L)', 'ok', ['vCap']],
+    ['Tires (GT)', 'P215/45R18. Use the door jamb label for your car.', 'ok', ['vCars']]
+  ],
+  parts: [
+    ['Spark plugs, GM', 'GM 19185432 for the 2.4L (replaces 88969636)', 'ok', ['vPlug']],
+    ['Spark plug gap', '0.043 in (1.1 mm)', 'ok', ['vSpec']],
+    ['Oil filter', 'WIX 51394 (short canister) listed for the 2.4L. Walmart: Super Tech ST4967 or ST4386, FRAM PH4967 or PH4386, TG4967, XG4967, Mobil 1 M1-103A (taller).', 'note', ['vFilter', 'oilGuide']]
+  ],
+  fluids: [
+    ['Engine oil', 'SAE 5W-20 meeting GM6094M with the API starburst', 'ok', ['vOil', 'vFluids']],
+    ['Oil capacity', '4.5 qt (4.3 L) with filter', 'ok', ['vCap']],
+    ['Coolant', 'DEX-COOL, 50/50 with clean drinkable water; 6.0 qt (5.7 L)', 'ok', ['vFluids', 'vCap']],
+    ['Manual transaxle (yours)', 'GM synthetic manual transmission fluid or SAE 75W-90 GL-5; 2.6 qt (2.5 L)', 'ok', ['vFluids', 'vSpec']],
+    ['Brake and clutch fluid', 'DOT 3', 'ok', ['vFluids']]
+  ],
+  torque: [
+    ['Wheel nuts', '76 lb-ft (103 N·m)', 'ok', ['vSpec']],
+    ['Spark plugs and drain plug', 'Not in the owner’s manual. Use the plug maker’s chart and a service manual.', 'note', []]
+  ],
+  issues: [
+    ['Oil consumption (2AZ-FE)', 'Owners of 2006 and later 2AZ-FE engines reported burning oil, often after about 45,000 miles; piston rings are the usual suspect. Toyota issued a service bulletin (TSB 0094-11) and a warranty program (ZE7) for its own 2AZ models, including the 2009 Matrix; the Vibe, sold by GM, is not listed. Check the dipstick at every fill-up.', ['w2az', 'vZe7']],
+    ['Head bolt threads', 'Some owners blame head gasket leaks on worn block threads at the rear head bolts. This one is disputed in the sources.', ['w2az']]
+  ],
+  codes: [],
+  schedule: {
+    note: 'From the GM owner’s manual. GM also lists severe conditions (towing, heavy stop-and-go traffic in 90 °F heat, hills, taxi or delivery use) ; for your manual transaxle, only towing brings in a fluid change.',
+    rows: [
+      ['Engine oil and filter', 'Every 5,000 mi or 3 months', 'ok', ['vSched']],
+      ['Rotate tires', 'Every 5,000 mi', 'ok', ['vSched']],
+      ['Engine air filter', 'Replace every 30,000 mi or 24 months; inspect more often in dusty conditions', 'ok', ['vSched']],
+      ['Cabin air filter', 'Inspect at 15,000 and 45,000 mi; replace at 30,000, 60,000, 90,000 and 120,000 mi', 'ok', ['vSched']],
+      ['Restraint system check, fuel system inspection', 'Every 30,000 mi (fuel system also every 24 months)', 'ok', ['vSched']],
+      ['Drive belt', 'Inspect at 60,000 mi or 48 months, then at 90,000 and 120,000 mi', 'ok', ['vSched']],
+      ['Valve clearance', 'Check at 60,000 and 120,000 mi (or 48 months)', 'ok', ['vSched']],
+      ['Spark plugs', 'Replace at 120,000 mi', 'ok', ['vSched']],
+      ['Manual transaxle fluid (yours)', 'Change every 30,000 mi only if towing', 'ok', ['vSched']],
+      ['Engine coolant (DEX-COOL)', 'Drain and refill at 150,000 mi or 5 years. At this age it is due by time.', 'ok', ['vSched']],
+      ['At each fuel fill', 'Check engine oil, coolant level, washer fluid and the hood latch', 'ok', ['vSched']]
+    ]
+  },
+  library: ['vSched', 'vPdf', 'vCap', 'libCharm', 'libChilton', 'vHaynes', 'ccVibe', 'nhtsa', 'vZe7', 'w2az', 'vCck', 'libBitog'],
+  jobs: ['recalls', 'vibe-oil', 'oil', 'brakes', 'fluids', 'gearoil', 'basics', 'lifting'],
+  videos: ['vPlug1', 'vPlug2', 'lift1'],
+  extVideos: ['vOil', 'vBrkF', 'vBrkR', 'vCool', 'vBatt', 'vHead', 'vWiper'],
+  links: ['vPdf', 'nhtsa']
+}
+];
+</script>
+<script data-file="data/jobs.js">
+// How-to jobs and general care pages. Section html is authored here (trusted). Marks: <mk ok|note|warn> via mk() in the app.
+GG.jobs = [
+{
+  id: 'recalls', icon: '🚨', car: '', title: 'Check recalls by VIN', time: '10 minutes',
+  summary: 'Look up open safety recalls for all three vehicles, including the Vibe’s Takata airbag recalls and the Soul’s park-outside recall.',
+  parts: [['Cost', 'Safety recall repairs are free at a franchised dealer for that brand', 'ok', ['nhtsa']], ['2009 Vibe', 'Passenger airbag inflator recalls 16V-340, 17V-006, 18V-024; driver airbag connection 14V-168. GM handles Vibe recalls; a Toyota dealer cannot do GM recalls.', 'ok', ['ccVibe']], ['2013 Soul', '23V-652 ABS module fire risk (park outside until fixed); 19V-120 engine computer update for converter overheating', 'ok', ['r23v652', 'r19v120']], ['2003 Tacoma', '05V-225 lower ball joints; 12V-542 spare tire carrier', 'ok', ['ccTaco', 'r05v225']]],
+  tools: ['Each vehicle’s 17-character VIN (bottom of the windshield on the driver side, the door jamb label, or the registration)'],
+  steps: [
+    'Open NHTSA’s recall lookup and enter one VIN at a time.',
+    'Read the result for each vehicle. “Recall incomplete” means the repair has not been recorded for that VIN.',
+    'Call a dealer for that brand (Chevrolet or Buick-GMC dealers handle Pontiac) with the recall number and VIN, and ask about parts availability.',
+    'For the Soul, park outside and away from buildings until 23V-652 is done.',
+    'For the Vibe, do not let anyone ride in the front passenger seat until any open airbag recall is fixed.',
+    'Log each completed recall in the service log with the dealer’s repair order number.',
+    'Check again every few months; new recalls are added to old vehicles.'
+  ],
+  notes: [['warn', 'Takata status is per VIN', 'Recall coverage for Takata inflators depends on the exact VIN, and some Vibes had a second inflator replacement after the first. Only the VIN lookup or a GM dealer can say whether yours is complete.', ['ccVibe', 'nhtsa']]],
+  videos: [],
+  sources: ['nhtsa', 'ccVibe', 'ccSoul', 'ccTaco', 'r23v652', 'r19v120', 'r05v225']
+},
+{
+  id: 'oil', icon: '🛢️', car: '', title: 'Oil and filter change', time: '45 minutes',
+  summary: 'Drain, filter and refill for all three engines, with the grade, capacity and filter for each.',
+  parts: [
+    ['Tacoma oil', 'SAE 5W-30; your 4WD 3RZ-FE takes 5.7 qt with filter', 'ok', ['tOil']],
+    ['Tacoma filter', 'Toyota 90915-YZZD1 or FRAM PH3614', 'ok', ['tFilter', 'ph3614']],
+    ['Soul oil', 'SAE 5W-20 recommended (5W-30 is in Kia’s chart); 3.49 qt drain and refill', 'ok', ['kiaVisc', 'kiaCap']],
+    ['Soul filter', 'FRAM PH9688 or equal', 'note', ['ph9688', 'oilGuide']],
+    ['Vibe oil', 'SAE 5W-20 meeting GM6094M; 4.5 qt with filter', 'ok', ['vOil', 'vCap']],
+    ['Vibe filter', 'WIX 51394 and equivalents listed for the 2.4L', 'note', ['vFilter', 'oilGuide']],
+    ['Drain plug gasket', 'New crush washer each change, matched to the plug at the counter', 'note', []]
+  ],
+  tools: ['Socket or wrench for the drain plug', 'Oil filter wrench that fits the filter', 'Drain pan and funnel', 'Nitrile gloves, rags', 'Ramps or jack and stands (see Safe lifting)', 'Torque wrench (drain plug values are in the service manuals, not the owner’s manuals)'],
+  steps: [
+    'Run the engine a few minutes so the oil flows, then shut it off. Park level and set the parking brake.',
+    'Raise the vehicle safely if you need room. Never work under a vehicle held only by a jack.',
+    'Remove the oil fill cap, then remove the drain plug and let it drain fully.',
+    'Clean the plug, fit a new washer, and reinstall it snug to the service manual figure. Do not overtighten into an aluminum pan.',
+    'Remove the filter, make sure the old gasket came off with it, oil the new gasket, and tighten by hand per the filter’s instructions.',
+    'Pour in a little less than the capacity, start the engine, check for leaks, shut off, wait a few minutes and top up to the full mark.',
+    'Recycle the used oil and filter (most parts stores take both). Log the date and mileage.'
+  ],
+  notes: [['note', 'Engines that use oil', 'The Soul is known for oil use and the Vibe’s 2AZ-FE can be too. Check both dipsticks at every fill-up, not just at oil changes, and log any top-ups so you can see the rate.', ['notes', 'w2az']]],
+  extVideos: ['soulOilFix', 'soulOilCck', 'vOil'],
+  videos: [],
+  sources: ['tOil', 'tFilter', 'ph3614', 'kiaVisc', 'kiaCap', 'ph9688', 'vOil', 'vCap', 'vFilter', 'oilGuide']
+},
+{
+  id: 'brakes', icon: '🛑', car: '', title: 'Brake pads and rotors', time: '1 to 2 hours per axle',
+  summary: 'Inspecting and replacing pads and rotors, with the lug torque and brake fluid for each vehicle.',
+  parts: [
+    ['Pads and rotors', 'Look up by VIN; front and rear differ, and trims differ', 'note', []],
+    ['Brake fluid, Tacoma', 'DOT 3', 'ok', ['tAtf']],
+    ['Brake fluid, Soul', 'DOT 3 or DOT 4', 'ok', ['kiaCool']],
+    ['Brake fluid, Vibe', 'DOT 3', 'ok', ['vFluids']],
+    ['Lug nuts', 'Tacoma 83 ft-lb; Soul 65-79 lb-ft; Vibe 76 lb-ft', 'ok', ['tLug', 'kiaTire', 'vSpec']],
+    ['Caliper bolts', 'Use the service manual figure for your vehicle', 'note', []]
+  ],
+  tools: ['Jack, jack stands, chocks', 'Lug wrench and torque wrench', 'Sockets for caliper and bracket bolts', 'C-clamp or caliper piston tool', 'Brake cleaner, wire brush, high-temperature brake lubricant', 'Bungee or wire to hang the caliper'],
+  steps: [
+    'Loosen the lug nuts on the ground, then raise and support the vehicle and remove the wheel.',
+    'Look at pad thickness through the caliper and check the rotor for deep grooves, a lip at the edge, or blue spots.',
+    'Remove the caliper and hang it; never let it hang by the hose.',
+    'Remove the pads and, if replacing, the caliper bracket and rotor. Clean rust from the hub face.',
+    'Clean and lightly lubricate the bracket slide pins and pad contact points. Fit new hardware if supplied.',
+    'Press the piston back slowly while watching the fluid reservoir so it does not overflow.',
+    'Reassemble, torque the bolts and lug nuts, then pump the pedal until firm before moving the vehicle.',
+    'Bed in the new pads with several moderate stops from about 35 mph, without coming to a full stop on hot brakes.'
+  ],
+  notes: [['note', 'Brake fluid ages', 'Brake fluid absorbs water over time. On vehicles this old, a flush is cheap insurance if it has never been done; use the type listed above for each one.', []]],
+  extVideos: ['tBrkF', 'tBleed', 'soulBrkF', 'soulBrkR', 'vBrkF', 'vBrkR'],
+  videos: [],
+  sources: ['tAtf', 'kiaCool', 'vFluids', 'tLug', 'kiaTire', 'vSpec', 'lib1a']
+},
+{
+  id: 'fluids', icon: '💧', car: '', title: 'Coolant and other fluids', time: '1 to 3 hours',
+  summary: 'Which coolant each vehicle takes, when to change it, and how to drain and refill it safely.',
+  parts: [
+    ['Tacoma coolant', 'Toyota Long Life Coolant or equal for aluminum engines; every 30,000 mi per the 2003 guide', 'ok', ['tAtf', 'tSched']],
+    ['Tacoma power steering', 'ATF DEXRON II or III (the steering uses ATF even on a manual truck)', 'ok', ['tPs']],
+    ['Soul coolant', 'Ethylene-glycol and distilled water; 6.87 qt', 'ok', ['kiaCool']],
+    ['Vibe coolant', 'DEX-COOL 50/50; 6.0 qt', 'ok', ['vFluids', 'vCap']],
+    ['Gear oils', 'See the manual transmission and differential oil job', 'ok', ['tAtf', 'kiaCap', 'vFluids']]
+  ],
+  tools: ['Drain pan sized for the coolant capacity', 'Funnel (a spill-free coolant funnel helps bleed air)', 'Pliers for hose clamps', 'Distilled water if mixing concentrate'],
+  steps: [
+    'Work only on a cold engine. Never open a hot radiator cap.',
+    'Open the radiator drain cock (or remove the lower hose) and drain into a pan. Coolant is poisonous and tastes sweet to pets; clean up spills right away.',
+    'Close the drain, fill with the correct coolant mix, and run the engine with the heater on high to purge air, topping up as the level drops.',
+    'Fill the overflow tank to the correct mark, then recheck the level cold the next morning.',
+    'Take used coolant and fluids to a recycling center or parts store that accepts them.'
+  ],
+  notes: [['warn', 'Do not mix coolant types', 'DEX-COOL (Vibe), Toyota Long Life (Tacoma) and Kia’s coolant use different chemistry. Flush fully when switching, and do not top off one with another.', ['vFluids', 'tAtf', 'kiaCool']]],
+  extVideos: ['vCool'],
+  videos: [],
+  sources: ['tAtf', 'tDiff', 'tSched', 'kiaCool', 'kiaCap', 'vFluids', 'vCap', 'vSched']
+},
+{
+  id: 'basics', icon: '🔋', car: '', title: 'Battery, bulbs and wipers', time: '15 to 30 minutes each',
+  summary: 'Quick checks and swaps you can do in a parking lot: battery test and terminals, bulbs, and wiper blades.',
+  parts: [
+    ['Battery', 'Match the group size and cold cranking amps on your current battery, or use the store’s lookup', 'note', []],
+    ['Bulbs', 'Use the bulb chart in each owner’s manual or the store’s lookup', 'note', ['vPdf']],
+    ['Wiper blades', 'Use the store’s lookup; the Vibe also has a rear blade', 'note', []]
+  ],
+  tools: ['10 mm wrench (common for battery terminals)', 'Terminal brush and baking soda solution', 'Nitrile gloves and eye protection', 'Multimeter, or a free test at a parts store'],
+  steps: [
+    'Battery: with the engine off, a healthy battery reads about 12.6 V. Most parts stores test batteries and charging systems free.',
+    'Disconnect the negative cable first and reconnect it last. Clean white or green corrosion with baking soda solution and a brush.',
+    'Batteries hold the car’s radio and idle settings; the engine may idle oddly for a few minutes after reconnecting.',
+    'Bulbs: never touch the glass of a halogen headlight bulb with bare fingers; skin oil shortens its life.',
+    'Wipers: lift the arm, press the release tab, slide the old blade off, and click the new one on. Lower the arm gently onto the glass.',
+    'Recycle the old battery where you buy the new one; most stores charge a core deposit until you return it.'
+  ],
+  notes: [],
+  extVideos: ['vBatt', 'vHead', 'vWiper'],
+  videos: [],
+  sources: ['vPdf', 'vCck', 'libCck']
+},
+{
+  id: 'taco-chain', icon: '⛓️', car: 'tacoma', title: 'Tacoma timing chain noise check', time: '1 hour to check; a weekend to repair',
+  summary: 'How to tell a tired 3RZ-FE timing chain, guide or tensioner from other front-of-engine noises before you commit to a big job.',
+  parts: [['Timing chain kit', 'Chain, guides, tensioner and gaskets for the 3RZ-FE; buy as a kit by VIN if needed', 'note', ['tChain']], ['Front cover sealant and oil pan gasket', 'Per the service manual', 'note', []]],
+  tools: ['Mechanic’s stethoscope or a long screwdriver', 'Flashlight', 'Valve cover gasket (if you open it)', 'Factory or Chilton procedure before any teardown'],
+  steps: [
+    'Listen at a cold start and again warm. A chain problem is usually a rattle or slap from the front of the engine that changes with rpm.',
+    'Use the stethoscope on the timing cover, the water pump, the alternator and the idler pulleys to find the loudest spot.',
+    'With the engine off, check belt tension and spin each pulley by hand. In one owner thread, a noise blamed on the chain was the water pump bearing; running a few seconds with the belt off proved it.',
+    'Check the oil on the dipstick and in the drain pan at the next change for plastic bits or glitter.',
+    'If the noise points to the chain, remove the valve cover and look at the upper guide and chain slack, and check the hydraulic tensioner on the timing cover.',
+    'A full chain job means the front cover and oil pan come off; on 4WD trucks the front differential is in the way. Plan a weekend and use the factory procedure.'
+  ],
+  notes: [['note', 'How common is it?', 'Owner reports describe chain, guide and tensioner wear on high-mileage 3RZ engines, often after low oil or long oil change intervals. No Toyota bulletin was found for it. Treat a rattle as a reason to inspect, not as proof of failure.', ['tChain']]],
+  videos: [],
+  sources: ['tChain', 'libCharm', 'libChilton', 'tTis', 'tWorld']
+},
+{
+  id: 'taco-front', icon: '🔩', car: 'tacoma', title: 'Tacoma ball joints and frame check', time: '1 hour to inspect',
+  summary: 'Inspect the lower ball joints (recall 05V-225), upper ball joints, and the frame before trusting jack stands under it.',
+  parts: [['Lower ball joints', 'Look up by VIN; confirm recall 05V-225 was completed first', 'ok', ['r05v225', 'ccTaco']], ['Upper ball joints', 'Look up by VIN', 'note', []]],
+  tools: ['Floor jack and stands (see Safe lifting)', 'Pry bar', 'Flashlight and a ball-peen hammer', 'Torque wrench'],
+  steps: [
+    'Check the frame first: tap along the rails behind the front wheels and near the rear spring hangers. Solid metal rings; rotten metal thuds or flakes through. Do not put stands on a weak spot.',
+    'Raise the front so the wheels hang. With a helper, grip the tire at top and bottom and rock it; movement at the ball joint means wear.',
+    'Use a pry bar under the tire to lift it and watch the lower ball joint for vertical play.',
+    'Look at the rubber dust boots for tears and grease leaks.',
+    'Toyota’s 2003 schedule calls for this inspection every 15,000 mi, or every 5,000 mi under special conditions.',
+    'If you replace ball joints, use the factory torque figures and new cotter pins, and get an alignment afterward.'
+  ],
+  notes: [['warn', 'Lower ball joint recall', 'Recall 05V-225 covers lower ball joints on these trucks: the joint can separate and cause loss of steering control. Check the VIN before buying parts.', ['r05v225', 'nhtsa']]],
+  videos: ['tBj'],
+  extVideos: ['tUbj'],
+  sources: ['r05v225', 'ccTaco', 'frameNews', 'tSched', 'lib1a']
+},
+{
+  id: 'soul-oiltest', icon: '🧾', car: 'soul', title: 'Soul oil consumption test and settlement', time: '1,000 miles of driving',
+  summary: 'Kia’s official oil consumption test (TSB ENG222), what the 2023 engine settlement covers, and the free knock sensor update.',
+  parts: [['Bulletin', 'Kia TSB ENG222, Excessive oil consumption, covers the 2012-2016 Soul 1.6L Gamma GDI', 'ok', ['kiaTsb']], ['Settlement', '15-year or 150,000-mile warranty for connecting rod bearing failure on the 2012-2016 Soul 1.6L GDI', 'ok', ['kiaSettleNews']], ['Required update', 'Knock sensor detection system (KSDS) software, free at a Kia dealer', 'ok', ['kiaSettleNews']]],
+  tools: ['Your service log', 'Receipts for oil changes and engine repairs'],
+  steps: [
+    'Ask a Kia dealer to check the VIN for open campaigns, including the KSDS update and recall 19V-120.',
+    'Ask for the ENG222 oil consumption test. The dealer fixes any leaks, warms the engine, tops the oil to full and seals the dipstick.',
+    'Drive about 1,000 miles normally, then return. More than 1 quart used in 1,000 miles counts as excessive.',
+    'If excessive, Kia’s first repair is a combustion chamber cleaning, followed by another 1,000-mile test. A second failure leads to an engine replacement.',
+    'Keep every receipt. The settlement reimburses some past repair costs for covered failures; claim details are on the settlement site.',
+    'Log the test dates, mileage and results in the service log.'
+  ],
+  notes: [
+    ['warn', 'Who pays', 'The bulletin tells dealers how to test and repair; it does not by itself make the work free. Your car is past Kia’s original powertrain warranty, so ask about goodwill. The settlement covers rod bearing failure, not oil use as such.', ['kiaTsb', 'kiaSettleNews']],
+    ['note', 'Your hotter plugs', 'The Denso 3499 plugs you chose are keeping fouling down, and that is your call. Mention them if a dealer inspects the plugs during the test.', ['notes']]
+  ],
+  videos: [],
+  sources: ['kiaTsb', 'kiaSettle', 'kiaSettleNews', 'r19v120', 'kiaTech']
+},
+{
+  id: 'soul-carbon', icon: '🌫️', car: 'soul', title: 'Soul GDI carbon buildup', time: 'Shop job, about half a day',
+  summary: 'Why direct-injection engines carbon up their intake valves, the warning signs, and the cleaning options.',
+  parts: [['Fuel', 'TOP TIER detergent gasoline, or Kia’s fuel additive every 7,500 mi', 'ok', ['kiaSched']], ['Cleaning', 'Walnut shell blasting (shop) or an intake valve cleaner spray', 'ok', ['kiaGdi']]],
+  tools: ['OBD-II scanner to read misfire codes', 'Your service log'],
+  steps: [
+    'Know the cause: on a GDI engine fuel sprays into the cylinder, so nothing washes the backs of the intake valves, and oil vapor from the PCV system bakes on.',
+    'Watch for rough idle, hesitation, misfire codes (P0300 to P0304), or a check engine light that returns after a tune-up.',
+    'Prevent it with on-time oil changes, a working PCV valve, and detergent fuel or Kia’s fuel additive.',
+    'For heavy buildup, walnut blasting is the proven fix: the intake comes off and the valves are blasted clean, one cylinder at a time.',
+    'Spray cleaners through the intake are easier and cheaper but less effective on heavy deposits.'
+  ],
+  notes: [
+    ['warn', 'Go easy with cylinder soaks', 'Your log records a P0420 after a large Seafoam cylinder soak made heavy smoke. Large solvent loads can overheat or foul the converter. Kia’s own ENG222 cleaning is done by a dealer with its own process.', ['notes', 'kiaTsb']],
+    ['ok', 'A real example', 'The Drive describes a 2013 Kia Soul that burned an exhaust valve after neglected carbon buildup.', ['kiaGdi']]
+  ],
+  videos: [],
+  sources: ['kiaGdi', 'kiaSched', 'kiaTsb', 'notes']
+},
+{
+  id: 'gearoil', icon: '⚙️', car: '', title: 'Manual transmission and differential oil', time: '1 hour per unit',
+  summary: 'Gear oil for all three manual transmissions, plus the Tacoma’s transfer case and both differentials, and how to drain and fill them.',
+  parts: [
+    ['Tacoma transmission', '75W-90, API GL-4 or GL-5; 2.6 qt', 'ok', ['tAtf']],
+    ['Tacoma transfer case', '75W-90, API GL-4 or GL-5; 1.1 qt', 'ok', ['tDiff']],
+    ['Tacoma front differential', '75W-90 hypoid, API GL-5; 1.2 qt', 'ok', ['tDiff']],
+    ['Tacoma rear differential', 'Hypoid API GL-5, SAE 90 above 0 °F; 2.6 to 3.1 qt depending on wheelbase and locker', 'ok', ['tDiff']],
+    ['Soul transaxle', '75W-85, API GL-4; 1.9-2.0 qt. Kia calls it fill for life', 'ok', ['kiaCap']],
+    ['Vibe transaxle', 'GM synthetic manual transmission fluid or 75W-90 GL-5; 2.6 qt', 'ok', ['vFluids', 'vSpec']],
+    ['Plug washers', 'New crush washers for fill and drain plugs, by VIN', 'note', []]
+  ],
+  tools: ['Socket, wrench or large hex bit for the plugs (sizes vary)', 'Gear oil pump that screws onto the bottle', 'Drain pan, rags, gloves', 'Jack and stands to keep the vehicle level', 'Torque wrench'],
+  steps: [
+    'Park level. Gear oil level is read at the fill hole, so the vehicle must sit level, not nose up on ramps.',
+    'Always loosen the fill plug first. If it will not come out, you have not yet drained a unit you cannot refill.',
+    'Remove the drain plug and drain fully. Warm oil drains faster; a short drive helps.',
+    'Clean the plugs (many are magnetic; a little fine paste is normal, chunks are not), fit new washers, and reinstall the drain plug.',
+    'Pump oil into the fill hole until it just starts to run out, then reinstall the fill plug.',
+    'Tacoma: do the transmission, transfer case, front and rear differentials the same way, each with its own oil from the list above.',
+    'Log the date, mileage and which units you did.'
+  ],
+  notes: [
+    ['ok', 'How often', 'Toyota’s 2003 schedule replaces Tacoma gear oils mainly under special conditions (rear and front differentials every 15,000 mi, transfer case every 30,000 mi, transmission at 30,000 and 90,000 mi). Kia says inspect the Soul’s every 37,500 mi; GM changes the Vibe’s only if towing. On vehicles this old with unknown history, one change now gives you a known starting point.', ['tSched', 'kiaSched', 'vSched']],
+    ['note', 'Clutch fluid', 'All three use brake fluid in the clutch hydraulics (DOT 3 for the Tacoma and Vibe, DOT 3 or DOT 4 for the Soul). Dark fluid or a clutch that engages near the floor is a sign it needs bleeding.', ['tAtf', 'vFluids', 'kiaCool']]
+  ],
+  videos: [],
+  sources: ['tAtf', 'tDiff', 'tSched', 'kiaCap', 'kiaSched', 'vFluids', 'vSpec', 'vSched']
+},
+{
+  id: 'vibe-oil', icon: '📏', car: 'vibe', title: 'Vibe oil use check (2AZ-FE)', time: '1,000 miles of driving',
+  summary: 'Measure how much oil the 2.4L uses so you know whether it is normal, rising, or time for a decision.',
+  parts: [['Oil', 'SAE 5W-20 meeting GM6094M; keep a quart in the car', 'ok', ['vOil']]],
+  tools: ['Your service log', 'A measuring cup or a marked quart bottle', 'A level parking spot'],
+  steps: [
+    'Fill to the full mark on a warm engine after waiting a few minutes, parked level. Note the odometer.',
+    'Check every fill-up in the same way. Add oil in measured amounts and log each top-up.',
+    'After 1,000 miles, add up what you added. Track the trend over several thousand miles rather than one reading.',
+    'Keep up with the 5,000-mile oil changes; low oil is what turns ring wear into engine damage.',
+    'If use keeps climbing, a compression and leak-down test tells you whether rings are the cause.'
+  ],
+  notes: [['warn', 'Toyota’s program does not list the Vibe', 'Toyota covered excessive oil use on many 2AZ cars, including the 2009 Matrix, under program ZE7. The Vibe was sold by GM and does not appear in that listing.', ['vZe7', 'w2az']]],
+  videos: [],
+  sources: ['w2az', 'vZe7', 'vOil', 'vSched', 'libBitog']
+},
+{
+  id: 'soul-tuneup', icon: '🔥', car: 'soul', title: 'Soul tune-up', time: 'Half a day',
+  summary: 'Plugs, coils, PCV valve, air filter, throttle body and MAP sensor on the 2013 Soul 1.6L GDI.',
+  parts: [['Spark plugs (4), your choice', 'Denso 3499 (SC16HR11), the hotter plug that is keeping oil fouling down; buy by part number', 'ok', ['denso3499', 'notes']], ['Catalog plug (reference only)', 'Kia 18846-10060 or NGK SILZKR6B10E', 'ok', ['kiaPlug', 'ngkSilz']], ['PCV valve', 'Kia 26740-32804 or 26740-2G000', 'ok', ['kiaPcv']], ['Coils (if weak)', 'Denso 673-8305, confirm by VIN', 'note', ['coil']], ['Intake gasket set (if the manifold comes off)', 'OEM or Fel-Pro by VIN', 'note', ['notes']], ['Engine air filter', 'Dry paper filter', 'note', ['notes']]],
+  tools: ['14 mm thin-wall spark plug socket with extension', 'Torque wrench (inch-pound range for small bolts)', '10 mm socket', 'Throttle body cleaner and a microfiber cloth', 'MAF or electronic sensor cleaner (safe for plastics)', 'OBD-II scanner'],
+  steps: [
+    'Work on a cold engine. Disconnect the negative battery cable if you will unplug sensors or the throttle body.',
+    'Pull the engine cover, unplug each coil, remove its bolt and lift it out. Blow debris out of the plug well before removing the plug.',
+    'Remove the plugs one at a time and look at each tip: wet black oil points to oil burning; white or blistered points to running hot. Keep them in cylinder order.',
+    'The Denso 3499 comes pre-gapped at 0.043 in (1.1 mm); you leave it as is. Thread each plug in by hand first, then torque to the plug maker’s figure.',
+    'Reinstall coils, checking the boots for cracks or carbon tracks. Replace coils that show tracking.',
+    'Replace the PCV valve. On this engine reaching it may mean lifting parts of the intake; if the intake manifold comes off, use new gaskets.',
+    'Clean the throttle body with cleaner sprayed on a cloth, not into the bore, with the plate held open by hand (key off).',
+    'Clean the MAP sensor (see the MAP sensor job).',
+    'Fit a new air filter. Reconnect the battery, start the engine, let it idle 10 minutes, then clear any codes and drive.'
+  ],
+  notes: [
+    ['ok', 'Why the hotter plug', 'A hotter plug runs its tip warmer, so oil deposits burn off instead of building up. You chose the Denso 3499 for this, and it is working. Keep an eye on the plug tips at each check; very white or blistered tips would mean it is running too hot.', ['notes']],
+    ['warn', 'Socket size', 'Your earlier notes said a 5/8 in (16 mm) socket. The Denso 3499 has a 14.3 mm hex, so it needs a 14 mm thin-wall plug socket.', ['denso3499']],
+    ['note', 'Plug life', 'Your notes give 80,000-100,000 miles for iridium plugs and a 15,000-20,000 mile check on an oil-burning engine. Reasonable, but not from a Kia schedule.', ['notes']],
+    ['note', 'Cleaning used plugs', 'Your notes suggest soaking only the tip in solvent and using a soft nylon brush, never a wire brush on the fine iridium tip. A fouled plug in an oil burner usually fouls again; replacement is the surer fix.', ['notes']]
+  ],
+  videos: ['soulPlug', 'soulPlug2', 'soulKnock'],
+  sources: ['kiaPlug', 'ngkSilz', 'denso3499', 'kiaPcv', 'coil', 'notes']
+},
+{
+  id: 'map', icon: '🌀', car: 'soul', title: 'Clean the MAP sensor', time: '30 minutes',
+  summary: 'Remove and clean the manifold absolute pressure sensor on the Soul’s intake manifold.',
+  parts: [['Cleaner', 'MAF or electronic sensor cleaner, plastic-safe', 'note', ['notes']]],
+  tools: ['10 mm socket (per your notes)', 'Small pick for the connector lock'],
+  steps: [
+    'Engine off and cool. Disconnect the negative battery cable.',
+    'Find the MAP sensor on the intake manifold (the videos show where it sits on this engine family).',
+    'Press the connector lock and unplug it. Remove the single retaining bolt.',
+    'Pull the sensor straight out with a slight twist. Do not pry on the plastic body.',
+    'Spray the sensing port with sensor cleaner. Do not touch the element or poke anything into the port. Let it air dry completely.',
+    'Check the O-ring; replace it if flattened or cracked. A leaking O-ring causes a vacuum leak (lean codes such as P0171).',
+    'Refit the sensor, snug the bolt (do not overtighten), plug it in and reconnect the battery.'
+  ],
+  notes: [
+    ['note', 'Model years in the videos', 'The clearest video shows a 2014-2019 Soul. Your 2013 is the first generation, so the routing around the sensor may differ.', []],
+    ['note', 'Torque', 'Your notes give about 7 ft-lb (84 in-lb). Not confirmed in a Kia source; snug is enough for a small bolt into the manifold.', ['notes']]
+  ],
+  videos: ['soulMap', 'soulMap2'],
+  sources: ['notes']
+},
+{
+  id: 'o2', icon: '🧪', car: 'soul', title: 'O2 sensors and the downstream spacer', time: '1 to 2 hours',
+  summary: 'Upstream 5-wire wideband sensor (B1S1), downstream sensor (B1S2), clearing P0130 and P0420, and what the spacer does.',
+  parts: [['Upstream (B1S1)', 'Denso 234-5055 or NTK 27093 (5-wire wideband); OEM 39210-2B210', 'ok', ['wm5055', 'pg27093', 'kiaO2']], ['Downstream (B1S2)', 'OEM 39210-2B220; match aftermarket by VIN', 'ok', ['kiaO2']], ['Spacer (optional)', 'M18 × 1.5 O2 sensor spacer, straight or angled', 'note', ['notes']]],
+  tools: ['7/8 in (22 mm) slotted O2 sensor socket; an offset version helps near heat shields', 'Breaker bar and torque wrench', 'Penetrating oil', 'OBD-II scanner', 'Jack stands or ramps for the downstream sensor'],
+  steps: [
+    'Identify the sensor. Bank 1 Sensor 1 is upstream, before the catalytic converter, and reads the air/fuel mixture. Sensor 2 is after the converter and watches the converter.',
+    'Unplug the connector first and free the wire from its clips so it does not twist.',
+    'Loosen the sensor with the slotted socket. A warm (not hot) exhaust often releases it more easily; penetrating oil helps on the downstream sensor.',
+    'New sensors usually come with anti-seize already on the threads. If not, use only the anti-seize supplied, on the threads only, never on the tip.',
+    'Thread in by hand, then torque to 26-33 ft-lb (or hand tight plus 1/2 to 3/4 turn).',
+    'Route and clip the wire the way the old one ran, away from the exhaust. Plug it in.',
+    'Clear codes with the scanner and drive normally so the computer can relearn fuel trims.'
+  ],
+  notes: [
+    ['warn', 'The wrong-part story', 'The first upstream number from your notes (NTK 24388) is a 4-wire narrowband sensor and does not fit. The 1.6L GDI uses a 5-wire wideband air/fuel sensor: Denso 234-5055 or NTK 27093.', ['pg5055', 'te27093', 'notes']],
+    ['note', 'P0420 after the Seafoam soak', 'Your notes blamed the heavy smoke for coating the converter and suggested a 15-20 minute highway drive, clearing the code and watching 100-150 miles. Cataclean was rated at a 20-30% success rate there; no source was found for that figure. With recall 19V-120 on this engine, have the converter and recall status checked first.', ['notes', 'r19v120']],
+    ['warn', 'About the downstream spacer', 'A spacer moves Sensor 2 out of the exhaust flow so it stops seeing a weak converter, which hides P0420. Federal law makes it illegal for anyone to knowingly remove or render inoperative an emission control, or to install a part whose main effect is to defeat one, whether or not your state inspects cars. Penalties for individuals are per vehicle. The spacer can also hide a converter that is failing because of the engine damage that recall 19V-120 addresses.', ['epaTamper', 'r19v120']],
+    ['ok', 'Handling tips from NGK', 'Do not drop a new sensor (the ceramic can crack), do not use an impact wrench, keep oil, cleaners and silicone away from it.', ['ngkO2']]
+  ],
+  videos: ['soulO2up', 'soulO2dn'],
+  sources: ['wm5055', 'pg5055', 'pg27093', 'te27093', 'kiaO2', 'ngkO2', 'epaTamper', 'r19v120', 'notes']
+},
+{
+  id: 'rack', icon: '🛞', car: 'tacoma', title: 'Tacoma steering rack and pump', time: 'A weekend',
+  summary: 'Replacing the power steering rack and pump on the 2003 Tacoma 2.7L, with the truck on jack stands.',
+  parts: [['Fluid', 'ATF DEXRON II or III; buy 2 to 3 qt for filling and bleeding', 'ok', ['tPs']], ['Rack and pump', 'Match by VIN: 2WD and 4WD trucks use different racks', 'note', []], ['Crush washers and O-rings', 'New ones for each banjo fitting and line', 'note', []]],
+  tools: ['Floor jack that reaches the frame (see Safe lifting)', 'Jack stands rated for the truck, wheel chocks', 'Flare nut (line) wrenches, commonly 14 mm and 17 mm', 'Tie rod end puller', 'Breaker bar, sockets, torque wrench', 'Drain pan, rags, a turkey baster for the reservoir', 'Steering wheel lock or a strap'],
+  steps: [
+    'Chock the rear wheels, raise the front from a solid point and set both frame rails on jack stands. Remove both front wheels. Ramps will not work: the wheels must be off the ground to free the tie rods and move the rack.',
+    'Center the steering and lock or strap the steering wheel in the cab so it cannot turn while the shaft is disconnected. A spinning wheel can damage the clock spring behind the airbag.',
+    'Remove the skid plate or splash shield. Pull fluid out of the reservoir with a baster.',
+    'Disconnect the outer tie rod ends from the knuckles with a puller.',
+    'Mark the intermediate shaft to the rack’s input shaft, then remove the pinch bolt.',
+    'Disconnect the pressure and return lines with flare nut wrenches (open-end wrenches round these soft fittings). Cap the lines.',
+    'Remove the rack mounting bolts and work the rack out to one side.',
+    'For the pump, remove the belt, the lines and the pump bolts. On the 2.7L your notes say the pump is reached through the driver-side wheel well with the splash shield off.',
+    'Install in reverse with new seals. Torque fasteners to the factory service manual or the rack’s instruction sheet.',
+    'Fill with ATF DEXRON II or III. Bleed: with the front wheels off the ground, turn lock to lock several times engine off, top up, then start the engine and turn lock to lock slowly, topping up until no bubbles appear. Do not hold the wheel at full lock.',
+    'Check the level with the engine running using the HOT or COLD range on the dipstick, check every fitting for leaks, then get a front-end alignment. A new rack changes toe.'
+  ],
+  notes: [
+    ['note', 'Bleeding count', 'Your notes say 15-20 lock-to-lock turns engine off. That is a common shop method, not from a Toyota source; follow the rack maker’s instructions if they differ.', ['psGuide']],
+    ['ok', 'Fluid level check', 'Check with the engine running. Cold fluid (32-104 °F) reads in the COLD range; hot fluid (104-176 °F, after about 20 minutes of driving) in the HOT range. Do not overfill.', ['tPs']]
+  ],
+  videos: ['tRack1', 'tRack2', 'tLines', 'tPump1', 'tPump2'],
+  sources: ['tPs', 'tOil', 'psGuide']
+},
+{
+  id: 'lifting', icon: '🏗️', car: '', title: 'Safe lifting', time: 'Read first',
+  summary: 'Floor jacks, jack stands and chocks for all three vehicles.',
+  parts: [['Jack stands', 'A matched pair or two, rated above the vehicle’s weight', 'note', ['psGuide']], ['Floor jack', 'Reach high enough for the Tacoma’s frame', 'note', ['psGuide']], ['Wheel chocks', '2', 'note', []]],
+  tools: ['Flat, hard ground (concrete, not asphalt on a hot day)', 'Rubber pad or a block of hardwood for the stand saddle', 'Flashlight'],
+  steps: [
+    'Park on level concrete. Automatic in Park, manual in gear, and chock the wheels that stay on the ground.',
+    'Lift only at a lifting point: the frame or a crossmember on the Tacoma, the reinforced pinch welds or the points shown in the owner’s manual on the Soul and Vibe.',
+    'Raise slowly, then set the stands under a solid frame or pinch-weld point at the same height on both sides. Lock the stand pins.',
+    'Lower the jack until the weight rests on the stands. Leave the jack lightly in place as a backup.',
+    'Shake the vehicle firmly before you go under. If anything moves, lift it again and reset the stands.',
+    'Never work under a vehicle held only by a jack, on bricks or blocks, or on a single stand.'
+  ],
+  notes: [
+    ['note', 'Tacoma stand height', 'Your notes suggest 6-ton stands set near 19-21 in for the Tacoma, because 3-ton stands are near the top of their range at that height, and a long-reach floor jack (about 20-24 in of lift) from the front crossmember. These are reasonable but come from the earlier guide, not a Toyota source.', ['psGuide']]
+  ],
+  videos: ['lift1', 'lift2'],
+  sources: ['psGuide']
+}
+];
+
+GG.care = [
+{
+  id: 'mold', icon: '🧽', title: 'Mold in the interior', summary: 'Removing white mold from cloth seats and keeping it from coming back.',
+  sections: [
+    ['Protect yourself first', '<ul><li>Wear an N-95 respirator, long gloves and goggles without vent holes. <mk ok src="epaMold"></li><li>Open every door and work outside on a dry day.</li><li>Never mix bleach with cleaners that contain ammonia. <mk ok src="epaMold"></li></ul>'],
+    ['Clean', '<ol class="gg-steps"><li>Vacuum seats, carpet, headliner and belts with a HEPA vacuum, then empty it outdoors. <mk note src="moldGuide"></li><li>Mist (do not soak) the fabric with an upholstery cleaner made for mildew, or equal parts white vinegar and warm water. Test a hidden spot first. <mk note src="moldGuide"></li><li>Work it in with a soft brush and blot with clean microfiber until the towel stays clean.</li><li>Avoid bleach on cloth upholstery; it can discolor fabric.</li></ol>'],
+    ['Dry: the step that matters most', '<p>Mold grows where things stay wet. EPA’s rule of thumb for buildings is to dry wet materials within 24-48 hours. <mk ok src="epaMold"> Leave doors open in the sun with a fan blowing across the seats, then run a dehumidifier in the closed car overnight. Press on the cushions; if moisture comes out, extract it and dry again.</p><p>Badly contaminated porous material (seat foam, carpet pad) may need replacing. EPA suggests a professional for areas over about 10 square feet. <mk ok src="epaMold"></p>'],
+    ['Keep it away', '<ul><li>Aim for cabin humidity below 60 percent, ideally 30-50 percent. <mk ok src="epaMold"> A small hygrometer in the car shows it.</li><li>Leave moisture absorbers (for example DampRid or silica gel) on the floor while the car sits. <mk note src="moldGuide"></li><li>Run the heater on high with fresh air for about 10 minutes to dry the ducts, and replace the cabin air filter. <mk note src="moldGuide"></li><li>Find the water source: wet carpet under the mats often means a leaking door seal, sunroof drain or heater core.</li><li>Air the car out every week or two while it sits.</li></ul>']
+  ],
+  videos: ['mold1', 'mold2'], sources: ['epaMold', 'cdcMold', 'moldGuide']
+},
+{
+  id: 'storage', icon: '🅿️', title: 'Storing a car that sits', summary: 'Battery, fuel, tires, brakes and pests for the spare car.',
+  sections: [
+    ['Before it sits', '<ul><li>Wash and dry it inside and out, and clear out food and wrappers. <mk ok src="aaaStore"></li><li>Fill the tank and add fuel stabilizer, then drive 5-10 miles so treated fuel reaches the engine. <mk ok src="aaaStore"> Stabilized fuel keeps up to about 12 months. <mk ok src="edStore"></li><li>Change the oil if it is due, so old acidic oil is not sitting in the engine. <mk ok src="edStore"></li><li>Inflate tires to the door-label pressure; AAA suggests about 10 psi extra for longer stays to limit flat spots (let it back out before driving). <mk ok src="aaaStore"></li></ul>'],
+    ['While it sits', '<ul><li>Keep the battery on a maintenance charger, or disconnect the negative cable. <mk ok src="aaaStore"></li><li>Or start it every two weeks and drive about 15 minutes, long enough to get fully warm. <mk ok src="edStore"></li><li>Do not set the parking brake for long storage; pads can stick to rotors. Use Park or a gear and wheel chocks. <mk ok src="aaaStore"></li><li>Block the tailpipe and air intake against rodents (steel wool works), and leave a note on the steering wheel to remove it. <mk ok src="edStore"></li><li>Use a breathable cover outdoors. Desiccant packs help in humid weather. <mk ok src="aaaStore"></li><li>Keep it insured; a lapse can raise rates. <mk ok src="edStore"></li></ul>'],
+    ['For the Soul specifically', '<p>Until the ABS module recall (23V-652) is done, park it outside and away from the house or garage. <mk ok src="r23v652"></p>']
+  ],
+  videos: [], sources: ['edStore', 'aaaStore', 'r23v652']
+},
+{
+  id: 'filters', icon: '🛢️', title: 'Oil filters at Walmart', summary: 'Filter numbers for all three vehicles and what the tiers mean.',
+  sections: [
+    ['Which number fits', '<p>Checked numbers are marked. The Walmart brand numbers come from your earlier filter guide; confirm them in the store’s parts finder by year, make, model and engine before buying.</p>@@FILTERTABLE@@'],
+    ['What the tiers mean', '<ul><li><b>Super Tech and FRAM Extra Guard</b> are rated for about 10,000 miles; fine for normal 5,000 to 7,500 mile changes. <mk note src="oilGuide"></li><li><b>FRAM Tough Guard</b> (15,000) and <b>FRAM Ultra Synthetic and Mobil 1 Extended Performance</b> (20,000) use synthetic media and sturdier parts. <mk note src="oilGuide"></li><li>A filter’s mileage rating does not extend the oil change interval in the owner’s manual. For an engine that burns oil (the Soul, and often a 2AZ-FE), shorter intervals with a basic filter make more sense than a long-life filter.</li><li>Silicone anti-drain-back valves (FRAM) help on cars that sit, since oil stays in the filter. <mk note src="oilGuide"></li></ul>'],
+    ['Comparison figures', '<p class="gg-note">Your earlier guide compared efficiency numbers (for example 95 percent versus 99 percent at 30 microns) and end-cap materials. These are maker claims as summarized there and were not re-checked, so they are left out here.</p>']
+  ],
+  videos: [], sources: ['tFilter', 'ph3614', 'ph9688', 'vFilter', 'oilGuide']
+}
+];
+GG.filterRows = [
+  ['Tacoma 2.7L', 'Toyota 90915-YZZD1 <mk ok src="tFilter">; FRAM PH3614 <mk ok src="ph3614">', 'ST3614, PH3614, TG3614, XG3614, M1-102A'],
+  ['Soul 1.6L', 'FRAM PH9688 <mk note src="ph9688">', 'ST9688, PH9688, TG9688, XG9688, M1-104A'],
+  ['Vibe 2.4L', 'WIX 51394 (short) <mk ok src="vFilter">', 'ST4967 or ST4386, PH4967 or PH4386, TG4967 or TG4386, XG4967, M1-103A (taller)']
+];
+</script>
+<script data-file="js/app.js">
+// ── Helpers ──
+var S = { view: 'home', id: null, rendered: false, first: true, editId: null };
+function $(id) { return document.getElementById(id); }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function nav(h) { if (location.hash === h) route(); else location.hash = h; }
+function toast(t) { var el = $('gg-toast'); el.textContent = t; el.style.display = 'block'; clearTimeout(el._t); el._t = setTimeout(function () { el.style.display = 'none'; }, 2200); }
+function load(key, dflt) { try { var v = JSON.parse(localStorage.getItem(key) || 'null'); return v == null ? dflt : v; } catch (e) { return dflt; } }
+function save(key, v) { try { localStorage.setItem(key, JSON.stringify(v)); return true; } catch (e) { toast('Could not save: browser storage is blocked or full'); return false; } }
+function car(id) { return GG.cars.filter(function (c) { return c.id === id; })[0]; }
+function ext(url, text, title) { return '<a href="' + esc(url) + '" target="_blank" rel="noopener"' + (title ? ' title="' + esc(title) + '"' : '') + '>' + text + ' ↗</a>'; }
+function srcShort(id) { var s = GG.src[id]; if (!s) return ''; if (s[3]) return s[3]; var t = s[0].split(/[:,(]/)[0].trim(); return t.length > 42 ? t.slice(0, 40) + '…' : t; }
+function srcLink(id) { var s = GG.src[id]; if (!s) return ''; return s[1] ? ext(s[1], esc(srcShort(id)), s[0]) : '<span title="' + esc(s[0]) + '">' + esc(srcShort(id)) + '</span>'; }
+var MK = { ok: ['✔', 'Checked against a source'], note: ['●', 'From your notes or an earlier guide, not confirmed'], warn: ['⚠', 'Correction, or sources disagree'] };
+function mk(m) { var k = MK[m] || MK.note; return '<span class="gg-mk ' + (MK[m] ? m : 'note') + '" title="' + k[1] + '" aria-label="' + k[1] + '">' + k[0] + '</span>'; }
+// <mk ok src="id"> inside authored html becomes a mark plus a source link
+function mkTags(html) { return html.replace(/<mk (ok|note|warn) src="([^"]*)">/g, function (_, m, id) { return mk(m) + (id ? ' <small class="gg-note">' + srcLink(id) + '</small>' : ''); }); }
+function vidLink(key) { var v = GG.vid[key]; if (!v) return ''; return '<li><a href="https://www.youtube.com/watch?v=' + v[1] + '" target="_blank" rel="noopener"><span class="pl" aria-hidden="true">▶</span><span>' + esc(v[0]) + ' ↗<small>YouTube · ' + esc(v[2]) + '</small></span></a></li>'; }
+function extVidLink(key) { var v = GG.extVid[key]; if (!v) return ''; return '<li><a href="' + esc(v[1]) + '" target="_blank" rel="noopener"><span class="pl" aria-hidden="true">▶</span><span>' + esc(v[0]) + ' ↗<small>' + esc(v[2]) + '</small></span></a></li>'; }
+function crumb(items) { return '<nav class="gg-crumb" aria-label="Breadcrumb">' + items.map(function (it, i) { return i < items.length - 1 ? '<a href="' + it[1] + '">' + esc(it[0]) + '</a><span aria-hidden="true">›</span>' : '<span aria-current="page">' + esc(it[0]) + '</span>'; }).join('') + '</nav>'; }
+function table(heads, rows) { return '<div class="gg-tw"><table class="gg-t gg-stack"><thead><tr>' + heads.map(function (h) { return '<th scope="col">' + h + '</th>'; }).join('') + '</tr></thead><tbody>' + rows.join('') + '</tbody></table></div>'; }
+function factTable(rows, heads) {
+  heads = heads || ['Item', 'Value', 'Source'];
+  return table(heads, rows.map(function (r) { return '<tr><td data-label="' + heads[0] + '">' + esc(r[0]) + '</td><td data-label="' + heads[1] + '">' + mk(r[2]) + ' ' + r[1] + '</td><td data-label="Source" class="src">' + (r[3].length ? r[3].map(srcLink).join('<br>') : '<span class="gg-note">Service manual</span>') + '</td></tr>'; }));
+}
+function callout(kind, title, html, srcs) { return '<div class="gg-callout ' + kind + '"><b>' + esc(title) + '</b><p>' + html + (srcs && srcs.length ? ' <small class="gg-note">' + srcs.map(srcLink).join(' · ') + '</small>' : '') + '</p></div>'; }
+function libItem(id) { var s = GG.src[id]; if (!s) return ''; return '<li>' + (s[1] ? ext(s[1], esc(s[0])) : esc(s[0])) + '<br><small>' + esc(s[2]) + '</small></li>'; }
+function tile(h, ic, t, d) { return '<a class="gg-tile" href="' + h + '"><span class="ic" aria-hidden="true">' + ic + '</span><span><b>' + esc(t) + '</b><small>' + esc(d) + '</small></span></a>'; }
+function fmtMiles(n) { return n == null || n === '' || !isFinite(n) ? '' : Number(n).toLocaleString('en-US') + ' mi'; }
+function fmtDate(d) { if (!d) return ''; var p = d.split('-'); if (p.length !== 3) return d; return ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][+p[1] - 1] + ' ' + (+p[2]) + ', ' + p[0]; }
+
+// ── Theme and sheet ──
+function ggThemeCycle() { var c = ggThemePref(), n = c === 'auto' ? 'light' : c === 'light' ? 'dark' : 'auto'; try { localStorage.setItem(GG_THEME_KEY, n); } catch (e) { /* storage blocked */ } ggThemeApply(); ggThemePaint(); toast('Theme: ' + n[0].toUpperCase() + n.slice(1)); }
+function ggThemePaint() { var c = ggThemePref(); document.querySelectorAll('.gg-theme-i').forEach(function (el) { el.textContent = c === 'dark' ? '🌙' : c === 'light' ? '☀️' : '🖥️'; }); document.querySelectorAll('.gg-theme-n').forEach(function (el) { el.textContent = 'Theme: ' + c[0].toUpperCase() + c.slice(1); }); }
+function ggMore(open, which) {
+  var w = $('gg-more'); w.classList.toggle('open', open);
+  if (open) { w.querySelectorAll('[data-sheet]').forEach(function (d) { d.hidden = d.getAttribute('data-sheet') !== which; }); S.sheet = which; var b = w.querySelector('[data-sheet="' + which + '"] button'); if (b) b.focus(); }
+}
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && $('gg-more').classList.contains('open')) { ggMore(false); var m = document.querySelector('#gg-bottom [data-v="' + (S.sheet || 'more') + '"]'); if (m) m.focus(); } });
+// Enter or Space on any element marked data-kb (family standard)
+document.addEventListener('keydown', function (e) {
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  var t = e.target;
+  if (!t || !t.hasAttribute || !t.hasAttribute('data-kb')) return;
+  e.preventDefault();
+  t.click();
+});
+
+
+// ── Router ──
+var VIEWS = {};
+function route() {
+  var h = (location.hash || '#/').replace(/^#\/?/, ''), parts = h.split('/');
+  var v = parts[0] || 'home', id = parts[1] || null;
+  if (!VIEWS[v]) { v = 'home'; id = null; }
+  S.view = v; S.id = id;
+  var tab = v, isCar = !!car(v);
+  document.querySelectorAll('.gg-tab,#gg-bottom button').forEach(function (b) { var dv = b.getAttribute('data-v'), on = dv === tab || (dv === 'cars' && isCar) || (dv === 'more' && (v === 'care' || v === 'help' || v === 'sources' || v === 'library')); b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+  var main = $('main'), out = VIEWS[v](id);
+  main.innerHTML = '<div class="view">' + out.html + '</div>';
+  document.title = (out.title ? out.title + ' · ' : '') + 'Garage Guide';
+  if (out.after) out.after();
+  if (!S.first) { window.scrollTo(0, 0); main.focus({ preventScroll: true }); }
+  S.first = false; S.rendered = true;
+}
+
+// ── Home ──
+VIEWS.home = function () {
+  var html = '<section class="gg-hero"><div class="gg-eyebrow">Garage Guide</div><h1>Three vehicles, one notebook</h1><p class="gg-lead">Specs, part numbers, fluids and torque values for the Tacoma, the Soul and the Vibe, checked against owner’s manuals and parts catalogs, with how-to jobs, videos and a service log that stays in this browser.</p>' +
+    '<p class="gg-note">' + mk('ok') + ' checked against a source · ' + mk('note') + ' from your notes or an earlier guide, not confirmed · ' + mk('warn') + ' correction or disagreement</p></section>';
+  var alerts = [];
+  GG.cars.forEach(function (c) { c.alerts.forEach(function (a) { if (a[0] === 'bad') alerts.push('<li><a href="#/' + c.id + '">' + esc(c.short) + '</a>: ' + esc(a[1]) + '</li>'); }); });
+  if (alerts.length) html += '<div class="gg-callout bad"><b>Safety recalls to check first</b><ul>' + alerts.join('') + '</ul></div>';
+  html += '<h2>Vehicles</h2><div class="gg-tiles">' + GG.cars.map(function (c) { var last = lastEntry(c.id); return tile('#/' + c.id, c.icon, c.name, c.engine + (last ? ' · last log ' + fmtDate(last.date) : '')); }).join('') + '</div>';
+  html += '<h2>Jobs</h2><div class="gg-tiles">' + GG.jobs.map(function (j) { return tile('#/jobs/' + j.id, j.icon, j.title, j.summary); }).join('') + '</div>';
+  html += '<h2>General care</h2><div class="gg-tiles">' + GG.care.map(function (j) { return tile('#/care/' + j.id, j.icon, j.title, j.summary); }).join('') + tile('#/log', '📒', 'Service log', 'Mileage, dates and notes for each vehicle') + tile('#/library', '📚', 'Library', 'Manuals, schedules, recalls, forums and video libraries') + '</div>';
+  return { html: html };
+};
+
+// ── Vehicle pages ──
+function viewCar(c) {
+  var html = crumb([['Home', '#/'], [c.name, '']]);
+  html += '<section class="gg-hero"><div class="gg-eyebrow">' + esc(c.engine) + '</div><h1>' + c.icon + ' ' + esc(c.name) + '</h1><p class="gg-lead">' + esc(c.blurb) + '</p><div class="gg-row gg-noprint">' +
+    [['schedule', 'Schedule'], ['specs', 'Specs'], ['parts', 'Parts'], ['fluids', 'Fluids'], ['torque', 'Torque'], ['codes', 'Codes and fixes'], ['jobs', 'Jobs'], ['videos', 'Videos'], ['library', 'Library']].map(function (x) { return '<button type="button" class="btn btn-s" onclick="jump(\'vsec-' + x[0] + '\')">' + x[1] + '</button>'; }).join('') + '</div></section>';
+  c.alerts.forEach(function (a) { html += callout(a[0], a[1], a[2], a[3]); });
+  html += logSummary(c);
+  html += '<section class="gg-sec" id="vsec-schedule"><h2>Maintenance schedule</h2><p class="gg-note">' + esc(c.schedule.note) + '</p>' + factTable(c.schedule.rows, ['Item', 'When', 'Source']) + '<p class="gg-note">Whichever comes first, miles or time. Log each service in the <a href="#/log/' + c.id + '">service log</a>.</p></section>';
+  html += '<section class="gg-sec" id="vsec-specs"><h2>Specs</h2>' + factTable(c.specs) + '</section>';
+  html += '<section class="gg-sec" id="vsec-parts"><h2>Part numbers</h2>' + factTable(c.parts) + '<p class="gg-note">Confirm every part by VIN at the counter or in the store’s parts finder. Catalogs change and trim levels differ.</p></section>';
+  html += '<section class="gg-sec" id="vsec-fluids"><h2>Fluids and capacities</h2>' + factTable(c.fluids) + '<p class="gg-note">Capacities are approximate. Fill slightly under, run the engine, then top up to the mark.</p></section>';
+  html += '<section class="gg-sec" id="vsec-torque"><h2>Torque values</h2>' + factTable(c.torque) + '</section>';
+  html += '<section class="gg-sec"><h2>Known issues</h2><ul>' + c.issues.map(function (i) { return '<li><b>' + esc(i[0]) + ':</b> ' + esc(i[1]) + ' <small class="gg-note">' + i[2].map(srcLink).join(' · ') + '</small></li>'; }).join('') + '</ul></section>';
+  html += '<section class="gg-sec" id="vsec-codes"><h2>Codes and fixes</h2>' + (c.codes.length ? '<p class="gg-note">From your notes (owner history).</p>' + table(['Code', 'Meaning', 'What happened'], c.codes.map(function (r) { return '<tr><td data-label="Code"><b>' + esc(r[0]) + '</b></td><td data-label="Meaning">' + esc(r[1]) + '</td><td data-label="What happened">' + esc(r[2]) + '</td></tr>'; })) : '<p>No codes recorded yet.</p>') +
+    '<p class="gg-note">Add new codes and repairs in the <a href="#/log/' + c.id + '">service log</a> (choose “Code or diagnosis”).</p></section>';
+  var jobs = GG.jobs.filter(function (j) { return c.jobs.indexOf(j.id) >= 0; });
+  if (jobs.length) html += '<section class="gg-sec" id="vsec-jobs"><h2>Jobs for this vehicle</h2><div class="gg-tiles" style="margin:0">' + jobs.map(function (j) { return tile('#/jobs/' + j.id, j.icon, j.title, j.summary); }).join('') + '</div></section>';
+  html += '<section class="gg-sec" id="vsec-videos"><h2>Videos and references</h2><ul class="gg-vids">' + c.videos.map(vidLink).join('') + (c.extVideos || []).map(extVidLink).join('') + '</ul><p class="gg-note" style="margin-top:10px">Videos are by independent creators. Check the model year and engine in each one.</p><ul class="gg-src">' + c.links.map(function (id) { return '<li>' + srcLink(id) + ' <small>' + esc(GG.src[id][0]) + '</small></li>'; }).join('') + '</ul></section>';
+  html += '<section class="gg-sec" id="vsec-library"><h2>Library</h2><p class="gg-note">Manuals, schedules, recall lists, forums and service information for this vehicle. The <a href="#/library">shared Library</a> groups everything for all three.</p><ul class="gg-src">' + c.library.map(libItem).join('') + '</ul></section>';
+  return { html: html, title: c.name };
+}
+GG.cars.forEach(function (c) { VIEWS[c.id] = function () { return viewCar(c); }; });
+
+// ── Jobs and care ──
+VIEWS.jobs = function (id) {
+  if (!id) return { title: 'Jobs', html: crumb([['Home', '#/'], ['Jobs', '']]) + '<h1>How-to jobs</h1><p class="gg-lead">Step-by-step jobs with parts, tools and videos. Read Safe lifting before any job that puts you under a vehicle.</p><div class="gg-tiles">' + GG.jobs.map(function (j) { var c = car(j.car); return tile('#/jobs/' + j.id, j.icon, j.title, (c ? c.short + ' · ' : 'All vehicles · ') + j.time); }).join('') + '</div>' };
+  var j = GG.jobs.filter(function (x) { return x.id === id; })[0]; if (!j) return VIEWS.jobs();
+  var c = car(j.car);
+  var html = crumb([['Home', '#/'], ['Jobs', '#/jobs'], [j.title, '']]);
+  html += '<h1>' + j.icon + ' ' + esc(j.title) + '</h1><p class="gg-lead">' + esc(j.summary) + '</p><p class="gg-row"><span class="gg-pill">' + (c ? esc(c.name) : 'All vehicles') + '</span><span class="gg-pill">' + esc(j.time) + '</span>' + (c ? ' <a href="#/' + c.id + '">Vehicle page</a>' : '') + '</p>';
+  if (j.id !== 'lifting') html += '<p class="gg-note">Lifting the vehicle? Read <a href="#/jobs/lifting">Safe lifting</a> first.</p>';
+  html += '<div class="gg-grid2"><section class="gg-sec"><h2>Parts</h2>' + factTable(j.parts) + '</section><section class="gg-sec"><h2>Tools</h2><ul>' + j.tools.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></section></div>';
+  html += '<section class="gg-sec"><h2>Steps</h2><ol class="gg-steps">' + j.steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol></section>';
+  j.notes.forEach(function (n) { html += callout(n[0] === 'ok' ? 'ok' : n[0] === 'warn' ? 'warn' : '', n[1], esc(n[2]), n[3]); });
+  if (j.videos.length || (j.extVideos || []).length) html += '<section class="gg-sec"><h2>Videos</h2><ul class="gg-vids">' + j.videos.map(vidLink).join('') + (j.extVideos || []).map(extVidLink).join('') + '</ul></section>';
+  html += '<section class="gg-sec"><h2>Sources</h2><ul class="gg-src">' + j.sources.map(function (s) { return '<li>' + srcLink(s) + ' <small>' + esc(GG.src[s][0]) + '</small></li>'; }).join('') + '</ul></section>';
+  if (c) html += '<p class="gg-noprint"><a class="btn btn-primary" href="#/log/' + c.id + '">Log this job for the ' + esc(c.short) + '</a></p>';
+  return { html: html, title: j.title };
+};
+VIEWS.care = function (id) {
+  if (!id) return { title: 'General care', html: crumb([['Home', '#/'], ['General care', '']]) + '<h1>General care</h1><p class="gg-lead">Care that applies to all three vehicles.</p><div class="gg-tiles">' + GG.care.map(function (j) { return tile('#/care/' + j.id, j.icon, j.title, j.summary); }).join('') + '</div>' };
+  var j = GG.care.filter(function (x) { return x.id === id; })[0]; if (!j) return VIEWS.care();
+  var html = crumb([['Home', '#/'], ['General care', '#/care'], [j.title, '']]) + '<h1>' + j.icon + ' ' + esc(j.title) + '</h1><p class="gg-lead">' + esc(j.summary) + '</p>';
+  j.sections.forEach(function (s) {
+    var body = s[1].replace('@@' + 'FILTERTABLE@@', table(['Vehicle', 'Checked numbers', 'Walmart numbers (from your guide)'], GG.filterRows.map(function (r) { return '<tr><td data-label="Vehicle">' + esc(r[0]) + '</td><td data-label="Checked numbers">' + r[1] + '</td><td data-label="Walmart numbers">' + mk('note') + ' ' + esc(r[2]) + '</td></tr>'; })));
+    html += '<section class="gg-sec"><h2>' + esc(s[0]) + '</h2>' + mkTags(body) + '</section>';
+  });
+  if (j.videos.length) html += '<section class="gg-sec"><h2>Videos</h2><ul class="gg-vids">' + j.videos.map(vidLink).join('') + '</ul></section>';
+  html += '<section class="gg-sec"><h2>Sources</h2><ul class="gg-src">' + j.sources.map(function (s) { return '<li>' + srcLink(s) + ' <small>' + esc(GG.src[s][0]) + '</small></li>'; }).join('') + '</ul></section>';
+  return { html: html, title: j.title };
+};
+</script>
+<script data-file="js/log.js">
+// ── Service log: entries saved in this browser under gg.log.v1 ──
+// Entry: { id, car, date (YYYY-MM-DD), miles, kind, notes, cost, created, updated }
+var KINDS = ['Oil and filter change', 'Tire rotation', 'Brakes', 'Spark plugs', 'Coils or ignition', 'O2 sensor', 'Fluid change or top-up', 'Filters (air or cabin)', 'Battery', 'Steering or suspension', 'Code or diagnosis', 'Inspection', 'Cleaning', 'Recall or dealer visit', 'Other'];
+function logAll() { var a = load(GG.STORE.log, []); return Array.isArray(a) ? a.filter(function (e) { return e && e.id && e.car; }) : []; }
+function logSave(a) { return save(GG.STORE.log, a); }
+function logSorted(carId) { return logAll().filter(function (e) { return !carId || e.car === carId; }).sort(function (a, b) { return (b.date || '').localeCompare(a.date || '') || (Number(b.miles) || 0) - (Number(a.miles) || 0); }); }
+function lastEntry(carId) { return logSorted(carId)[0] || null; }
+function lastOf(carId, re) { return logSorted(carId).filter(function (e) { return re.test(e.kind || ''); })[0] || null; }
+function newId() { return 'e' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+function today() { var d = new Date(), m = d.getMonth() + 1, dd = d.getDate(); return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (dd < 10 ? '0' : '') + dd; }
+
+function logSummary(c) {
+  var last = lastEntry(c.id), oil = lastOf(c.id, /oil/i), n = logSorted(c.id).length;
+  var maxMiles = logSorted(c.id).reduce(function (m, e) { var v = Number(e.miles); return isFinite(v) && v > m ? v : m; }, 0);
+  return '<section class="gg-sec"><h2>Your service log</h2>' + (n ? '<div class="gg-stats">' +
+    '<div class="gg-stat"><small>Entries</small><b>' + n + '</b></div>' +
+    '<div class="gg-stat"><small>Highest mileage logged</small><b>' + (maxMiles ? fmtMiles(maxMiles) : '–') + '</b></div>' +
+    '<div class="gg-stat"><small>Last oil change</small><b>' + (oil ? esc(fmtDate(oil.date)) : '–') + '</b>' + (oil && oil.miles ? '<span class="gg-note">' + fmtMiles(oil.miles) + '</span>' : '') + '</div>' +
+    '<div class="gg-stat"><small>Last entry</small><b>' + esc(fmtDate(last.date)) + '</b><span class="gg-note">' + esc(last.kind) + '</span></div></div>' : '<p>No entries yet for this vehicle.</p>') +
+    '<p class="gg-noprint" style="margin:0"><a class="btn btn-primary btn-s" href="#/log/' + c.id + '">Open the log for the ' + esc(c.short) + '</a></p></section>';
+}
+
+VIEWS.log = function (id) {
+  var carId = car(id) ? id : '';
+  var ed = S.editId ? logAll().filter(function (e) { return e.id === S.editId; })[0] : null;
+  if (!ed) S.editId = null;
+  var f = ed || { car: carId || 'tacoma', date: today(), miles: '', kind: '', notes: '', cost: '' };
+  var html = crumb([['Home', '#/'], ['Service log', '']]) + '<h1>📒 Service log</h1><p class="gg-lead">Mileage, dates and notes for each vehicle. Entries stay in this browser on this device; download a backup now and then (see the bottom of this page).</p>';
+  html += '<section class="gg-sec gg-noprint"><h2>' + (ed ? 'Edit entry' : 'Add an entry') + '</h2><form id="log-form" class="gg-form" onsubmit="event.preventDefault();logSubmit()">' +
+    '<label>Vehicle<select id="lf-car">' + GG.cars.map(function (c) { return '<option value="' + c.id + '"' + (c.id === f.car ? ' selected' : '') + '>' + esc(c.name) + '</option>'; }).join('') + '</select></label>' +
+    '<label>Date<input id="lf-date" type="date" required value="' + esc(f.date) + '"></label>' +
+    '<label>Odometer (miles)<input id="lf-miles" type="number" inputmode="numeric" min="0" step="1" value="' + esc(f.miles) + '" placeholder="e.g. 148250"></label>' +
+    '<label>Type of work<input id="lf-kind" list="lf-kinds" required value="' + esc(f.kind) + '" placeholder="Choose or type"></label><datalist id="lf-kinds">' + KINDS.map(function (k) { return '<option value="' + esc(k) + '">'; }).join('') + '</datalist>' +
+    '<label>Cost (optional)<input id="lf-cost" type="text" inputmode="decimal" value="' + esc(f.cost) + '" placeholder="$"></label>' +
+    '<label class="wide">Notes (parts used, codes, what you found)<textarea id="lf-notes">' + esc(f.notes) + '</textarea></label>' +
+    '<div class="gg-row wide" style="grid-column:1/-1"><button type="submit" class="btn btn-primary">' + (ed ? 'Save changes' : 'Add entry') + '</button>' + (ed ? '<button type="button" class="btn" onclick="logCancel()">Cancel</button>' : '') + '</div></form></section>';
+  html += '<section class="gg-sec"><h2>Entries</h2><div class="gg-chips" role="group" aria-label="Show entries for">' +
+    '<button type="button" class="gg-chip" aria-pressed="' + (!carId) + '" onclick="nav(\'#/log\')">All</button>' + GG.cars.map(function (c) { return '<button type="button" class="gg-chip" aria-pressed="' + (carId === c.id) + '" onclick="nav(\'#/log/' + c.id + '\')">' + c.icon + ' ' + esc(c.short) + ' (' + logSorted(c.id).length + ')</button>'; }).join('') + '</div><div id="log-list"></div></section>';
+  html += '<section class="gg-sec gg-noprint"><h2>Backup and restore</h2><p>Download a backup file (JSON) to keep your log safe or to move it to another device. Restoring adds entries from a backup and never overwrites entries already here.</p><div class="gg-row"><button type="button" class="btn" onclick="logBackup()">Download backup</button><button type="button" class="btn" onclick="$(\'lf-restore\').click()">Restore from a backup</button><input id="lf-restore" hidden type="file" accept="application/json,.json" onchange="logRestore(this)"></div><p class="gg-note" id="lf-msg" role="status"></p></section>';
+  return { html: html, title: 'Service log', after: function () { logList(carId); } };
+};
+function logList(carId) {
+  var a = logSorted(carId), el = $('log-list'); if (!el) return;
+  if (!a.length) { el.innerHTML = '<p>No entries yet' + (carId ? ' for the ' + esc(car(carId).short) : '') + '. Add one above.</p>'; return; }
+  el.innerHTML = '<ul class="gg-entries">' + a.map(function (e) { var c = car(e.car) || { icon: '', short: e.car };
+    return '<li><div class="hd"><b>' + c.icon + ' ' + esc(c.short) + ': ' + esc(e.kind) + '</b><span class="gg-row gg-noprint"><button type="button" class="btn btn-s" onclick="logEdit(\'' + e.id + '\')" aria-label="Edit ' + esc(e.kind) + ' on ' + esc(fmtDate(e.date)) + '">Edit</button><button type="button" class="btn btn-s" onclick="logDelete(\'' + e.id + '\')" aria-label="Delete ' + esc(e.kind) + ' on ' + esc(fmtDate(e.date)) + '">Delete</button></span></div>' +
+      '<div class="meta">' + esc(fmtDate(e.date)) + (e.miles !== '' && e.miles != null ? ' · ' + fmtMiles(e.miles) : '') + (e.cost ? ' · ' + esc(e.cost) : '') + '</div>' + (e.notes ? '<p>' + esc(e.notes) + '</p>' : '') + '</li>'; }).join('') + '</ul>';
+}
+function logSubmit() {
+  var kind = $('lf-kind').value.trim(), date = $('lf-date').value, milesRaw = $('lf-miles').value.trim();
+  if (!kind || !date) { toast('Add a date and the type of work'); return; }
+  var miles = milesRaw === '' ? '' : Math.round(Number(milesRaw));
+  if (milesRaw !== '' && (!isFinite(miles) || miles < 0)) { toast('Odometer should be a number of miles'); return; }
+  var a = logAll(), now = new Date().toISOString(), carId = $('lf-car').value;
+  var rec = { car: carId, date: date, miles: miles, kind: kind, notes: $('lf-notes').value.trim(), cost: $('lf-cost').value.trim(), updated: now };
+  if (S.editId) { a = a.map(function (e) { return e.id === S.editId ? Object.assign({}, e, rec) : e; }); }
+  else { rec.id = newId(); rec.created = now; a.push(rec); }
+  if (!logSave(a)) return;
+  toast(S.editId ? 'Entry updated' : 'Entry added'); S.editId = null;
+  if (location.hash === '#/log/' + carId) route(); else nav('#/log/' + carId);
+}
+function logEdit(id) { S.editId = id; route(); var f = $('lf-kind'); if (f) { f.scrollIntoView({ block: 'center' }); f.focus(); } }
+function logCancel() { S.editId = null; route(); }
+function logDelete(id) {
+  var e = logAll().filter(function (x) { return x.id === id; })[0]; if (!e) return;
+  if (!window.confirm('Delete this entry: ' + e.kind + ' on ' + fmtDate(e.date) + '?')) return;
+  if (logSave(logAll().filter(function (x) { return x.id !== id; }))) { if (S.editId === id) S.editId = null; toast('Entry deleted'); route(); }
+}
+function logBackup() {
+  var data = { app: 'Garage Guide', appVersion: GG.version, exported: new Date().toISOString(), key: GG.STORE.log, entries: logAll() };
+  var blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }), a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = 'garage-guide-log-v' + GG.version + '-' + today() + '.json';
+  document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  $('lf-msg').textContent = 'Backup downloaded with ' + data.entries.length + ' entries.';
+}
+function logMerge(incoming) {
+  var a = logAll(), have = {}, added = 0, skipped = 0;
+  a.forEach(function (e) { have[e.id] = true; });
+  (incoming || []).forEach(function (e) {
+    if (!e || typeof e !== 'object' || !e.id || !car(e.car)) { skipped++; return; }
+    if (have[e.id]) { skipped++; return; }
+    a.push({ id: String(e.id), car: e.car, date: String(e.date || ''), miles: e.miles === '' || e.miles == null ? '' : Number(e.miles), kind: String(e.kind || 'Other'), notes: String(e.notes || ''), cost: String(e.cost || ''), created: e.created || '', updated: e.updated || '' });
+    have[e.id] = true; added++;
+  });
+  return logSave(a) ? { added: added, skipped: skipped } : null;
+}
+function logRestore(input) {
+  var file = input.files && input.files[0]; if (!file) return;
+  var r = new FileReader();
+  r.onload = function () {
+    var msg;
+    try { var d = JSON.parse(r.result); var res = logMerge(Array.isArray(d) ? d : d.entries); msg = res ? 'Restored: ' + res.added + ' added, ' + res.skipped + ' already here or unreadable.' : 'Could not save the restored entries.'; }
+    catch (e) { msg = 'That file is not a Garage Guide backup.'; }
+    route(); var m = $('lf-msg'); if (m) m.textContent = msg; toast(msg);
+  };
+  r.readAsText(file); input.value = '';
+}
+
+// ── Help and sources ──
+VIEWS.help = function () {
+  var faq = [
+    ['What do the marks mean?', mk('ok') + ' Checked: the value matched the cited source on 5 Dec 2026. ' + mk('note') + ' From your notes or an earlier AI guide and not confirmed. ' + mk('warn') + ' A correction, or the sources disagree; read the note. Hover or long-press a mark for its meaning, and use the source link beside it.'],
+    ['Where is my service log stored?', 'In this browser on this device, under the key <code>' + GG.STORE.log + '</code>. It is not sent anywhere. Clearing site data, private browsing, or a different browser or device will not show it.'],
+    ['How do I back it up or move it?', 'Service log → Backup and restore → Download backup. On the other device, open the Garage Guide, go to the same place and choose Restore. Restoring adds entries it does not already have and never overwrites one.'],
+    ['How do I find whether a recall was done?', 'Enter your 17-character VIN (on the dashboard at the windshield, the door jamb label, or your registration) at ' + ext('https://www.nhtsa.gov/recalls', 'nhtsa.gov/recalls') + '. Open recalls are fixed free at a dealer.'],
+    ['Why do some parts say to confirm by VIN?', 'Catalogs split many parts by build date, drivetrain or trim. A VIN lookup at the parts counter settles it.'],
+    ['Are the videos safe to follow?', 'They are by independent creators. Each is labeled with how it matches your vehicle. Where a video and this guide differ on a number, trust the factory service manual.'],
+    ['Is this guide private?', 'It lives in the unlisted private folder of beneathtrees.org, asks search engines not to index it, and has no homepage card. Anyone with the address can still open it, so keep anything sensitive (like a VIN) out of shared screenshots.'],
+    ['Can I print a page?', 'Yes. Menus and buttons are hidden when printing, so a vehicle page prints as a reference sheet.']
+  ];
+  var html = crumb([['Home', '#/'], ['Help', '']]) + '<h1>Help and FAQ</h1><p class="gg-lead">Garage Guide is a reference for three vehicles, built from the owner’s manuals, parts catalogs and recall records, plus your own notes. Version ' + esc(GG.version) + ' (' + esc(GG.built) + ').</p>';
+  html += '<section class="gg-sec gg-faq"><h2>Questions</h2>' + faq.map(function (q) { return '<details><summary>' + esc(q[0]) + '</summary><p>' + q[1] + '</p></details>'; }).join('') + '</section>';
+  html += '<section class="gg-sec"><h2>Using it</h2><ul><li>Each vehicle page has specs, part numbers, fluids, torque values, known issues, codes and fixes, videos, and a summary of your log.</li><li>Jobs walk through a repair with parts, tools and steps. Care pages cover all three vehicles.</li><li>Theme: the round button in the header (or More on phones) switches between Auto, Light and Dark.</li></ul></section>';
+  html += '<section class="gg-sec"><h2>More from beneathtrees.org</h2><ul class="gg-fam"><li><a href="https://beneathtrees.org/private/" target="_blank" rel="noopener"><span aria-hidden="true">🔒</span><span>Private guides ↗<small>The other guides in this folder</small></span></a></li><li><a href="https://beneathtrees.org/" target="_blank" rel="noopener"><span aria-hidden="true">🌳</span><span>All guides at beneathtrees.org ↗<small>The public homepage</small></span></a></li></ul></section>';
+  return { html: html, title: 'Help' };
+};
+VIEWS.library = function () {
+  var groups = [
+    ['Owner’s manuals and maintenance schedules', 'Free copies of the manuals the schedules and specs in this guide come from.', ['tSched', 'tWm', 'tSpec', 'kiaSched', 'kiaSevere', 'kiaCap', 'vSched', 'vPdf']],
+    ['Service and repair information', 'Step-by-step repair procedures, torque specs and wiring diagrams. Operation CHARM is an unofficial archive; the factory sites charge for access; Chilton Library is free with many library cards.', ['libCharm', 'libChilton', 'tTis', 'kiaTech', 'tHaynes', 'vHaynes']],
+    ['Recalls, bulletins and settlements', 'Check recalls by VIN at least twice a year.', ['nhtsa', 'ccTaco', 'ccSoul', 'ccVibe', 'kiaTsb', 'kiaSettle', 'kiaSettleNews', 'vZe7']],
+    ['Owner forums', 'Good for real-world fixes and part fitment. Treat forum advice as a lead, not a spec.', ['tWorld', 'tChain', 'kiaForum', 'libBitog']],
+    ['How-to video libraries and articles', 'Model-specific videos. Each vehicle page lists the ones that match your engine.', ['lib1a', 'libCck', 'vCck', 'kiaGdi']]
+  ];
+  var html = crumb([['Home', '#/'], ['Library', '']]) + '<h1>Library</h1><p class="gg-lead">Reliable places to look things up for the Tacoma, the Soul and the Vibe, checked on 5 Dec 2026.</p>';
+  html += '<div class="gg-row gg-noprint">' + GG.cars.map(function (c) { return '<a class="btn btn-s" href="#/' + c.id + '">' + esc(c.short) + ' page</a>'; }).join('') + '</div>';
+  groups.forEach(function (g) { html += '<section class="gg-sec"><h2>' + esc(g[0]) + '</h2><p class="gg-note">' + esc(g[1]) + '</p><ul class="gg-src">' + g[2].map(libItem).join('') + '</ul></section>'; });
+  return { html: html, title: 'Library' };
+};
+
+VIEWS.sources = function () {
+  var groups = [['2003 Toyota Tacoma', /^(t[A-Z]|ph3614|twYzzd3|ccTaco|r05v225|frameNews)/], ['2013 Kia Soul', /^(kia|wm5055|pg|te27093|ngkSilz|denso3499|apPlugs|ngkO2|r19v120|r23v652|ccSoul|epaTamper|coil|ph9688)/], ['2009 Pontiac Vibe', /^(v[A-Z]|ccVibe|w2az)/], ['Shared libraries and forums', /^lib[A-Z]/], ['General care and recalls', /^(nhtsa|epaMold|cdcMold|edStore|aaaStore)$/], ['Your notes (earlier AI conversations)', /^(notes|oilGuide|psGuide|moldGuide)$/]];
+  var html = crumb([['Home', '#/'], ['Sources', '']]) + '<h1>Sources</h1><p class="gg-lead">Every checked value links to one of these. Pages were read on 5 Dec 2026. Your earlier AI guides are listed last; where they disagreed with a source, the guide says so.</p>';
+  groups.forEach(function (g) {
+    var ids = Object.keys(GG.src).filter(function (k) { return g[1].test(k); });
+    html += '<section class="gg-sec"><h2>' + esc(g[0]) + '</h2><ul class="gg-src">' + ids.map(function (id) { var s = GG.src[id]; return '<li>' + (s[1] ? ext(s[1], esc(s[0])) : esc(s[0])) + '<br><small>' + esc(s[2]) + '</small></li>'; }).join('') + '</ul></section>';
+  });
+  html += '<section class="gg-sec"><h2>Videos</h2><p class="gg-note">Independent YouTube creators; titles as listed. Linked, not embedded, so nothing loads until you open one.</p><ul class="gg-vids">' + Object.keys(GG.vid).map(vidLink).join('') + Object.keys(GG.extVid).map(extVidLink).join('') + '</ul></section>';
+  return { html: html, title: 'Sources' };
+};
+
+function jump(id) { var el = $(id); if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }
+function ggInit() { $('gg-ver').textContent = GG.version; ggThemePaint(); if (window.matchMedia) { var mq = window.matchMedia('(prefers-color-scheme: dark)'); var f = function () { if (ggThemePref() === 'auto') ggThemeApply(); }; if (mq.addEventListener) mq.addEventListener('change', f); } window.addEventListener('hashchange', function () { if (S.view !== 'log' || !/^#\/log/.test(location.hash)) S.editId = null; route(); }); route(); }
+ggInit();
+</script>
+</body>
+</html>
