@@ -122,6 +122,13 @@ main:focus{outline:none}
 .ks-callout.ok{border-left-color:var(--go);background:var(--go-pale)}
 .ks-callout.bad{border-left-color:var(--bad);background:var(--bad-pale)}
 .ks-callout>b:first-child{display:block;margin-bottom:2px}
+.ks-facbox ul{margin:6px 0 0;padding-left:18px}.ks-facbox li{margin:4px 0}
+.ks-factag{display:inline-block;font-size:.78rem;font-weight:700;padding:1px 7px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.ks-factag-need{border-color:var(--warn)}.ks-factag-ok{border-color:var(--go)}
+.ks-faclv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0}
+.ks-faclv-c{border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;background:var(--card2)}
+.ks-faclv-c ul{margin:6px 0 0;padding-left:18px}.ks-faclv-cost{font-weight:700;margin-top:2px}
+@media (max-width:760px){.ks-faclv{grid-template-columns:1fr}}
 .ks-pill{display:inline-block;font-size:.78rem;font-weight:700;padding:2px 9px;border-radius:99px;background:var(--acc-pale);color:var(--ink);border:1px solid var(--line2)}
 .ks-pill.go{background:var(--go-pale)}.ks-pill.warn{background:var(--warn-pale)}.ks-pill.bad{background:var(--bad-pale)}
 
@@ -331,6 +338,7 @@ table.ks-t{border-collapse:collapse;width:100%;font-size:.94rem}
   <button type="button" onclick="ksMore(false);nav('#/tools/relay')"><span>📡</span>Relay network helper</button>
   <button type="button" onclick="ksMore(false);nav('#/keys')"><span>⌨️</span>Keyboard controls</button>
   <button type="button" onclick="ksMore(false);nav('#/throttle')"><span>🎚️</span>Throttle and fuel loads</button>
+  <button type="button" onclick="ksMore(false);nav('#/facilities')"><span>🏗️</span>Space Center upgrades</button>
   <button type="button" onclick="ksMore(false);nav('#/contracts')"><span>📋</span>Career contracts</button>
   <button type="button" onclick="ksMore(false);nav('#/builds')"><span>🔧</span>Example builds</button>
   <button type="button" onclick="ksMore(false);nav('#/complete')"><span>🧱</span>Complete builds</button>
@@ -345,7 +353,7 @@ table.ks-t{border-collapse:collapse;width:100%;font-size:.94rem}
 <script data-file="data/core.js">
 // Kerbal Flight School data. Everything the tools compute comes from the body table below.
 var KFS = {
-  version: '1.14.0',
+  version: '1.15.0',
   built: '2026-12-11',
   game: 'Kerbal Space Program 1.12.5',
   G: 6.674e-11,
@@ -459,8 +467,8 @@ KFS.dsn = [ { lvl: 1, power: 2e9 }, { lvl: 2, power: 5e10 }, { lvl: 3, power: 2.
 
 // Glossary
 KFS.glossary = [
-  ['Apoapsis (Ap)', 'The highest point of an orbit. Burning prograde at periapsis raises it.'],
-  ['Periapsis (Pe)', 'The lowest point of an orbit. Burning prograde at apoapsis raises it; this is how you circularize.'],
+  ['Apoapsis (Ap)', 'The highest point of an orbit. Burning prograde at periapsis raises it. In Career, map view shows the Ap marker only once the Tracking Station is at level 2.', [['Tracking Station levels', '#/facilities', 'Tracking Station']]],
+  ['Periapsis (Pe)', 'The lowest point of an orbit. Burning prograde at apoapsis raises it; this is how you circularize. In Career the Pe marker needs the Tracking Station at level 2.', [['Tracking Station levels', '#/facilities', 'Tracking Station']]],
   ['Apsis', 'Either end of an orbit: the apoapsis or the periapsis. The plural is apsides.'],
   ['Orbital period', 'The time one orbit takes. Higher orbits take longer: about 31 minutes at 80 km above Kerbin, 6 hours at keostationary height.'],
   ['Eccentricity', 'How stretched an orbit is: 0 is a perfect circle, values near 1 are long thin ellipses, and 1 or more is an open escape path.'],
@@ -496,7 +504,7 @@ KFS.glossary = [
   ['Escape velocity', 'The speed at which a body’s gravity can no longer bring you back. For Kerbin it is about 3,431 m/s at the surface and 3,223 m/s at 80 km, where orbit speed is 2,279 m/s.'],
   ['Escape trajectory', 'A path fast enough to leave a body’s sphere of influence for good. From an 80 km orbit around Kerbin it takes about 950 m/s prograde; map view then ends the path at an Escape marker on the edge of the sphere of influence and starts a new orbit around Kerbol. A Mun flyby can do it for less.', [['Escape Kerbin how-to', '#/contracts', 'Escape Kerbin: reaching an escape trajectory'], ['the ejection burn', '#/learn/8', 'The ejection burn']]],
   ['Hyperbolic trajectory', 'An open path with no apoapsis, which is what an escape trajectory is. The game shows the apoapsis marker missing and the path leaving the sphere of influence.'],
-  ['Patched conics', 'How the game predicts paths: only one body pulls on you at a time, and the orbit is swapped at each sphere of influence edge. It is why map view shows orbits in pieces of different colors.'],
+  ['Patched conics', 'How the game predicts paths: only one body pulls on you at a time, and the orbit is swapped at each sphere of influence edge. It is why map view shows orbits in pieces of different colors. In Career they need the Tracking Station at level 2 (two steps ahead) or level 3 (four steps).', [['Tracking Station levels', '#/facilities', 'Tracking Station']]],
   ['Hohmann transfer', 'The cheapest simple transfer between two circular orbits: one burn to stretch your orbit to the target’s, a second to match it.'],
   ['Plane change', 'A burn that changes an orbit’s inclination. It is cheapest at the ascending or descending node and where you are moving slowly, such as far from the body.'],
   ['Phase angle', 'The angle between you (or your planet) and the target around the body you both orbit. Transfers work only at the right phase angle; that moment is a transfer window.'],
@@ -518,12 +526,16 @@ KFS.glossary = [
   ['Gravity assist', 'Flying past a body to change your speed or direction for free, by borrowing some of that body’s motion.'],
   ['Oberth effect', 'A burn gives more orbital energy when you are moving fast, so burns are most efficient at periapsis, deep in a gravity well.'],
   ['Suicide burn', 'A landing burn started as late as possible so it ends just above the ground. Efficient but unforgiving; leave margin.'],
-  ['Maneuver node', 'A planned burn you place on your orbit in map view. Drag its handles and the game shows the resulting orbit and the burn time.'],
+  ['Maneuver node', 'A planned burn you place on your orbit in map view. Drag its handles and the game shows the resulting orbit and the burn time. In Career it needs Mission Control and the Tracking Station both at level 2.', [['Mission Control levels', '#/facilities', 'Mission Control'], ['Tracking Station levels', '#/facilities', 'Tracking Station']]],
   ['SAS', 'Stability Assist System: holds your craft’s attitude. With a capable pilot or probe core it can also hold prograde, retrograde, the maneuver node and more.'],
   ['RCS', 'Reaction Control System: small thrusters for fine movement and rotation, used above all for docking. They burn monopropellant.'],
-  ['Action group', 'A key (1 to 0 for the custom groups) that triggers chosen actions, such as running an experiment or opening parachutes. Set up in the VAB\u2019s Action Groups screen; in Career the VAB must be upgraded first.'],
+  ['Action group', 'A key (1 to 0 for the custom groups) that triggers chosen actions, such as running an experiment or opening parachutes. Set up in the VAB\u2019s Action Groups screen; in Career the VAB (or hangar) must be at level 2 for the standard groups and level 3 for the numbered ones.', [['VAB levels', '#/facilities', 'Vehicle Assembly Building']]],
   ['Subassembly', 'A saved group of parts (for example a lifter stage) that you can attach to any design in the VAB, from the Subassemblies section of the parts list.'],
-  ['Strategy', 'An Administration building program that converts part of your income in one currency (funds, science, reputation) into another. Most are worth it only in the mid to late game.'],
+  ['Strategy', 'An Administration building program that converts part of your income in one currency (funds, science, reputation) into another. Most are worth it only in the mid to late game. The Administration level sets how many you can run.', [['Administration levels', '#/facilities', 'Administration']]],
+  ['Facility upgrade', 'Raising a Space Center building from level 1 to 2 or 3 in Career, for funds: right-click the building at the Space Center. Each level lifts limits (parts, mass, contracts, crew) and unlocks features (Ap and Pe markers, maneuver nodes, EVA away from Kerbin, action groups, surface samples).', [['every level', '#/facilities', 'At a glance: what each level unlocks'], ['upgrade order', '#/facilities', 'Recommended upgrade order']]],
+  ['Facility level', 'How far a Space Center building is upgraded: 1 (the start), 2 or 3. Science and Sandbox games start every building at level 3.', [['Space Center upgrades', '#/facilities', 'How to upgrade a building']]],
+  ['EVA (extravehicular activity)', 'A kerbal outside the craft: a spacewalk, or a walk on a surface. In Career the Astronaut Complex at level 1 allows it only when landed or splashed down on Kerbin; level 2 allows it anywhere and lets kerbals plant flags.', [['Astronaut Complex levels', '#/facilities', 'Astronaut Complex'], ['EVA keys', '#/keys', null]]],
+  ['Surface sample', 'An experiment a kerbal takes on EVA while standing on a surface. In Career it needs Research and Development at level 2, and away from Kerbin the Astronaut Complex at level 2 as well.', [['R&D levels', '#/facilities', 'Research and Development']]],
   ['Thrust limiter', 'A slider in an engine’s right-click menu that caps its maximum thrust. The only way to tame a solid booster, which cannot be throttled.'],
   ['Staging', 'The order in which parts fire or detach. Press Space to activate the next stage.'],
   ['Fairing', 'A shell around a payload that smooths the airflow during launch, then splits off once you are high enough.'],
@@ -533,7 +545,7 @@ KFS.glossary = [
   ['Asparagus staging', 'Side boosters that feed fuel into the core and drop off in pairs, so the core stays full until last. Powerful but part-heavy.'],
   ['Center of mass (CoM) and center of lift (CoL)', 'For a plane, the center of lift must sit a little behind the center of mass, or the plane will flip.'],
   ['CommNet', 'The stock communication network. Probes need a connection to Kerbin (or a crewed pilot nearby) to be fully controlled, and science is sent through it.'],
-  ['DSN', 'Deep Space Network: the ground stations on Kerbin. Their strength rises with the Tracking Station level.'],
+  ['DSN', 'Deep Space Network: the ground stations on Kerbin. Their strength rises with the Tracking Station level: 2 Gm, 50 Gm and 250 Gm.', [['Tracking Station levels', '#/facilities', 'Tracking Station']]],
   ['ISRU', 'In-situ resource utilization: drilling ore and converting it to fuel away from Kerbin.'],
   ['Biome', 'A named region of a body (for example Highlands or Craters). Each biome gives fresh science.'],
   ['Kerbal day and year', 'A Kerbin day is 6 hours. The game calendar counts 426 days to the year.'],
@@ -605,13 +617,13 @@ KFS.missions = [
   goal: 'Start a Career game, know what each building does and learn the handful of keys you will use on every flight.',
   sections: [
     { h: 'Pick a game mode', html: '<p><b>Career</b> is the full game: you earn <b>funds</b> from contracts, <b>science</b> from experiments and <b>reputation</b> from success, and you unlock parts in the tech tree. It gives every flight a purpose, which makes it the best way to learn. This guide is written for Career first.</p><p>Start with the <b>Normal</b> difficulty. You can change most difficulty settings later from the pause menu, except a few such as whether you can revert flights.</p>' },
-    { h: 'The Space Center', html: '<ul><li><b>Vehicle Assembly Building (VAB)</b>: build rockets that launch vertically from the launch pad. At level 1 it has no action groups; level 2 adds the standard groups (gear, lights, brakes, abort) and level 3 the numbered custom groups.</li><li><b>Spaceplane Hangar (SPH)</b>: build planes and spaceplanes for the runway.</li><li><b>Launch Pad</b> and <b>Runway</b>: where flights begin. In Career they limit size and mass until upgraded.</li><li><b>Mission Control</b>: accept contracts. Upgrading it lets you hold more contracts and unlocks maneuver nodes (with the Tracking Station).</li><li><b>Research and Development</b>: spend science on the tech tree.</li><li><b>Tracking Station</b>: see everything in flight; upgrades show predicted orbits and strengthen your ground antennas.</li><li><b>Astronaut Complex</b>: hire kerbals. Upgrades allow spacewalks (EVA) away from Kerbin and planting flags.</li><li><b>Administration</b>: strategies that trade one currency for another.</li></ul><p>Each building can be upgraded for funds. Hover over the upgrade button to see what the next level unlocks; early upgrades shape which missions you can fly.</p>' },
+    { h: 'The Space Center', html: '<ul><li><b>Vehicle Assembly Building (VAB)</b>: build rockets that launch vertically from the launch pad. At level 1 it has no action groups; level 2 adds the standard groups (gear, lights, brakes, abort) and level 3 the numbered custom groups.</li><li><b>Spaceplane Hangar (SPH)</b>: build planes and spaceplanes for the runway.</li><li><b>Launch Pad</b> and <b>Runway</b>: where flights begin. In Career they limit size and mass until upgraded.</li><li><b>Mission Control</b>: accept contracts. Level 1 holds only 2 at a time; level 2 holds 7 and unlocks maneuver nodes (with the Tracking Station at level 2).</li><li><b>Research and Development</b>: spend science on the tech tree.</li><li><b>Tracking Station</b>: see everything in flight. Level 1 hides the Ap and Pe markers in map view and never shows encounters with the Mun or Minmus; level 2 adds both and strengthens your ground antennas.</li><li><b>Astronaut Complex</b>: hire kerbals. Level 1 allows spacewalks (EVA) only on Kerbin’s surface; level 2 allows them in orbit and on other bodies, and planting flags.</li><li><b>Administration</b>: strategies that trade one currency for another.</li></ul><p>Each building can be upgraded twice, for funds.</p><div class="ks-callout warn"><b>Upgrading: right-click the building</b>At the Space Center, <b>right-click</b> a building (left-click goes inside). The window shows its level, what the next level adds and an <b>Upgrade</b> button with the price. Nothing in the game reminds you to do this, and the starting levels hide features later missions rely on. Buy the <b>Tracking Station</b> and <b>Mission Control</b> level 2 first (225,000 funds together): without them map view has no Ap and Pe markers and you cannot place maneuver nodes. <a href="#/facilities" data-sec="Recommended upgrade order" onclick="return secGo(this)">The recommended order</a> and <a href="#/facilities" data-sec="At a glance: what each level unlocks" onclick="return secGo(this)">every level of every building</a> are on the Space Center upgrades page, and each mission opens with a box listing the upgrades it needs.</div>' },
     { h: 'Keys you will use on every flight', html: '<div class="ks-tw"><table class="ks-t"><tbody><tr><td><kbd>W</kbd> <kbd>S</kbd></td><td>Pitch down and up</td></tr><tr><td><kbd>A</kbd> <kbd>D</kbd></td><td>Yaw left and right</td></tr><tr><td><kbd>Q</kbd> <kbd>E</kbd></td><td>Roll</td></tr><tr><td><kbd>Shift</kbd> <kbd>Ctrl</kbd></td><td>Throttle up and down</td></tr><tr><td><kbd>Z</kbd> <kbd>X</kbd></td><td>Full throttle and cut throttle</td></tr><tr><td><kbd>Space</kbd></td><td>Activate the next stage</td></tr><tr><td><kbd>T</kbd></td><td>SAS on or off</td></tr><tr><td><kbd>R</kbd></td><td>RCS on or off</td></tr><tr><td><kbd>M</kbd></td><td>Map view</td></tr><tr><td><kbd>F5</kbd> <kbd>F9</kbd></td><td>Quicksave and quickload (hold <kbd>F9</kbd>)</td></tr><tr><td><kbd>.</kbd> <kbd>,</kbd></td><td>Time warp faster and slower</td></tr><tr><td><kbd>G</kbd> <kbd>B</kbd> <kbd>U</kbd></td><td>Landing gear, brakes, lights</td></tr><tr><td><kbd>Caps Lock</kbd></td><td>Fine control for gentle steering</td></tr></tbody></table></div><p class="ks-note">These are the default keys. All of them can be changed in Settings, Input. <a href="#/keys">See every keyboard control</a>, including EVA, docking and the VAB.</p>' },
     { h: 'Your first contracts', html: '<p>A new Career opens with simple contracts in Mission Control, such as launching your first vessel. Accept them before you fly: a contract only pays if it is accepted first. Read each contract’s conditions closely; many need a specific part, place or altitude.</p>' }
   ],
   wrong: ['Flying before accepting the contract, so the flight pays nothing.', 'Spending all your early funds on one building. Keep enough to build rockets.', 'Turning off revert flight on your first Career, then losing a crew to a small mistake.'],
   modes: { science: 'Science mode keeps the tech tree but drops funds, reputation and contracts. Buildings start fully upgraded.', sandbox: 'Sandbox gives you every part and every building at full level. Good for trying designs; nothing to earn.' },
-  check: [['c1', 'Started a Career game'], ['c2', 'Visited every building at the Space Center'], ['c3', 'Accepted the first contracts in Mission Control'], ['c4', 'Learned the flight keys (throttle, staging, SAS, map)']],
+  check: [['c1', 'Started a Career game'], ['c2', 'Visited every building at the Space Center'], ['c3', 'Accepted the first contracts in Mission Control'], ['c4', 'Learned the flight keys (throttle, staging, SAS, map)'], ['c5', 'Right-clicked a building and read what its next level unlocks']],
   tools: []
 },
 { n: 2, id: 'first-flight', title: 'Your first flight', short: 'Parts, staging, launch, parachutes and recovery', level: 'Beginner', icon: '🚀',
@@ -621,7 +633,7 @@ KFS.missions = [
     { h: 'Build it', html: '<ol class="ks-steps"><li>In the VAB, pick the <b>Mk1 Command Pod</b> first. It holds one kerbal and is the root part.</li><li>Put a <b>Mk16 Parachute</b> on top of the pod.</li><li>Attach a <b>Flea</b> or <b>Hammer</b> solid rocket booster under the pod. A solid booster cannot be throttled or shut down once lit.</li><li>Check the <b>staging list</b> on the right. Stages fire from the bottom of the list up: the booster should be in the bottom stage, the parachute in a later one.</li></ol>' },
     { h: 'Engines and fuel', html: '<p>Every engine burns something specific, and a tank that holds the wrong thing leaves it silent. Hover over a part in the parts list to see what it holds or burns.</p><div class="ks-tw"><table class="ks-t"><thead><tr><th>Engine type</th><th>Burns</th><th>Tanks to use</th></tr></thead><tbody><tr><td>Liquid rocket engines (Swivel, Reliant, Terrier, Poodle)</td><td>Liquid fuel and oxidizer</td><td>FL-T and Rockomax tanks (both resources)</td></tr><tr><td>Jet engines (Juno, Wheesley, Panther)</td><td>Liquid fuel and intake air</td><td>Liquid-fuel-only parts such as the Mk1 Liquid Fuel Fuselage, plus an air intake</td></tr><tr><td>Solid boosters (Flea, Hammer, Thumper)</td><td>Their own built-in fuel</td><td>None: cannot be throttled or shut down</td></tr><tr><td>LV-N Nerv nuclear engine</td><td>Liquid fuel only</td><td>Liquid-fuel-only tanks</td></tr><tr><td>Monopropellant engines and RCS</td><td>Monopropellant</td><td>FL-R monopropellant tanks</td></tr></tbody></table></div><p><b>If Space makes a sound but nothing happens,</b> the stage fired but the engine is not burning: check the throttle (press <kbd>Z</kbd>), then the fuel. The <b>Stuck?</b> box below has the full checklist.</p><p class="ks-note">Why training craft often have part-full tanks: <a href="#/throttle">Throttle and fuel loads</a>.</p>' },
     { h: 'Fly it', html: '<ol class="ks-steps"><li>Turn on SAS (<kbd>T</kbd>) and press <kbd>Space</kbd> to light the booster.</li><li>Run your experiments as you climb (see <b>Running experiments</b> below). The pod holds one crew report at a time, so take it at the highest point you reach, where it is worth the most.</li><li>When the booster burns out and you start to fall, wait until the parachute icon in the staging list turns from red or orange to white, which means it is safe to deploy, then press <kbd>Space</kbd>.</li><li>After landing, click <b>Recover Vessel</b> (top of the screen) to get back part costs and the science on board.</li></ol>' },
-    { h: 'Running experiments', html: '<p>Science parts do nothing until you run them. Attaching them is not enough, staging does not trigger them, and the game does not warn you if you land without running one.</p><ol class="ks-steps"><li><b>Right-click the part</b> during the flight: <b>Observe Mystery Goo</b> on a Goo container, <b>Observe Materials Bay</b> on the Science Jr., <b>Crew Report</b> on the command pod (it needs a kerbal on board). The rocket keeps flying while the menu is open.</li><li>A results window shows the readings and their value. Choose <b>Keep</b> to store the data; you get the full value when you recover the craft. <b>Transmit</b> sends it now at reduced value and needs an antenna; <b>Discard</b> throws it away.</li><li>After landing, click <b>Recover Vessel</b>. The summary lists the science earned.</li></ol><ul><li><b>Put experiments on the part that lands</b>, under the parachute. Data stored in a dropped stage or a crashed craft is lost.</li><li><b>Goo containers and the Science Jr. work once per flight</b> (until a scientist resets them), so carry two or three Goo containers and run each in a different situation.</li><li><b>The pod holds one crew report at a time.</b> If its menu shows Review Data instead of Crew Report, it already has one.</li><li><b>Short flight?</b> Right-click each part on the launch pad to open its menu before you launch; if the menu has a pin icon, pin it and drag it aside. Zoom in so the parts are easier to click.</li><li><b>Number keys for experiments (action groups):</b> once the VAB is upgraded (level 3 for custom groups), click <b>Action Groups</b> in the VAB\u2019s top-left buttons, pick <b>Custom 01</b>, click the part on your craft and add its action (for example Observe Mystery Goo). In flight, press <kbd>1</kbd>. The results window still opens, so still choose Keep. At level 1 the button is not there: use the right-click menu.</li></ul>' },
+    { h: 'Running experiments', html: '<p>Science parts do nothing until you run them. Attaching them is not enough, staging does not trigger them, and the game does not warn you if you land without running one.</p><ol class="ks-steps"><li><b>Right-click the part</b> during the flight: <b>Observe Mystery Goo</b> on a Goo container, <b>Observe Materials Bay</b> on the Science Jr., <b>Crew Report</b> on the command pod (it needs a kerbal on board). The rocket keeps flying while the menu is open.</li><li>A results window shows the readings and their value. Choose <b>Keep</b> to store the data; you get the full value when you recover the craft. <b>Transmit</b> sends it now at reduced value and needs an antenna; <b>Discard</b> throws it away.</li><li>After landing, click <b>Recover Vessel</b>. The summary lists the science earned.</li></ol><ul><li><b>Put experiments on the part that lands</b>, under the parachute. Data stored in a dropped stage or a crashed craft is lost.</li><li><b>Goo containers and the Science Jr. work once per flight</b> (until a scientist resets them), so carry two or three Goo containers and run each in a different situation.</li><li><b>The pod holds one crew report at a time.</b> If its menu shows Review Data instead of Crew Report, it already has one.</li><li><b>Short flight?</b> Right-click each part on the launch pad to open its menu before you launch; if the menu has a pin icon, pin it and drag it aside. Zoom in so the parts are easier to click.</li><li><b>Number keys for experiments (action groups):</b> once the VAB is upgraded (level 3 for custom groups), click <b>Action Groups</b> in the VAB\u2019s top-left buttons, pick <b>Custom 01</b>, click the part on your craft and add its action (for example Observe Mystery Goo). In flight, press <kbd>1</kbd>. The results window still opens, so still choose Keep. At level 1 the button is not there: use the right-click menu. See <a href="#/facilities" data-sec="Vehicle Assembly Building" onclick="return secGo(this)">what each VAB level unlocks</a>.</li></ul>' },
     { h: 'Part test contracts', html: '<p>Contracts such as <i>Test RT-5 "Flea" Solid Fuel Booster in flight over Kerbin</i> list conditions (place, flying, an altitude range and a speed range). The check marks turning green only mean the conditions are true at that moment. To finish the contract you must <b>activate the part with the Space bar while every condition is green</b>, as the contract says: "activate the part through the staging sequence".</p><ol class="ks-steps"><li>So the tested part cannot be the engine that launches you. Build pod and parachute, then the part under test, a decoupler, and a first stage strong enough to reach the altitude window.</li><li>Watch the contract in the contracts list (top right) during the flight. When all lines are green, press <kbd>Space</kbd>: the first stage drops and the tested part fires. The contract completes at once.</li><li>Narrow windows are easier on the way down: aim for a highest point a little above the window and stage the part while falling through it, once the speed is in range.</li></ol><p class="ks-note">Some test contracts instead let you right-click the part and choose Run Test. The contract text tells you which kind it is.</p>' },
     { h: 'Saving and reusing designs', html: '<p>A design costs nothing until you launch it: building and saving in the VAB is free, and the funds are spent when you press Launch. So your saved designs are a library of templates, not a stock of built ships.</p><ul><li><b>The game does not track which designs worked.</b> Every saved craft goes into one list in the <b>Load</b> window, sorted by name. Use a short prefix so it sorts itself: <code>OK Flea Tester</code> for proven designs, <code>WIP Suborbital Science</code> for experiments, and <code>OK Flea Tester v2</code> for an improved version (keep v1 until v2 has flown well).</li><li><b>There is no Save As.</b> Save always uses the name in the <b>craft name box</b> at the top center of the VAB. To keep the original and save a copy, type a new name in that box first, then click Save. Saving under an existing name replaces that design.</li><li><b>Add a note.</b> The description field opens from the same name box and shows in the Load window. A line such as "Reached 52 km, completed the Flea test, 3 Goo readings" records what the design can do.</li><li><b>Reuse pieces.</b> Save a stage that works (for example a lifter that reliably reaches 50 km) as a <b>subassembly</b> and attach it under different payloads, or use <b>Merge</b> in the Load window to add a saved craft to the one you are building.</li><li><b>Where the files are:</b> each design is a <code>.craft</code> file in your game folder under <code>saves</code>, your save\u2019s name, <code>Ships</code>, then <code>VAB</code> (or <code>SPH</code> for planes). Back them up or tidy them there if you like.</li></ul><div class="ks-tw"><table class="ks-t"><thead><tr><th>Reuse a proven design</th><th>Make a new one</th></tr></thead><tbody><tr><td>Known to work, so fewer failed launches</td><td>Uses newly unlocked parts, often lighter and more efficient</td></tr><tr><td>Known delta-v and handling</td><td>Fits a contract\u2019s exact needs (altitude, speed, a part to test)</td></tr><tr><td>Fast: load and launch</td><td>Often cheaper per flight once better parts arrive</td></tr></tbody></table></div><p>A good habit: keep a few trusted workhorses (a suborbital science rocket now, an orbital launcher later), adapt them for each contract, and design a new one when a new part makes the old one obsolete.</p>' },
     { h: 'Why staging matters', html: '<p>Every rocket is a stack of stages. Dropping empty tanks and engines makes the rest lighter, so the remaining engines push a lighter craft. That is the main idea of rocketry, and every later mission builds on it.</p>' }
@@ -636,42 +648,42 @@ KFS.missions = [
   diag: 'gravityturn',
   sections: [
     { h: 'What orbit means', html: '<p>Orbit is falling around the planet fast enough that you keep missing it. Above Kerbin’s 70 km atmosphere, a circular orbit at 80 km needs about 2,280 m/s of sideways speed. Going up is the easy part; going sideways is most of the work.</p><p>Plan on about <b>3,400 m/s of delta-v</b> to reach low Kerbin orbit, and a launch <b>thrust-to-weight ratio between 1.2 and 1.6</b>. The game shows both in the VAB (the delta-v readout next to the staging list).</p>' },
-    { h: 'The gravity turn, step by step', html: '<ol class="ks-steps"><li>Launch straight up with SAS on.</li><li>At about 100 m/s (or about 1 km), tip the rocket a little toward the east: 5 to 10 degrees, heading 90 on the navball.</li><li>Let the nose follow the prograde marker down. Aim for roughly 45 degrees by 10 km and nearly flat by 35 to 45 km.</li><li>Watch the <b>apoapsis</b> (the highest point of your path, in map view <kbd>M</kbd>). Cut the engine when it reaches 80 km.</li><li>Coast to apoapsis. Create a maneuver node there, drag the prograde handle until the periapsis is above 70 km, and burn when the countdown says so: half the burn before the node, half after.</li></ol><p class="ks-note">Full throttle or less on the way up? See <a href="#/throttle">Throttle and fuel loads</a>.</p>' },
+    { h: 'The gravity turn, step by step', html: '<ol class="ks-steps"><li>Launch straight up with SAS on.</li><li>At about 100 m/s (or about 1 km), tip the rocket a little toward the east: 5 to 10 degrees, heading 90 on the navball.</li><li>Let the nose follow the prograde marker down. Aim for roughly 45 degrees by 10 km and nearly flat by 35 to 45 km.</li><li>Watch the <b>apoapsis</b> (the highest point of your path, in map view <kbd>M</kbd>). Cut the engine when it reaches 80 km.</li><li>Coast to apoapsis. Create a maneuver node there, drag the prograde handle until the periapsis is above 70 km, and burn when the countdown says so: half the burn before the node, half after.</li></ol><div class="ks-callout warn"><b>No Ap marker or maneuver node? Upgrade first</b>In Career, the apoapsis and periapsis markers need the <b>Tracking Station at level 2</b> (150,000 funds), and maneuver nodes need it plus <b>Mission Control at level 2</b> (75,000). At level 1 map view shows only the orbit line. Right-click each building at the Space Center to upgrade. Not enough funds yet? <a href="#/facilities" data-sec="Reaching orbit before the Tracking Station upgrade" onclick="return secGo(this)">Reaching orbit without them</a> explains the altitude-readout method.</div><p class="ks-note">Full throttle or less on the way up? See <a href="#/throttle">Throttle and fuel loads</a>.</p>' },
     { h: 'Apoapsis and periapsis', html: '<p>Every orbit has a high point (apoapsis, Ap) and a low point (periapsis, Pe). A burn changes the opposite side of the orbit: burning prograde at apoapsis raises the periapsis. When both are above 70 km, you are in orbit.</p>' },
-    { h: 'Coming home', html: '<p>Point retrograde and burn until the periapsis is around 30 km. The atmosphere does the rest. Drop any engine stage before reentry, keep the heat shield (or the pod’s bottom) facing forward, and open the parachute when it is safe.</p>' }
+    { h: 'Coming home', html: '<p>Point retrograde and burn until the periapsis is around 30 km (with the Tracking Station still at level 1, burn until the far side of the orbit line, half an orbit ahead of you, dips well down toward the surface). The atmosphere does the rest. Drop any engine stage before reentry, keep the heat shield (or the pod’s bottom) facing forward, and open the parachute when it is safe.</p>' }
   ],
   wrong: ['Turning too early or too hard: the rocket flips in the thick lower air. Turn gently and follow prograde.', 'Turning too late: you go straight up and spend fuel fighting gravity.', 'The upper stage has too little thrust to circularize in time. Start the burn earlier or use a stronger engine.', 'Reentering with a fuel tank or engine still attached: it can flip the pod and burn up.'],
   modes: { science: 'Orbit unlocks "in space" science. Crew and EVA reports above Kerbin pay well early on.', sandbox: 'Build a bigger rocket if you like, but use the same turn: it is the habit that matters.' },
-  check: [['c1', 'Built a rocket with about 3,400 m/s and a launch TWR above 1.2'], ['c2', 'Flew a gravity turn to an 80 km apoapsis'], ['c3', 'Circularized with a maneuver node'], ['c4', 'Did science in orbit'], ['c5', 'Deorbited and landed safely']],
+  check: [['c1', 'Built a rocket with about 3,400 m/s and a launch TWR above 1.2'], ['c2', 'Flew a gravity turn to an 80 km apoapsis'], ['c3', 'Circularized with a maneuver node'], ['c4', 'Did science in orbit'], ['c5', 'Deorbited and landed safely'], ['c6', 'Upgraded the Tracking Station and Mission Control to level 2 (Ap and Pe markers, maneuver nodes)']],
   tools: [['#/tools/rocket', 'Rocket calculators'], ['#/tools/dv', 'Delta-v map']]
 },
 { n: 4, id: 'mun-minmus', title: 'The Mun and Minmus', short: 'Maneuver nodes, transfers, landing and returning home', level: 'Intermediate', icon: '🌕',
   goal: 'Land a kerbal on the Mun or Minmus, plant a flag and return to Kerbin.',
   diag: 'hohmann',
   sections: [
-    { h: 'Plan the transfer', html: '<ol class="ks-steps"><li>Start from a circular orbit around Kerbin at about 80 km, ideally in the same direction the Mun moves (east).</li><li>In map view, click your orbit to add a maneuver node roughly on the opposite side of Kerbin from where the Mun will be when you arrive. In practice: the burn point is where the Mun is about 110 degrees ahead of you (a little under a third of an orbit). Place the node there, then slide it until the game shows a <b>Mun encounter</b>.</li><li>Drag the prograde handle to about 860 m/s. Fine-tune with the handles until the encounter periapsis is a safe 10 to 30 km above the surface.</li><li>Burn, then make small corrections halfway there if needed.</li></ol><p>For <b>Minmus</b>, first match its 6 degree tilt: burn normal or anti-normal at the ascending or descending node shown when Minmus is set as the target. Doing the plane change partway out costs less than doing it in low orbit.</p>' },
-    { h: 'Capture and land', diag: 'landing', html: '<ol class="ks-steps"><li>At the encounter periapsis, burn retrograde to capture into a low orbit (about 310 m/s at the Mun, about 160 m/s at Minmus).</li><li>Pick a flat spot. Burn retrograde to drop the periapsis, then kill most of your horizontal speed.</li><li>Fall with the nose on the retrograde marker. Use throttle to keep the descent slow: under 10 m/s at 100 m, under 5 m/s at touchdown, with landing legs down (<kbd>G</kbd>).</li><li>Take an EVA, plant a flag, collect a surface sample and an EVA report.</li></ol><p class="ks-note">Throttle control while landing, and why a lighter lander is easier: <a href="#/throttle">Throttle and fuel loads</a>.</p>' },
+    { h: 'Plan the transfer', html: '<ol class="ks-steps"><li>Start from a circular orbit around Kerbin at about 80 km, ideally in the same direction the Mun moves (east). In Career you need the <b>Tracking Station</b> and <b>Mission Control</b> at level 2: at level 1 there are no maneuver nodes and map view never shows the Mun encounter (<a href="#/facilities" data-sec="Tracking Station" onclick="return secGo(this)">what each level shows</a>).</li><li>In map view, click your orbit to add a maneuver node roughly on the opposite side of Kerbin from where the Mun will be when you arrive. In practice: the burn point is where the Mun is about 110 degrees ahead of you (a little under a third of an orbit). Place the node there, then slide it until the game shows a <b>Mun encounter</b>.</li><li>Drag the prograde handle to about 860 m/s. Fine-tune with the handles until the encounter periapsis is a safe 10 to 30 km above the surface.</li><li>Burn, then make small corrections halfway there if needed.</li></ol><p>For <b>Minmus</b>, first match its 6 degree tilt: burn normal or anti-normal at the ascending or descending node shown when Minmus is set as the target. Doing the plane change partway out costs less than doing it in low orbit.</p>' },
+    { h: 'Capture and land', diag: 'landing', html: '<ol class="ks-steps"><li>At the encounter periapsis, burn retrograde to capture into a low orbit (about 310 m/s at the Mun, about 160 m/s at Minmus).</li><li>Pick a flat spot. Burn retrograde to drop the periapsis, then kill most of your horizontal speed.</li><li>Fall with the nose on the retrograde marker. Use throttle to keep the descent slow: under 10 m/s at 100 m, under 5 m/s at touchdown, with landing legs down (<kbd>G</kbd>).</li><li>Take an EVA, plant a flag, collect a surface sample and an EVA report.</li></ol><div class="ks-callout warn"><b>Before you launch: EVA and samples need upgrades</b>Stepping outside anywhere but Kerbin’s surface, and planting flags, need the <b>Astronaut Complex at level 2</b> (75,000 funds). Surface samples also need <b>Research and Development at level 2</b> (451,000). A crewed landing and return is too heavy for the level 1 Launch Pad (18 t), so plan on <b>Launch Pad level 2</b> as well. See <a href="#/facilities" data-sec="Astronaut Complex" onclick="return secGo(this)">Astronaut Complex</a>, <a href="#/facilities" data-sec="Research and Development" onclick="return secGo(this)">R&amp;D</a> and <a href="#/facilities" data-sec="Launch Pad" onclick="return secGo(this)">Launch Pad</a> levels.</div><p class="ks-note">Throttle control while landing, and why a lighter lander is easier: <a href="#/throttle">Throttle and fuel loads</a>.</p>' },
     { h: 'Get home', html: '<p>Launch back to low orbit (about 580 m/s on the Mun, about 180 m/s on Minmus). Then burn prograde as your craft comes around toward the side of the moon facing Kerbin, a little before it passes the point nearest Kerbin. You leave the moon moving backward along its orbit and fall toward Kerbin. Adjust the maneuver node until the Kerbin periapsis is near 30 km. Kerbin’s air will slow you for free.</p><p class="ks-note">A Mun flyby can also throw a craft out of Kerbin’s sphere of influence for about the cost of the transfer, which finishes “Escape Kerbin” contracts: see <a href="#/contracts" data-sec="Escape Kerbin: reaching an escape trajectory" onclick="return secGo(this)">Escape Kerbin</a>.</p>' }
   ],
   wrong: ['No encounter: the node is in the wrong place. Move it around your orbit, not only the prograde handle.', 'Running out of fuel for the return. Check the delta-v map total for the round trip before you launch.', 'Landing on a slope and tipping over. Wide landing legs and a low center of mass help.', 'Arriving with no signal on the far side of the Mun. Crewed craft still fly; probes need a relay.'],
   modes: { science: 'Each Mun biome (Midlands, Highlands, the big craters) gives new science. Minmus has many biomes close together.', sandbox: 'Try landing without quickloads once you are comfortable; it sharpens the skill.' },
-  check: [['c1', 'Got a Mun or Minmus encounter with a maneuver node'], ['c2', 'Captured into a low orbit'], ['c3', 'Landed under 5 m/s'], ['c4', 'Planted a flag and collected a surface sample'], ['c5', 'Returned the crew to Kerbin']],
+  check: [['c1', 'Got a Mun or Minmus encounter with a maneuver node'], ['c2', 'Captured into a low orbit'], ['c3', 'Landed under 5 m/s'], ['c4', 'Planted a flag and collected a surface sample'], ['c5', 'Returned the crew to Kerbin'], ['c6', 'Upgraded the Astronaut Complex (EVA away from Kerbin) and the Launch Pad before the crewed landing']],
   tools: [['#/tools/dv', 'Delta-v map'], ['#/bodies/mun', 'Mun facts'], ['#/bodies/minmus', 'Minmus facts']]
 },
 { n: 5, id: 'science-career', title: 'Science and Career progress', short: 'Experiments, biomes, contracts, funds and the tech tree', level: 'Intermediate', icon: '🔬',
   goal: 'Earn science efficiently, choose good contracts and plan your path through the tech tree.',
   sections: [
-    { h: 'How science works', html: '<p>Each experiment gives science once per <b>situation</b> and <b>biome</b>. Situations are: landed, splashed down, flying low, flying high, in space near the body and in space high above it. Repeating the same experiment in the same place pays less each time.</p><ul><li><b>Crew report</b> and <b>EVA report</b>: free with any kerbal.</li><li><b>Surface sample</b>: taken on EVA, landed (needs an upgraded R&amp;D building).</li><li><b>Mystery Goo</b> and <b>SC-9001 Science Jr.</b>: early experiments, usable once each unless a scientist resets them.</li><li><b>Thermometer</b>, <b>barometer</b>, <b>gravity detector</b>, <b>seismic accelerometer</b>: later parts with many situations.</li></ul>' },
+    { h: 'How science works', html: '<p>Each experiment gives science once per <b>situation</b> and <b>biome</b>. Situations are: landed, splashed down, flying low, flying high, in space near the body and in space high above it. Repeating the same experiment in the same place pays less each time.</p><ul><li><b>Crew report</b> and <b>EVA report</b>: free with any kerbal.</li><li><b>Surface sample</b>: taken on EVA, landed (needs R&amp;D at level 2, and away from Kerbin the Astronaut Complex at level 2 too).</li><li><b>Mystery Goo</b> and <b>SC-9001 Science Jr.</b>: early experiments, usable once each unless a scientist resets them.</li><li><b>Thermometer</b>, <b>barometer</b>, <b>gravity detector</b>, <b>seismic accelerometer</b>: later parts with many situations.</li></ul>' },
     { h: 'Your first science flights', html: '<p>Early on, science is what holds you back, and the first reading in each new situation pays the most it ever will. On Kerbin the situations are:</p><div class="ks-tw"><table class="ks-t"><thead><tr><th>Situation</th><th>Where</th><th>Good early experiments</th></tr></thead><tbody><tr><td>Landed or splashed down</td><td>On the ground or in water</td><td>Goo, crew report, EVA report, surface sample (needs an upgraded R&amp;D)</td></tr><tr><td>Flying low</td><td>Below about 18 km</td><td>Goo, crew report, EVA report</td></tr><tr><td>Flying high</td><td>18 to 70 km</td><td>Goo, Science Jr., crew report</td></tr><tr><td>In space near Kerbin</td><td>70 to about 250 km</td><td>Goo, Science Jr., crew report, EVA report</td></tr><tr><td>In space high over Kerbin</td><td>Above about 250 km</td><td>The same</td></tr></tbody></table></div><ul><li><b>A sample flight to about 50 km:</b> Goo on the launch pad, a second Goo below 18 km, and the crew report plus a third Goo above 18 km. Recover it for the full value.</li><li><b>The Space Center is several small biomes:</b> the launch pad, the runway and the ground around each building each count separately. Walking a kerbal around, or driving a small rover between buildings, and doing EVA reports and Goo readings at each stop earns quick science.</li><li><b>Repeats pay less:</b> the second reading of the same experiment in the same place is worth much less, and after three or four almost nothing. The results window shows the value before you keep it.</li><li><b>Check what you have:</b> the <b>Archives</b> tab in the R&amp;D building lists every result and where it came from.</li></ul><p>How to run each experiment is in <a href="#/learn/2">Mission 2, Running experiments</a>.</p>' },
     { h: 'Transmit or bring it home', html: '<p>Transmitting with an antenna is convenient but returns only part of the value for many experiments. Recovering the craft on Kerbin gives the full amount. A <b>Mobile Processing Lab</b> with scientists can turn stored data into a steady trickle of science over time.</p>' },
-    { h: 'Contracts, funds and reputation', html: '<p>Contracts pay funds and reputation and often science. Good early choices: tests of parts you are already flying, crew reports over specific places, and "explore" contracts for new bodies (world firsts). Reputation raises the quality of future contracts.</p><p>The <a href="#/contracts">Career contracts</a> page lists every common type, how to finish it and which to take early.</p>' },
+    { h: 'Contracts, funds and reputation', html: '<p>Contracts pay funds and reputation and often science. Good early choices: tests of parts you are already flying, crew reports over specific places, and "explore" contracts for new bodies (world firsts). Reputation raises the quality of future contracts.</p><p><b>Mission Control’s level caps active contracts:</b> 2 at level 1, 7 at level 2 and no limit at level 3. Level 2 costs 75,000 funds and is usually the first upgrade worth buying, along with the Tracking Station (<a href="#/facilities" data-sec="Mission Control" onclick="return secGo(this)">details</a>).</p><p>The <a href="#/contracts">Career contracts</a> page lists every common type, how to finish it and which to take early.</p>' },
     { h: 'Tourist contracts', html: '<p>Tourist contracts are about <b>situations</b>, not places on the map: each tourist has a goal such as Suborbital, Orbit or Flyby, for Kerbin or the Mun. Different tourists on one contract can have different goals.</p><ol class="ks-steps"><li>Open the contract and read each tourist’s line.</li><li>Bring a seat for every tourist (the Mk1 pod seats one; add a bigger pod or a crew cabin), plus a pilot or a probe core, since tourists cannot fly.</li><li>After accepting, open the VAB <b>Crew</b> tab (next to Build) and drag each tourist into a seat.</li><li>Fly the goal: Suborbital means above 70 km and back down. Tourists cannot go on spacewalks.</li><li>Land and recover: the contract pays only when they are home safely.</li></ol>' },
     { h: 'Survey contracts and waypoints', html: '<p>Contracts such as “take a crew report near …” mark places called <b>waypoints</b>, each with its own conditions (flying low under a set altitude, landed and so on).</p><ol class="ks-steps"><li>Open map view (<kbd>M</kbd>) and find the waypoint markers on Kerbin.</li><li>Click one and choose <b>Activate Navigation</b>. A waypoint marker appears on your navball.</li><li><b>Steer toward it yourself:</b> the marker shows the way but does not fly there, and stock SAS cannot follow it. Keep the prograde marker close to the waypoint marker, note the heading at the top of the navball, and let SAS hold that direction.</li></ol><ul><li><b>Close waypoints:</b> a rocket can do a ballistic hop: tip toward the marker early in the climb and come down near it. Close is usually good enough.</li><li><b>Low, distant waypoints:</b> a jet plane is far better (Mission 7).</li><li><b>Mods:</b> Trajectories shows where you will come down; MechJeb can hold a heading or fly to a target.</li></ul>' },
     { h: 'Crew experience', html: '<p>Kerbals earn experience (XP) by reaching new places and situations: flying, going suborbital, orbiting, flying past, landing and planting a flag, on each body. It is banked only when the kerbal is <b>recovered on Kerbin</b>; a reverted flight, or a crew that is lost or stranded, earns nothing.</p><ul><li><b>Each achievement counts once per kerbal.</b> Repeating a Kerbin orbit adds nothing, and the log in the Astronaut Complex may not list flights that earned nothing new.</li><li><b>Kerbin is worth very little.</b> Level 1 needs 2 XP and a Kerbin orbit gives about 1, so a pilot who only flies around Kerbin can sit just short of the first star however many flights they make.</li><li><b>Go somewhere new to level up.</b> A first trip to the Mun or Minmus, even a flyby or an orbit, usually gives a level or two once the kerbal is recovered.</li><li><b>Spread the missions around.</b> A crew stranded in orbit cannot be used until rescued, so keep a few trained kerbals.</li></ul><div class="ks-tw"><table class="ks-t"><thead><tr><th>Role</th><th>What levels bring</th></tr></thead><tbody><tr><td>Pilot</td><td>More SAS hold modes: level 1 prograde and retrograde (very handy for reentry and landing), level 2 normal and radial, level 3 target and maneuver node</td></tr><tr><td>Engineer</td><td>Repacks parachutes and repairs parts on a spacewalk; drills and converters work better</td></tr><tr><td>Scientist</td><td>Resets Goo and Science Jr. for reuse; labs work faster</td></tr></tbody></table></div><p class="ks-note">The pause menu, Difficulty Options, Advanced tab, holds the experience settings, including one that awards XP at once instead of on recovery.</p>' },
     { h: 'Getting money back: recovering craft and stages', html: '<p>Only the craft you are flying can be recovered for funds. Stages you drop are a different story: the game fully simulates only what is near you, and a dropped stage that falls more than about 22 km behind your rocket while still in Kerbin\u2019s lower atmosphere is deleted. That is why parachutes on boosters rarely save them, even when the parachute is in the same stage as the decoupler.</p><p><b>Why the parachute seems not to open:</b> staging a parachute only <i>arms</i> it. It waits until the stage has slowed enough to open safely, and a falling booster is usually still too fast when it drops out of range and is removed.</p><ul><li><b>Early game:</b> not worth it. Fleas and Hammers are cheap, parachutes add cost and weight, and contracts pay far more.</li><li><b>Short, low flights:</b> you can press <kbd>]</kbd> to switch to a dropped stage, watch it land, and switch back. Only practical when the flight stays close.</li><li><b>Later, with big liquid stages:</b> install the <b>StageRecovery</b> mod (below). Then a couple of parachutes on an expensive first stage pay for themselves.</li></ul><p><b>Recovering the craft you fly:</b> recovery refunds its parts and leftover fuel. The refund is close to full at the Space Center and falls the farther away it lands. A craft still on the launch pad can be recovered right there for nearly everything; reverting a flight (if your difficulty allows it) undoes the launch and its cost, along with any science or contract progress from it. Craft landed or floating on Kerbin can be recovered later from the Tracking Station. Craft in orbit must land first; useless debris can be terminated in the Tracking Station, with no refund.</p><p><b>Before you bring a craft home,</b> check your contracts: some ask for a satellite in a particular orbit or data from a place you already have a craft, and an existing craft may finish them without a new launch.</p>' },
     { h: 'Setting up StageRecovery', html: '<ol class="ks-steps"><li>Close the game and back up your <b>saves</b> folder.</li><li>Install <a href="#/mods">CKAN</a>, start it, and let it find your game (or point it at the Kerbal Space Program folder).</li><li>Search for <b>StageRecovery</b>, tick it and choose <b>Apply changes</b>. CKAN also installs the small helper mods it needs (ClickThroughBlocker, ToolbarController and SpaceTux Library).</li><li>Start the game. Settings are in the pause menu under <b>Difficulty Options</b>, on the <b>Stage Recovery</b> tab. In the VAB, its toolbar button shows each stage\u2019s predicted landing speed.</li><li>Add enough parachutes to the stage you want back. You do not need to stage them: the mod counts the parachutes on the stage when it is removed.</li></ol><p>By default a stage that would land under 6 m/s is fully refunded, between 6 and 12 m/s partly refunded, and faster than 12 m/s lost. Refunds shrink the farther from the Space Center it comes down, as normal recovery does. It works for stages falling on Kerbin only.</p>' },
-    { h: 'Administration strategies', html: '<p>The Administration building runs <b>strategies</b>: each takes a share of what you earn in one currency (funds, science or reputation) from contracts and milestones and turns it into another. Starting one has an upfront cost that you do not get back if you cancel, the exchange rates always lose some value, and the building\u2019s level limits how many you can run and how much you can commit.</p><ul><li><b>Early game: mostly skip it.</b> Science is what holds you back, and flying to new situations earns it faster. Your reputation is still small, so strategies that convert reputation produce little, and funds are better spent on rockets and building upgrades (the VAB upgrade for action groups, for example).</li><li><b>Patents Licensing</b> (science to funds): the one most players end up using, once the tech tree is mostly bought and science has nothing left to buy.</li><li><b>Outsourced R&amp;D</b> (funds to science): mid game, if contracts pay well but you are stuck waiting on tech.</li><li><b>Fundraising Campaign</b> and <b>Unpaid Research Program</b> (reputation to funds or science): only once your reputation is high.</li><li><b>Bail-out Grant:</b> a one-time trade of reputation for funds if you are broke. Good to know about; ideally never needed.</li><li><b>Aggressive Negotiations</b> (cheaper parts, costs reputation): can help late, when you launch big rockets often.</li></ul><p class="ks-note">Each strategy\u2019s card in the building shows its exact costs and rates for your difficulty and building level; read it before committing. A sensible plan: leave Administration alone until you have reached orbit and the Mun and contracts pay well.</p>' },
-    { h: 'Tech tree order', html: '<p>A strong early path: <b>Basic Rocketry</b> and <b>General Rocketry</b> for liquid engines, <b>Engineering 101</b> for decouplers, <b>Survivability</b> for science and safety, then <b>Advanced Rocketry</b> (the Terrier, a vacuum engine) and <b>Basic Science</b>. Electrics and landing gear follow before the Mun.</p>' }
+    { h: 'Administration strategies', html: '<p>The Administration building runs <b>strategies</b>: each takes a share of what you earn in one currency (funds, science or reputation) from contracts and milestones and turns it into another. Starting one has an upfront cost that you do not get back if you cancel, the exchange rates always lose some value, and the building\u2019s level limits how many you can run and how much you can commit (1 strategy at 25% at level 1, 3 at 60% at level 2, 5 at 100% at level 3; <a href="#/facilities" data-sec="Administration" onclick="return secGo(this)">details</a>).</p><ul><li><b>Early game: mostly skip it.</b> Science is what holds you back, and flying to new situations earns it faster. Your reputation is still small, so strategies that convert reputation produce little, and funds are better spent on rockets and building upgrades (the VAB upgrade for action groups, for example).</li><li><b>Patents Licensing</b> (science to funds): the one most players end up using, once the tech tree is mostly bought and science has nothing left to buy.</li><li><b>Outsourced R&amp;D</b> (funds to science): mid game, if contracts pay well but you are stuck waiting on tech.</li><li><b>Fundraising Campaign</b> and <b>Unpaid Research Program</b> (reputation to funds or science): only once your reputation is high.</li><li><b>Bail-out Grant:</b> a one-time trade of reputation for funds if you are broke. Good to know about; ideally never needed.</li><li><b>Aggressive Negotiations</b> (cheaper parts, costs reputation): can help late, when you launch big rockets often.</li></ul><p class="ks-note">Each strategy\u2019s card in the building shows its exact costs and rates for your difficulty and building level; read it before committing. A sensible plan: leave Administration alone until you have reached orbit and the Mun and contracts pay well.</p>' },
+    { h: 'Tech tree order', html: '<p>A strong early path: <b>Basic Rocketry</b> and <b>General Rocketry</b> for liquid engines, <b>Engineering 101</b> for decouplers, <b>Survivability</b> for science and safety, then <b>Advanced Rocketry</b> (the Terrier, a vacuum engine) and <b>Basic Science</b>. Electrics and landing gear follow before the Mun.</p><p><b>R&amp;D’s level caps what you can research:</b> at level 1 only nodes that cost up to 90 science (the first four tiers). The 160 and 300 science tiers need level 2 (451,000 funds), and the 550 and 1,000 tiers level 3. A node you can afford but cannot click is usually this limit (<a href="#/facilities" data-sec="Research and Development" onclick="return secGo(this)">details</a>).</p>' }
   ],
   wrong: ['Spending science on parts you will not use soon.', 'Accepting too many contracts with deadlines at once.', 'Transmitting a one-time experiment and losing most of its value.'],
   modes: { science: 'Everything here applies except funds, reputation and contracts.', sandbox: 'No science or funds. Use Sandbox to test a design, then fly it in Career.' },
@@ -684,7 +696,7 @@ KFS.missions = [
   sections: [
     { h: 'Match the orbit', html: '<ol class="ks-steps"><li>Launch when the target passes over the Space Center (the launch window for a target in orbit is a few minutes before it crosses overhead).</li><li>Set the target (right-click it in map view). Match the plane first: burn normal or anti-normal at the ascending or descending node until the relative inclination is under 0.1 degrees.</li><li>Put your orbit slightly lower than the target’s to catch up (lower is faster), or higher to let it catch up. Watch the <b>closest approach markers</b> until they are under 1 km.</li><li>At closest approach, switch the navball to <b>Target</b> mode (click the speed display) and burn retrograde to the target until the relative speed is near zero.</li></ol>' },
     { h: 'Dock', diag: 'docking', html: '<ol class="ks-steps"><li>Both craft need matching <b>docking ports</b> (same size). Right-click your port and choose "Control from here".</li><li>Turn on RCS (<kbd>R</kbd>). Point at the target port and move with the RCS keys: <kbd>H</kbd> and <kbd>N</kbd> forward and back, <kbd>I</kbd> <kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd> up, left, down, right.</li><li>Approach at about 1 m/s from 50 m, slowing to 0.2 to 0.5 m/s for the last few meters. The ports pull together when close.</li></ol>' },
-    { h: 'Worked example: rescue a stranded kerbal', html: '<p>A kerbal left in orbit with no fuel (periapsis above 70 km, so the air never brings the craft down) is the perfect first rendezvous: the target holds still in a known orbit and the reward is getting your pilot back. Everything below uses the steps above; the differences are an empty seat and a spacewalk. Rescue contracts from Mission Control work the same way, with a stranger in the pod.</p><h3>Before you launch</h3><ul><li><b>Spacewalks need the Astronaut Complex.</b> In Career, at level 1 a kerbal can only go on EVA while landed or splashed down on Kerbin. Upgrade the Astronaut Complex to level 2 first, or the EVA button will not work in orbit.</li><li><b>Bring an empty seat.</b> The Mk1 Command Pod holds one kerbal, so a crewed rescuer has no room. Options: an <b>empty Mk1 pod with a probe core</b> (such as the Stayputnik or OKTO) on top so it can fly without crew; a pod with more seats (the Mk1-3, or a Mk2 Lander Can with your pilot plus a spare seat); or an <b>EAS-1 External Command Seat</b> on the side of your own pod.</li><li><b>Bring the way home.</b> Heat shield and parachute as on Orbiter 1. Budget about 3,400 m/s to orbit, 200 to 400 m/s to match orbits and close in, and 100 m/s to come home: around 4,000 m/s, which <a href="#/learn/3">Orbiter 1</a> with a probe core on top carries.</li><li><b>Look up the target.</b> In the Tracking Station, select the stranded craft and note its apoapsis, periapsis and inclination. Quicksave (<kbd>F5</kbd>) before launch.</li></ul><h3>The rescue</h3><ol class="ks-steps"><li>Launch a few minutes before the stranded craft passes over the Space Center and reach an orbit 10 to 30 km <b>below</b> it: lower is faster, so you catch up.</li><li>Set it as the target, match planes, and adjust until the closest approach is under 1 km. At closest approach, kill relative speed in Target mode and creep in to <b>within 20 to 50 m</b>, relative speed under 0.5 m/s. Turn your empty hatch or seat toward the stranded craft.</li><li>Switch to the stranded craft with <kbd>]</kbd> (or <kbd>[</kbd>). Quicksave. Right-click its hatch and choose EVA (or use the crew portrait). The hatch must be clear of other parts.</li><li>Turn the jetpack on (<kbd>R</kbd>). Set the rescue craft as the target so the navball shows the way, point the kerbal at it, and use short taps: <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> to move, <kbd>Shift</kbd> and <kbd>Ctrl</kbd> up and down. Stop before you arrive; a kerbal floats on forever at any speed you leave.</li><li>At the empty pod, grab the ladder or handhold and board, following the on-screen prompt. At an external seat, use its board prompt.</li><li>While outside, right-click the kerbal for an <b>EVA report</b>: fresh science from space near Kerbin, if you have not taken one there yet.</li><li>Leave the old craft behind (it is now debris; terminate it in the Tracking Station later if it clutters the map), burn retrograde to bring periapsis to about 30 km, and land as in Mission 3. Recover the rescued kerbal on Kerbin: the orbit counts toward their experience only once they are back.</li></ol><p class="ks-note">Lost the kerbal? Quickload, or switch back to the rescue craft and fly to them: a floating kerbal is just another small target.</p>' },
+    { h: 'Worked example: rescue a stranded kerbal', html: '<p>A kerbal left in orbit with no fuel (periapsis above 70 km, so the air never brings the craft down) is the perfect first rendezvous: the target holds still in a known orbit and the reward is getting your pilot back. Everything below uses the steps above; the differences are an empty seat and a spacewalk. Rescue contracts from Mission Control work the same way, with a stranger in the pod.</p><h3>Before you launch</h3><ul><li><b>Spacewalks need the Astronaut Complex.</b> In Career, at level 1 a kerbal can only go on EVA while landed or splashed down on Kerbin. Upgrade the Astronaut Complex to level 2 first (75,000 funds; right-click it at the Space Center), or the EVA button will not work in orbit.</li><li><b>Bring an empty seat.</b> The Mk1 Command Pod holds one kerbal, so a crewed rescuer has no room. Options: an <b>empty Mk1 pod with a probe core</b> (such as the Stayputnik or OKTO) on top so it can fly without crew; a pod with more seats (the Mk1-3, or a Mk2 Lander Can with your pilot plus a spare seat); or an <b>EAS-1 External Command Seat</b> on the side of your own pod.</li><li><b>Bring the way home.</b> Heat shield and parachute as on Orbiter 1. Budget about 3,400 m/s to orbit, 200 to 400 m/s to match orbits and close in, and 100 m/s to come home: around 4,000 m/s, which <a href="#/learn/3">Orbiter 1</a> with a probe core on top carries.</li><li><b>Look up the target.</b> In the Tracking Station, select the stranded craft and note its apoapsis, periapsis and inclination. Quicksave (<kbd>F5</kbd>) before launch.</li></ul><h3>The rescue</h3><ol class="ks-steps"><li>Launch a few minutes before the stranded craft passes over the Space Center and reach an orbit 10 to 30 km <b>below</b> it: lower is faster, so you catch up.</li><li>Set it as the target, match planes, and adjust until the closest approach is under 1 km. At closest approach, kill relative speed in Target mode and creep in to <b>within 20 to 50 m</b>, relative speed under 0.5 m/s. Turn your empty hatch or seat toward the stranded craft.</li><li>Switch to the stranded craft with <kbd>]</kbd> (or <kbd>[</kbd>). Quicksave. Right-click its hatch and choose EVA (or use the crew portrait). The hatch must be clear of other parts.</li><li>Turn the jetpack on (<kbd>R</kbd>). Set the rescue craft as the target so the navball shows the way, point the kerbal at it, and use short taps: <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> to move, <kbd>Shift</kbd> and <kbd>Ctrl</kbd> up and down. Stop before you arrive; a kerbal floats on forever at any speed you leave.</li><li>At the empty pod, grab the ladder or handhold and board, following the on-screen prompt. At an external seat, use its board prompt.</li><li>While outside, right-click the kerbal for an <b>EVA report</b>: fresh science from space near Kerbin, if you have not taken one there yet.</li><li>Leave the old craft behind (it is now debris; terminate it in the Tracking Station later if it clutters the map), burn retrograde to bring periapsis to about 30 km, and land as in Mission 3. Recover the rescued kerbal on Kerbin: the orbit counts toward their experience only once they are back.</li></ol><p class="ks-note">Lost the kerbal? Quickload, or switch back to the rescue craft and fly to them: a floating kerbal is just another small target.</p>' },
     { h: 'Stations', html: '<p>A station is a hub for crews, science labs and fuel. Build it from modules launched one at a time and docked together. In Career, "build a station" contracts pay well and refueling depots extend every later mission.</p>' }
   ],
   wrong: ['Trying to fix the closest approach with big burns. Use small ones; time warp between them.', 'Approaching too fast and bouncing off.', 'Forgetting monopropellant for RCS.', 'Docking ports of different sizes.', 'Flying a rescue with no empty seat, or before the Astronaut Complex allows spacewalks in orbit.'],
@@ -728,7 +740,7 @@ KFS.missions = [
   goal: 'Build a relay network, mine ore for fuel, and set up a base or depot that supports later missions.',
   diag: 'relay',
   sections: [
-    { h: 'Relay networks (CommNet)', html: '<p>Uncrewed probes need a connection to Kerbin to be fully controlled. Relays pass the signal on. The range between two antennas is the square root of their two power ratings multiplied together, so a strong relay helps every probe that uses it. Three or four relays evenly spaced around a planet keep the whole surface covered. Use the <a href="#/tools/relay">relay network helper</a> to choose antennas and an orbit.</p>' },
+    { h: 'Relay networks (CommNet)', html: '<p>Uncrewed probes need a connection to Kerbin to be fully controlled. Relays pass the signal on. The range between two antennas is the square root of their two power ratings multiplied together, so a strong relay helps every probe that uses it. Three or four relays evenly spaced around a planet keep the whole surface covered. Use the <a href="#/tools/relay">relay network helper</a> to choose antennas and an orbit.</p><p>Kerbin’s own ground stations get stronger with the <b>Tracking Station</b> level: 2 Gm at level 1, 50 Gm at level 2 and 250 Gm at level 3. A Communotron 16 reaches about 31,600 km at level 1, not even as far as Minmus (<a href="#/facilities" data-sec="Tracking Station" onclick="return secGo(this)">details</a>).</p>' },
     { h: 'Mining and fuel (ISRU)', html: '<ol class="ks-steps"><li>Scan for ore with the <b>M700 Survey Scanner</b> in polar orbit, then the <b>Surface Scanning Module</b> on the ground.</li><li>Land a craft with a <b>Drill-O-Matic</b> drill, ore tanks, a <b>Convert-O-Tron</b> converter and plenty of power (solar panels or fuel cells) and radiators to remove heat.</li><li>An engineer on board makes drills and converters work faster.</li></ol><p>Minmus is the favorite place for a fuel depot: low gravity, flat ground and cheap to reach from Kerbin.</p>' },
     { h: 'Surface bases', html: '<p>Bases combine crew modules, labs, power and sometimes mining. Land modules near each other and connect them with docking ports or a rover. In Career, base contracts specify crew capacity, power and a location.</p>' }
   ],
@@ -764,7 +776,7 @@ KFS.missionExtras = {
    ],
    [
     "A button from this guide is missing in the VAB",
-    "In Career, early buildings hide features. Action groups need VAB level 2 (level 3 for the numbered custom groups); maneuver nodes need upgraded Mission Control and Tracking Station. Hover over a building’s upgrade button to see what each level adds."
+    "In Career, early buildings hide features. Action groups need VAB level 2 (level 3 for the numbered custom groups); maneuver nodes need Mission Control and the Tracking Station at level 2, and the Ap and Pe markers need the Tracking Station at level 2. Right-click a building at the Space Center to see what its next level adds and to upgrade it. The Space Center upgrades page lists every level."
    ],
    [
     "Running low on funds",
@@ -777,7 +789,7 @@ KFS.missionExtras = {
   ],
   "levelup": [
    "Keep three to five contracts active, chosen so one flight can complete two of them.",
-   "Plan building upgrades: the Launch Pad and VAB first (mass and part limits), then Mission Control and the Tracking Station for maneuver nodes before the Mun.",
+   "Plan building upgrades (right-click a building to upgrade it): the Tracking Station and Mission Control to level 2 first (Ap and Pe markers, maneuver nodes, 7 contracts), then the Astronaut Complex (EVA in orbit), then the Launch Pad and VAB before a crewed Mun landing. The Space Center upgrades page has the full order.",
    "Open Settings, Input once and note the keys you change; the guide’s Keyboard controls page lists the defaults."
   ]
  },
@@ -858,8 +870,12 @@ KFS.missionExtras = {
     "Turn sooner: going straight up wastes fuel. Check the VAB total is above 3,400 m/s, and that the upper stage alone has about 1,000 m/s or more."
    ],
    [
+    "No Ap or Pe marker in map view",
+    "In Career 1.12 the Tracking Station at level 1 hides the apoapsis and periapsis markers. Right-click the Tracking Station at the Space Center and upgrade it to level 2 (150,000 funds). Until then, see Reaching orbit before the Tracking Station upgrade on the Space Center upgrades page."
+   ],
+   [
     "No maneuver node when I click my orbit",
-    "In Career, maneuver nodes need Mission Control and the Tracking Station at level 2. Until then, burn prograde at apoapsis by hand, watching the periapsis rise in map view."
+    "In Career, maneuver nodes need Mission Control and the Tracking Station at level 2. Until then, burn prograde at apoapsis by hand, watching the orbit line grow into a full loop in map view."
    ],
    [
     "I pass apoapsis before the periapsis is above 70 km",
@@ -919,6 +935,14 @@ KFS.missionExtras = {
  },
  "mun-minmus": {
   "stuck": [
+   [
+    "No encounter appears even with a big burn",
+    "In Career the Tracking Station must be at level 2: at level 1 map view does not show encounters (patched conics) at all, however well the burn is aimed. Upgrade it, and Mission Control too for maneuver nodes."
+   ],
+   [
+    "The EVA button does nothing on the Mun",
+    "Spacewalks away from Kerbin’s surface need the Astronaut Complex at level 2, and surface samples also need R&D at level 2. Upgrade both before the landing flight; the Space Center upgrades page lists every level."
+   ],
    [
     "No encounter appears",
     "Move the maneuver node around your orbit, not only the prograde handle. Burn when the Mun is about 110 degrees ahead of you, and set the Mun as your target to see closest approach markers."
@@ -1400,7 +1424,7 @@ KFS.contracts = {
   {
    "id": "basics",
    "h": "How contracts work",
-   "html": "<ul><li><b>Mission Control</b> lists offered contracts on the left and your active ones on the right. Click one to read its conditions and rewards, then Accept or Decline.</li><li><b>Accept before you fly.</b> A goal reached before accepting does not count, and many contracts also need a <b>new vessel launched after you accept</b> (it shows as a condition).</li><li><b>Rewards</b> come in three parts: an advance paid on accepting, a reward in funds, science and reputation on completion, and a penalty in funds and reputation if you fail or the deadline passes.</li><li><b>Stars</b> show difficulty: one star is easy and pays little, three stars is demanding and pays well.</li><li><b>Mission Control’s level</b> limits how many contracts you can hold at once. Its upgrade tooltip shows the numbers.</li><li><b>Conditions turn green</b> in the contract list (the Contracts button in flight) while they are true. Some must all be true at the same moment, and some must stay true for a few seconds.</li></ul>"
+   "html": "<ul><li><b>Mission Control</b> lists offered contracts on the left and your active ones on the right. Click one to read its conditions and rewards, then Accept or Decline.</li><li><b>Accept before you fly.</b> A goal reached before accepting does not count, and many contracts also need a <b>new vessel launched after you accept</b> (it shows as a condition).</li><li><b>Rewards</b> come in three parts: an advance paid on accepting, a reward in funds, science and reputation on completion, and a penalty in funds and reputation if you fail or the deadline passes.</li><li><b>Stars</b> show difficulty: one star is easy and pays little, three stars is demanding and pays well.</li><li><b>Mission Control’s level</b> limits how many contracts you can hold at once: 2 at level 1, 7 at level 2 and no limit at level 3. Right-click Mission Control at the Space Center to upgrade it; level 2 (75,000 funds) also unlocks maneuver nodes with the Tracking Station. See <a href=\"#/facilities\" data-sec=\"Mission Control\" onclick=\"return secGo(this)\">Mission Control levels</a>.</li><li><b>Conditions turn green</b> in the contract list (the Contracts button in flight) while they are true. Some must all be true at the same moment, and some must stay true for a few seconds.</li></ul>"
   },
   {
    "id": "types",
@@ -1420,7 +1444,7 @@ KFS.contracts = {
   {
    "id": "stuck",
    "h": "When a contract will not complete",
-   "html": "<ul><li><b>Every mark is green but nothing happens:</b> some conditions must all be true at once, or held for a few seconds; part tests also need the part activated (staged) at that moment.</li><li><b>“Launch a new vessel” stays unmet:</b> the craft was launched before you accepted. Accept first, then launch a new one.</li><li><b>A satellite orbit will not count:</b> it needs an antenna and a way to make power (solar panels or a generator), and every orbit figure within tolerance. Fine-tune with low throttle.</li><li><b>A waypoint does not tick:</b> check its height range; many want you within a band, not just over the spot.</li><li><b>The rescue kerbal will not come out:</b> spacewalks in orbit need the Astronaut Complex at level 2 in Career.</li><li><b>The reward did not arrive:</b> it pays when the last condition completes; tourists and rescued kerbals count only once recovered on Kerbin.</li></ul>"
+   "html": "<ul><li><b>Every mark is green but nothing happens:</b> some conditions must all be true at once, or held for a few seconds; part tests also need the part activated (staged) at that moment.</li><li><b>“Launch a new vessel” stays unmet:</b> the craft was launched before you accepted. Accept first, then launch a new one.</li><li><b>A satellite orbit will not count:</b> it needs an antenna and a way to make power (solar panels or a generator), and every orbit figure within tolerance. Fine-tune with low throttle.</li><li><b>A waypoint does not tick:</b> check its height range; many want you within a band, not just over the spot.</li><li><b>The rescue kerbal will not come out:</b> spacewalks in orbit need the Astronaut Complex at level 2 in Career (<a href=\"#/facilities\" data-sec=\"Astronaut Complex\" onclick=\"return secGo(this)\">Astronaut Complex levels</a>).</li><li><b>The reward did not arrive:</b> it pays when the last condition completes; tourists and rescued kerbals count only once recovered on Kerbin.</li></ul>"
   }
  ]
 };
@@ -8759,7 +8783,7 @@ KFS.complete = {
   {
    "n": 1,
    "h": "Level 1: up to 30 parts and 18 t",
-   "intro": "<p>These builds fit a level 1 Launch Pad and VAB (or Runway and Spaceplane Hangar): at most 30 parts and 18 t. Each one lists its exact mass and part count.</p><ul><li><b>Other buildings still matter.</b> Maneuver nodes need Mission Control and the Tracking Station at level 2, and spacewalks away from Kerbin’s surface need the Astronaut Complex at level 2. The flying notes say when.</li><li><b>An engineer cannot use SAS.</b> Builds that reach orbit with a crew carry a Probodobodyne OKTO and a battery for Stability Assist. If the OKTO is not unlocked yet, leave both off and steer by hand: the figures barely change.</li><li><b>Not in level 1:</b> a crewed Mun landing and return needs about 6,000 m/s, which does not fit in 18 t with these parts. The Mun probe lander and the Minmus lander are the level 1 answers; heavy lifters (Mission 10) start at level 2.</li></ul>",
+   "intro": "<p>These builds fit a level 1 Launch Pad and VAB (or Runway and Spaceplane Hangar): at most 30 parts and 18 t. Each one lists its exact mass and part count.</p><ul><li><b>Other buildings still matter.</b> Maneuver nodes need Mission Control and the Tracking Station at level 2, and spacewalks away from Kerbin’s surface need the Astronaut Complex at level 2. The flying notes say when, and <a href=\"#/facilities\" data-sec=\"At a glance: what each level unlocks\" onclick=\"return secGo(this)\">Space Center upgrades</a> lists every level and its price.</li><li><b>An engineer cannot use SAS.</b> Builds that reach orbit with a crew carry a Probodobodyne OKTO and a battery for Stability Assist. If the OKTO is not unlocked yet, leave both off and steer by hand: the figures barely change.</li><li><b>Not in level 1:</b> a crewed Mun landing and return needs about 6,000 m/s, which does not fit in 18 t with these parts. The Mun probe lander and the Minmus lander are the level 1 answers; heavy lifters (Mission 10) start at level 2.</li></ul>",
    "builds": [
     {
      "id": "flea",
@@ -19390,6 +19414,550 @@ KFS.complete = {
  ]
 };
 </script>
+<script data-file="data/facilities.js">
+// Space Center upgrades page and the per-mission upgrade boxes. Generated by gen_facilities.py; edit there, not here.
+KFS.facilities = {
+ "lead": "Every Space Center building has three levels in Career. The starting level hides features this guide uses: the Ap and Pe markers, maneuver nodes, spacewalks in orbit, action groups, surface samples and the bigger rockets. This page lists what each level unlocks, what it costs, how to upgrade, and a sensible order to buy them.",
+ "buildings": [
+  {
+   "id": "tracking",
+   "name": "Tracking Station",
+   "for": "Map view, orbit predictions and the strength of the ground antennas (the DSN).",
+   "cost": [
+    0,
+    150000,
+    563000
+   ],
+   "lv": [
+    [
+     "Map view draws your orbit line, but in 1.12 it <b>hides the Ap and Pe markers</b> and their heights",
+     "<b>No patched conics:</b> map view does not show what happens after you enter another body’s sphere of influence, so a Mun or Minmus encounter does not appear",
+     "<b>No maneuver nodes</b> (they need level 2 here and Mission Control level 2)",
+     "Ground antennas (DSN) at 2 Gm: a Communotron 16 reaches about 31,600 km from Kerbin. That covers the Mun but not Minmus",
+     "No tracking of unknown objects (asteroids and comets)"
+    ],
+    [
+     "<b>Ap and Pe markers</b> and their heights in map view",
+     "<b>Patched conics</b>, two steps ahead: encounters with the Mun, Minmus and other bodies show on the map, with the orbit after them",
+     "<b>Maneuver nodes</b>, together with Mission Control level 2",
+     "DSN at 50 Gm: a Communotron 16 reaches about 158,100 km (Minmus and the whole Kerbin system), a Communotron 88-88 about 71 Gm (71 million km)",
+     "Can track a few unknown objects (up to 8)"
+    ],
+    [
+     "Patched conics four steps ahead: chains of flybys and gravity assists show in full",
+     "Discovers and tracks asteroids and comets without limit (asteroid and comet contracts)",
+     "DSN at 250 Gm: a Communotron 88-88 reaches about 158 Gm (158 million km), enough for Jool and Eeloo, and probes with smaller antennas get a stronger link everywhere"
+    ]
+   ],
+   "tip": "The first upgrade most players should buy. Level 1 makes reaching orbit guesswork (no Ap or Pe markers) and makes Mun transfers nearly impossible (no encounters, no nodes)."
+  },
+  {
+   "id": "mission",
+   "name": "Mission Control",
+   "for": "Contracts, and flight planning (maneuver nodes).",
+   "cost": [
+    0,
+    75000,
+    282000
+   ],
+   "lv": [
+    [
+     "Up to <b>2 active contracts</b> at once",
+     "<b>No maneuver nodes</b>, even with an upgraded Tracking Station"
+    ],
+    [
+     "Up to <b>7 active contracts</b>, so one flight can finish several at once",
+     "<b>Flight planning: maneuver nodes</b> (with Tracking Station level 2)"
+    ],
+    [
+     "<b>No limit</b> on active contracts"
+    ]
+   ],
+   "tip": "Cheap and pays for itself: 7 contracts instead of 2 means far more income per flight, and maneuver nodes need it."
+  },
+  {
+   "id": "astronaut",
+   "name": "Astronaut Complex",
+   "for": "Hiring kerbals, and what they may do on spacewalks (EVA).",
+   "cost": [
+    0,
+    75000,
+    282000
+   ],
+   "lv": [
+    [
+     "Up to <b>5 kerbals</b> on active duty",
+     "<b>EVA only when landed or splashed down on Kerbin.</b> No spacewalks in flight, in orbit or on other bodies, so no EVA reports in space, no rescues and no flags away from home"
+    ],
+    [
+     "Up to <b>12 kerbals</b>",
+     "<b>EVA anywhere:</b> spacewalks in orbit, EVA reports in space, rescues, walking on the Mun",
+     "<b>Planting flags</b> on other bodies"
+    ],
+    [
+     "<b>No limit</b> on kerbals",
+     "EVA clambering (climbing up onto ledges and parts), according to the game’s facility values: check this in your game"
+    ]
+   ],
+   "tip": "Each new hire costs more than the last, so rescue contracts (free kerbals) are worth taking. Buy level 2 before any rescue, any EVA report in orbit and your first landing away from Kerbin."
+  },
+  {
+   "id": "rnd",
+   "name": "Research and Development",
+   "for": "The tech tree, surface samples and moving fuel between parts.",
+   "cost": [
+    0,
+    451000,
+    1690000
+   ],
+   "lv": [
+    [
+     "Tech tree nodes up to <b>90 science</b> each (the first four tiers)",
+     "<b>No surface samples</b>",
+     "No fuel transfer between parts in flight"
+    ],
+    [
+     "Tech tree nodes up to <b>300 science</b> each (tiers that cost 160 and 300)",
+     "<b>Surface samples</b> (away from Kerbin you also need Astronaut Complex level 2 to step outside)",
+     "<b>Fuel and resource transfer</b> between parts and docked craft (right-click a tank, hold Alt and right-click another)"
+    ],
+    [
+     "<b>Every node</b> in the tree, including the 550 and 1,000 science tiers"
+    ]
+   ],
+   "tip": "The most expensive building. You meet the 90 science limit around your first Mun trips: the tier 5 nodes (160 science) are greyed out until level 2."
+  },
+  {
+   "id": "vab",
+   "name": "Vehicle Assembly Building",
+   "for": "Building rockets for the launch pad.",
+   "cost": [
+    0,
+    225000,
+    845000
+   ],
+   "lv": [
+    [
+     "Up to <b>30 parts</b> per craft",
+     "<b>No action groups</b>: everything is staged or right-clicked"
+    ],
+    [
+     "Up to <b>255 parts</b>",
+     "<b>Standard action groups</b> can be set: Gear, Lights, Brakes, Abort, SAS, RCS"
+    ],
+    [
+     "<b>No part limit</b>",
+     "<b>Custom action groups</b> 1 to 0 on the number keys (for example run every experiment with one key)"
+    ]
+   ],
+   "tip": "The VAB limits parts; the Launch Pad limits mass and size. Upgrade both together, or the cheaper one still holds you back."
+  },
+  {
+   "id": "pad",
+   "name": "Launch Pad",
+   "for": "Launching rockets: limits mass and size.",
+   "cost": [
+    0,
+    75000,
+    282000
+   ],
+   "lv": [
+    [
+     "Craft up to <b>18 t</b>, about <b>20 m tall and 15 m wide</b>"
+    ],
+    [
+     "Craft up to <b>140 t</b>, about <b>36 m tall and 28 m wide</b>"
+    ],
+    [
+     "<b>No mass or size limit</b>"
+    ]
+   ],
+   "tip": "A crewed Mun landing and return does not fit 18 t with the early parts (see the Complete builds page): level 2 is the usual upgrade before that mission."
+  },
+  {
+   "id": "sph",
+   "name": "Spaceplane Hangar",
+   "for": "Building planes for the runway (rockets built here launch from the runway too).",
+   "cost": [
+    0,
+    225000,
+    845000
+   ],
+   "lv": [
+    [
+     "Up to <b>30 parts</b> per craft",
+     "<b>No action groups</b>"
+    ],
+    [
+     "Up to <b>255 parts</b>",
+     "<b>Standard action groups</b>"
+    ],
+    [
+     "<b>No part limit</b>",
+     "<b>Custom action groups</b> 1 to 0"
+    ]
+   ],
+   "tip": "A separate building from the VAB with its own level. Leave it at level 1 until planes are your next project."
+  },
+  {
+   "id": "runway",
+   "name": "Runway",
+   "for": "Taking off: limits plane mass and size.",
+   "cost": [
+    0,
+    75000,
+    282000
+   ],
+   "lv": [
+    [
+     "Craft up to <b>18 t</b>, about <b>20 m long and 15 m wide</b>",
+     "A rough strip: take off and land gently"
+    ],
+    [
+     "Craft up to <b>140 t</b>, about <b>36 m long and 28 m wide</b>"
+    ],
+    [
+     "<b>No mass or size limit</b>"
+    ]
+   ],
+   "tip": "Small jets fit level 1. Spaceplanes that reach orbit are usually over 18 t, so they need level 2."
+  },
+  {
+   "id": "admin",
+   "name": "Administration",
+   "for": "Strategies that trade one currency for another.",
+   "cost": [
+    0,
+    150000,
+    563000
+   ],
+   "lv": [
+    [
+     "<b>1 strategy</b> at a time, committing up to <b>25%</b>"
+    ],
+    [
+     "<b>3 strategies</b>, up to <b>60%</b>"
+    ],
+    [
+     "<b>5 strategies</b>, up to <b>100%</b>"
+    ]
+   ],
+   "tip": "The last building to upgrade, and only if you use strategies. See Administration strategies in Mission 5."
+  }
+ ],
+ "missions": {
+  "space-center": [
+   [
+    "tracking",
+    2,
+    "help",
+    "Plan for it now: the first upgrade to buy, before or right after your first orbit."
+   ],
+   [
+    "mission",
+    2,
+    "help",
+    "Buy it with the Tracking Station: maneuver nodes need both."
+   ]
+  ],
+  "first-flight": [
+   [
+    "vab",
+    1,
+    "ok",
+    "30 parts is plenty for a first rocket."
+   ],
+   [
+    "pad",
+    1,
+    "ok",
+    "18 t and 20 m tall fits every early craft."
+   ],
+   [
+    "vab",
+    2,
+    "help",
+    "Optional: the Abort group and the other standard action groups."
+   ]
+  ],
+  "orbit": [
+   [
+    "tracking",
+    2,
+    "need",
+    "Ap and Pe markers in map view. Level 1 hides them, so you cannot see when the apoapsis reaches 80 km."
+   ],
+   [
+    "mission",
+    2,
+    "need",
+    "Maneuver nodes for the circularization burn (with Tracking Station level 2)."
+   ],
+   [
+    "astronaut",
+    2,
+    "help",
+    "EVA reports in orbit pay well early on; level 1 allows spacewalks only on Kerbin’s surface."
+   ],
+   [
+    "pad",
+    1,
+    "ok",
+    "An orbiter fits 18 t and 30 parts: see the level 1 Complete builds."
+   ]
+  ],
+  "mun-minmus": [
+   [
+    "tracking",
+    2,
+    "need",
+    "Patched conics: the Mun or Minmus encounter only shows on the map from level 2. Also a Communotron 16 cannot reach Minmus at level 1."
+   ],
+   [
+    "mission",
+    2,
+    "need",
+    "Maneuver nodes for the transfer burn."
+   ],
+   [
+    "astronaut",
+    2,
+    "need",
+    "EVA on the Mun or Minmus: the flag, the EVA report and the surface sample."
+   ],
+   [
+    "rnd",
+    2,
+    "need",
+    "Surface samples need level 2."
+   ],
+   [
+    "pad",
+    2,
+    "need",
+    "A crewed landing and return does not fit 18 t; a one-way probe or a tight Minmus lander does."
+   ],
+   [
+    "vab",
+    2,
+    "help",
+    "More than 30 parts for a lander with legs, lights and science."
+   ]
+  ],
+  "science-career": [
+   [
+    "mission",
+    2,
+    "need",
+    "7 active contracts instead of 2, so you can stack them on one flight."
+   ],
+   [
+    "rnd",
+    2,
+    "need",
+    "Tech nodes that cost 160 and 300 science, and surface samples."
+   ],
+   [
+    "astronaut",
+    2,
+    "help",
+    "EVA reports in space and over other bodies, a big early science source."
+   ],
+   [
+    "admin",
+    2,
+    "help",
+    "Only if you run more than one strategy."
+   ]
+  ],
+  "rendezvous": [
+   [
+    "tracking",
+    2,
+    "need",
+    "Ap, Pe, closest approach and node markers for the target."
+   ],
+   [
+    "mission",
+    2,
+    "need",
+    "Maneuver nodes for the catch-up burns."
+   ],
+   [
+    "astronaut",
+    2,
+    "need",
+    "The rescue: the stranded kerbal must EVA in orbit to board your craft."
+   ],
+   [
+    "vab",
+    2,
+    "help",
+    "Docking craft with RCS and ports soon pass 30 parts."
+   ]
+  ],
+  "spaceplanes": [
+   [
+    "sph",
+    1,
+    "ok",
+    "Small jets fit 30 parts."
+   ],
+   [
+    "runway",
+    1,
+    "ok",
+    "Up to 18 t; the level 1 strip is rough, so take off and land gently."
+   ],
+   [
+    "sph",
+    2,
+    "help",
+    "More than 30 parts, and the standard action groups (Gear, Brakes)."
+   ],
+   [
+    "runway",
+    2,
+    "need",
+    "Spaceplanes that reach orbit are usually over 18 t."
+   ]
+  ],
+  "interplanetary": [
+   [
+    "tracking",
+    3,
+    "help",
+    "A stronger link far from Kerbin and longer chains of encounters on the map."
+   ],
+   [
+    "pad",
+    2,
+    "need",
+    "Interplanetary craft are heavy; crewed ones often need level 3."
+   ],
+   [
+    "vab",
+    2,
+    "need",
+    "More than 30 parts; level 3 for big crewed ships."
+   ],
+   [
+    "rnd",
+    2,
+    "need",
+    "The Nerv and the bigger parts sit in the 160 and 300 science tiers."
+   ]
+  ],
+  "infrastructure": [
+   [
+    "rnd",
+    2,
+    "need",
+    "Fuel transfer between docked craft and tanks, for depots and mining."
+   ],
+   [
+    "tracking",
+    3,
+    "help",
+    "The strongest ground link for relays far out, and asteroid tracking."
+   ],
+   [
+    "vab",
+    3,
+    "help",
+    "Bases and relay carriers often pass 255 parts or need number-key groups."
+   ]
+  ],
+  "expert": [
+   [
+    "pad",
+    3,
+    "need",
+    "Eve return and Tylo landers are well over 140 t."
+   ],
+   [
+    "vab",
+    3,
+    "need",
+    "No part limit for big ships."
+   ],
+   [
+    "rnd",
+    3,
+    "need",
+    "The last tech tiers."
+   ]
+  ]
+ },
+ "sections": [
+  {
+   "id": "how",
+   "h": "How to upgrade a building",
+   "html": "<ol class=\"ks-steps\"><li>At the Space Center, <b>right-click the building</b> (left-click goes inside it). A window opens with its current level, what the next level adds and an <b>Upgrade</b> button showing the price.</li><li>Read the list of what changes, then click <b>Upgrade</b>. The funds are taken at once and the new level works straight away; the building’s look changes too.</li><li>If the button is greyed out, you do not have enough funds yet. Upgrades cannot be undone or sold back.</li></ol><ul><li>Each building upgrades one level at a time: level 1 to 2, then 2 to 3.</li><li>A building damaged by a crash shows a <b>Repair</b> button in the same right-click window; it works again once repaired.</li><li><b>How limits show up:</b> a rocket that is too heavy, too big or has too many parts is refused at launch with a message naming the limit. Locked features give no message at all: the Ap and Pe markers, maneuver nodes, the EVA button or the Action Groups button are simply missing. If something in this guide is missing in your game, check this page first.</li><li><b>Science and Sandbox:</b> every building starts at level 3, so none of this applies.</li></ul>"
+  },
+  {
+   "id": "glance",
+   "h": "At a glance: what each level unlocks",
+   "html": "<div class=\"ks-tw\"><table class=\"ks-t\"><thead><tr><th>Building</th><th>Level 1</th><th>Level 2</th><th>Level 3</th></tr></thead><tbody><tr><td><a href=\"#/facilities\" data-sec=\"Tracking Station\" onclick=\"return secGo(this)\">Tracking Station</a></td><td>Orbit lines only: no Ap and Pe markers, no encounters, no nodes</td><td>150,000: Ap and Pe, encounters (patched conics), nodes with Mission Control 2</td><td>563,000: longer predictions, asteroids and comets, strongest DSN</td></tr><tr><td><a href=\"#/facilities\" data-sec=\"Mission Control\" onclick=\"return secGo(this)\">Mission Control</a></td><td>2 contracts, no maneuver nodes</td><td>75,000: 7 contracts, maneuver nodes</td><td>282,000: no contract limit</td></tr><tr><td><a href=\"#/facilities\" data-sec=\"Astronaut Complex\" onclick=\"return secGo(this)\">Astronaut Complex</a></td><td>5 kerbals, EVA only on Kerbin’s surface</td><td>75,000: 12 kerbals, EVA anywhere, flags</td><td>282,000: no crew limit</td></tr><tr><td><a href=\"#/facilities\" data-sec=\"Research and Development\" onclick=\"return secGo(this)\">Research and Development</a></td><td>Nodes up to 90 science</td><td>451,000: nodes up to 300, surface samples, fuel transfer</td><td>1,690,000: every node</td></tr><tr><td><a href=\"#/facilities\" data-sec=\"Vehicle Assembly Building\" onclick=\"return secGo(this)\">Vehicle Assembly Building</a></td><td>30 parts, no action groups</td><td>225,000: 255 parts, standard groups</td><td>845,000: no part limit, custom groups</td></tr><tr><td><a href=\"#/facilities\" data-sec=\"Launch Pad\" onclick=\"return secGo(this)\">Launch Pad</a></td><td>18 t, 20 m tall</td><td>75,000: 140 t, 36 m tall</td><td>282,000: no limit</td></tr><tr><td><a href=\"#/facilities\" data-sec=\"Spaceplane Hangar\" onclick=\"return secGo(this)\">Spaceplane Hangar</a></td><td>30 parts, no action groups</td><td>225,000: 255 parts, standard groups</td><td>845,000: no part limit, custom groups</td></tr><tr><td><a href=\"#/facilities\" data-sec=\"Runway\" onclick=\"return secGo(this)\">Runway</a></td><td>18 t, 20 m long</td><td>75,000: 140 t, 36 m long</td><td>282,000: no limit</td></tr><tr><td><a href=\"#/facilities\" data-sec=\"Administration\" onclick=\"return secGo(this)\">Administration</a></td><td>1 strategy, 25%</td><td>150,000: 3 strategies, 60%</td><td>563,000: 5 strategies, 100%</td></tr></tbody></table></div><p class=\"ks-note\">Prices in funds. Every building to level 2 costs 1,501,000 funds in all, and from level 2 to level 3 another 5,634,000. The upgrade menu shows the exact price in your game.</p>"
+  },
+  {
+   "id": "order",
+   "h": "Recommended upgrade order",
+   "html": "<ol class=\"ks-steps\"><li><b>Tracking Station to level 2</b> (150,000). <i>Before or right after your first orbit (Mission 3).</i> Shows the Ap and Pe markers and, with Mission Control, gives maneuver nodes. Without it, circularizing is guesswork.</li><li><b>Mission Control to level 2</b> (75,000). <i>At the same time.</i> Maneuver nodes, and 7 contracts instead of 2: more money from every flight.</li><li><b>Astronaut Complex to level 2</b> (75,000). <i>Before any rescue or EVA in orbit.</i> Spacewalks anywhere, EVA reports in space (good early science), rescues and flags.</li><li><b>Launch Pad to level 2</b> (75,000). <i>Before a crewed Mun landing (Mission 4).</i> 140 t instead of 18 t: room for a lander, its fuel and the trip home.</li><li><b>Vehicle Assembly Building to level 2</b> (225,000). <i>With the Launch Pad.</i> 255 parts instead of 30, and the standard action groups (Abort, Gear, Lights).</li><li><b>Research and Development to level 2</b> (451,000). <i>When the 160 science nodes are greyed out.</i> Unlocks the middle of the tech tree, surface samples and fuel transfer.</li><li><b>Spaceplane Hangar to level 2</b> (225,000). <i>When you start building bigger planes (Mission 7).</i> Only needed for planes over 30 parts.</li><li><b>Runway to level 2</b> (75,000). <i>With the hangar.</i> Planes over 18 t, including most spaceplanes.</li><li><b>Tracking Station to level 3</b> (563,000). <i>Before interplanetary probes (Mission 8).</i> A stronger ground link far from Kerbin, longer flyby chains, asteroids and comets.</li><li><b>Vehicle Assembly Building to level 3</b> (845,000). <i>When 255 parts or the standard groups feel tight.</i> No part limit and number-key action groups.</li><li><b>Launch Pad to level 3</b> (282,000). <i>When a rocket passes 140 t.</i> No mass limit.</li><li><b>Research and Development to level 3</b> (1,690,000). <i>When the 550 science nodes are next.</i> The rest of the tech tree.</li><li><b>Mission Control to level 3</b> (282,000). <i>Whenever money allows.</i> No contract limit.</li><li><b>Astronaut Complex to level 3</b> (282,000). <i>When you need more than 12 kerbals.</i> No crew limit.</li><li><b>Administration to level 2</b> (150,000). <i>Only if you run strategies.</i> More strategies and a bigger share.</li></ol><p class=\"ks-note\">The first five come to 600,000 funds and cover everything up to a crewed Mun landing. Tracking Station and Mission Control together (225,000) make the biggest difference to learning, which is why they come first. Each mission’s page opens with a box listing the upgrades it needs.</p>"
+  },
+  {
+   "id": "tracking",
+   "h": "Tracking Station",
+   "html": "<p>Map view, orbit predictions and the strength of the ground antennas (the DSN).</p><div class=\"ks-faclv\"><div class=\"ks-faclv-c\"><div class=\"ks-eyebrow\" style=\"margin:0\">Level 1</div><div class=\"ks-faclv-cost\">free (starting level)</div><ul><li>Map view draws your orbit line, but in 1.12 it <b>hides the Ap and Pe markers</b> and their heights</li><li><b>No patched conics:</b> map view does not show what happens after you enter another body’s sphere of influence, so a Mun or Minmus encounter does not appear</li><li><b>No maneuver nodes</b> (they need level 2 here and Mission Control level 2)</li><li>Ground antennas (DSN) at 2 Gm: a Communotron 16 reaches about 31,600 km from Kerbin. That covers the Mun but not Minmus</li><li>No tracking of unknown objects (asteroids and comets)</li></ul></div><div class=\"ks-faclv-c\"><div class=\"ks-eyebrow\" style=\"margin:0\">Level 2</div><div class=\"ks-faclv-cost\">150,000 funds</div><ul><li><b>Ap and Pe markers</b> and their heights in map view</li><li><b>Patched conics</b>, two steps ahead: encounters with the Mun, Minmus and other bodies show on the map, with the orbit after them</li><li><b>Maneuver nodes</b>, together with Mission Control level 2</li><li>DSN at 50 Gm: a Communotron 16 reaches about 158,100 km (Minmus and the whole Kerbin system), a Communotron 88-88 about 71 Gm (71 million km)</li><li>Can track a few unknown objects (up to 8)</li></ul></div><div class=\"ks-faclv-c\"><div class=\"ks-eyebrow\" style=\"margin:0\">Level 3</div><div class=\"ks-faclv-cost\">563,000 funds</div><ul><li>Patched conics four steps ahead: chains of flybys and gravity assists show in full</li><li>Discovers and tracks asteroids and comets without limit (asteroid and comet contracts)</li><li>DSN at 250 Gm: a Communotron 88-88 reaches about 158 Gm (158 million km), enough for Jool and Eeloo, and probes with smaller antennas get a stronger link everywhere</li></ul></div></div><div class=\"ks-callout\"><b>When to upgrade</b>The first upgrade most players should buy. Level 1 makes reaching orbit guesswork (no Ap or Pe markers) and makes Mun transfers nearly impossible (no encounters, no nodes).</div>"
+  },
+  {
+   "id": "mission",
+   "h": "Mission Control",
+   "html": "<p>Contracts, and flight planning (maneuver nodes).</p><div class=\"ks-faclv\"><div class=\"ks-faclv-c\"><div class=\"ks-eyebrow\" style=\"margin:0\">Level 1</div><div class=\"ks-faclv-cost\">free (starting level)</div><ul><li>Up to <b>2 active contracts</b> at once</li><li><b>No maneuver nodes</b>, even with an upgraded Tracking Station</li></ul></div><div class=\"ks-faclv-c\"><div class=\"ks-eyebrow\" style=\"margin:0\">Level 2</div><div class=\"ks-faclv-cost\">75,000 funds</div><ul><li>Up to <b>7 active contracts</b>, so one flight can finish several at once</li><li><b>Flight planning: maneuver nodes</b> (with Tracking Station level 2)</li></ul></div><div class=\"ks-faclv-c\"><div class=\"ks-eyebrow\" style=\"margin:0\">Level 3</div><div class=\"ks-faclv-cost\">282,000 funds</div><ul><li><b>No limit</b> on active contracts</li></ul></div></div><div class=\"ks-callout\"><b>When to upgrade</b>Cheap and pays for itself: 7 contracts instead of 2 means far more income per flight, and maneuver nodes need it.</div>"
+  },
+  {
+   "id": "astronaut",
+   "h": "Astronaut Complex",
+   "html": "<p>Hiring kerbals, and what they may do on spacewalks (EVA).</p><div class=\"ks-faclv\"><div class=\"ks-faclv-c\"><div class=\"ks-eyebrow\" style=\"margin:0\">Level 1</div><div class=\"ks-faclv-cost\">free (starting level)</div><ul><li>Up to <b>5 kerbals</b> on active duty</li><li><b>EVA only when landed or splashed down on Kerbin.</b> No spacewalks in flight, in orbit or on other bodies, so no EVA reports in space, no rescues and no flags away from home</li></ul></div><div class=\"ks-faclv-c\"><div class=\"ks-eyebrow\" style=\"margin:0\">Level 2</div><div class=\"ks-faclv-cost\">75,000 funds</div><ul><li>Up to <b>12 kerbals</b></li><li><b>EVA anywhere:</b> spacewalks in orbit, EVA reports in space, rescues, walking on the Mun</li><li><b>Planting flags</b> on other bodies</li></ul></div><div class=\"ks-faclv-c\"><div class=\"ks-eyebrow\" style=\"margin:0\">Level 3</div><div class=\"ks-faclv-cost\">282,000 funds</div><ul><li><b>No limit</b> on kerbals</li><li>EVA clambering (climbing up onto ledges and parts), according to the game’s facility values: check this in your game</li></ul></div></div><div class=\"ks-callout\"><b>When to upgrade</b>Each new hire costs more than the last, so rescue contracts (free kerbals) are worth taking. Buy level 2 before any rescue, any EVA report in orbit and your first landing away from Kerbin.</div>"
+  },
+  {
+   "id": "rnd",
+   "h": "Research and Development",
+   "html": "<p>The tech tree, surface samples and moving fuel between parts.</p><div class=\"ks-faclv\"><div class=\"ks-faclv-c\"><div class=\"ks-eyebrow\" style=\"margin:0\">Level 1</div><div class=\"ks-faclv-cost\">free (starting level)</div><ul><li>Tech tree nodes up to <b>90 science</b> each (the first four tiers)</li><li><b>No surface samples</b></li><li>No fuel transfer between parts in flight</li></ul></div><div class=\"ks-faclv-c\"><div class=\"ks-eyebrow\" style=\"margin:0\">Level 2</div><div class=\"ks-faclv-cost\">451,000 funds</div><ul><li>Tech tree nodes up to <b>300 science</b> each (tiers that cost 160 and 300)</li><li><b>Surface samples</b> (away from Kerbin you also need Astronaut Complex level 2 to step outside)</li><li><b>Fuel and resource transfer</b> between parts and docked craft (right-click a tank, hold Alt and right-click another)</li></ul></div><div class=\"ks-faclv-c\"><div class=\"ks-eyebrow\" style=\"margin:0\">Level 3</div><div class=\"ks-faclv-cost\">1,690,000 funds</div><ul><li><b>Every node</b> in the tree, including the 550 and 1,000 science tiers</li></ul></div></div><div class=\"ks-callout\"><b>When to upgrade</b>The most expensive building. You meet the 90 science limit around your first Mun trips: the tier 5 nodes (160 science) are greyed out until level 2.</div>"
+  },
+  {
+   "id": "vab",
+   "h": "Vehicle Assembly Building",
+   "html": "<p>Building rockets for the launch pad.</p><div class=\"ks-faclv\"><div class=\"ks-faclv-c\"><div class=\"ks-eyebrow\" style=\"margin:0\">Level 1</div><div class=\"ks-faclv-cost\">free (starting level)</div><ul><li>Up to <b>30 parts</b> per craft</li><li><b>No action groups</b>: everything is staged or right-clicked</li></ul></div><div class=\"ks-faclv-c\"><div class=\"ks-eyebrow\" style=\"margin:0\">Level 2</div><div class=\"ks-faclv-cost\">225,000 funds</div><ul><li>Up to <b>255 parts</b></li><li><b>Standard action groups</b> can be set: Gear, Lights, Brakes, Abort, SAS, RCS</li></ul></div><div class=\"ks-faclv-c\"><div class=\"ks-eyebrow\" style=\"margin:0\">Level 3</div><div class=\"ks-faclv-cost\">845,000 funds</div><ul><li><b>No part limit</b></li><li><b>Custom action groups</b> 1 to 0 on the number keys (for example run every experiment with one key)</li></ul></div></div><div class=\"ks-callout\"><b>When to upgrade</b>The VAB limits parts; the Launch Pad limits mass and size. Upgrade both together, or the cheaper one still holds you back.</div>"
+  },
+  {
+   "id": "pad",
+   "h": "Launch Pad",
+   "html": "<p>Launching rockets: limits mass and size.</p><div class=\"ks-faclv\"><div class=\"ks-faclv-c\"><div class=\"ks-eyebrow\" style=\"margin:0\">Level 1</div><div class=\"ks-faclv-cost\">free (starting level)</div><ul><li>Craft up to <b>18 t</b>, about <b>20 m tall and 15 m wide</b></li></ul></div><div class=\"ks-faclv-c\"><div class=\"ks-eyebrow\" style=\"margin:0\">Level 2</div><div class=\"ks-faclv-cost\">75,000 funds</div><ul><li>Craft up to <b>140 t</b>, about <b>36 m tall and 28 m wide</b></li></ul></div><div class=\"ks-faclv-c\"><div class=\"ks-eyebrow\" style=\"margin:0\">Level 3</div><div class=\"ks-faclv-cost\">282,000 funds</div><ul><li><b>No mass or size limit</b></li></ul></div></div><div class=\"ks-callout\"><b>When to upgrade</b>A crewed Mun landing and return does not fit 18 t with the early parts (see the Complete builds page): level 2 is the usual upgrade before that mission.</div>"
+  },
+  {
+   "id": "sph",
+   "h": "Spaceplane Hangar",
+   "html": "<p>Building planes for the runway (rockets built here launch from the runway too).</p><div class=\"ks-faclv\"><div class=\"ks-faclv-c\"><div class=\"ks-eyebrow\" style=\"margin:0\">Level 1</div><div class=\"ks-faclv-cost\">free (starting level)</div><ul><li>Up to <b>30 parts</b> per craft</li><li><b>No action groups</b></li></ul></div><div class=\"ks-faclv-c\"><div class=\"ks-eyebrow\" style=\"margin:0\">Level 2</div><div class=\"ks-faclv-cost\">225,000 funds</div><ul><li>Up to <b>255 parts</b></li><li><b>Standard action groups</b></li></ul></div><div class=\"ks-faclv-c\"><div class=\"ks-eyebrow\" style=\"margin:0\">Level 3</div><div class=\"ks-faclv-cost\">845,000 funds</div><ul><li><b>No part limit</b></li><li><b>Custom action groups</b> 1 to 0</li></ul></div></div><div class=\"ks-callout\"><b>When to upgrade</b>A separate building from the VAB with its own level. Leave it at level 1 until planes are your next project.</div>"
+  },
+  {
+   "id": "runway",
+   "h": "Runway",
+   "html": "<p>Taking off: limits plane mass and size.</p><div class=\"ks-faclv\"><div class=\"ks-faclv-c\"><div class=\"ks-eyebrow\" style=\"margin:0\">Level 1</div><div class=\"ks-faclv-cost\">free (starting level)</div><ul><li>Craft up to <b>18 t</b>, about <b>20 m long and 15 m wide</b></li><li>A rough strip: take off and land gently</li></ul></div><div class=\"ks-faclv-c\"><div class=\"ks-eyebrow\" style=\"margin:0\">Level 2</div><div class=\"ks-faclv-cost\">75,000 funds</div><ul><li>Craft up to <b>140 t</b>, about <b>36 m long and 28 m wide</b></li></ul></div><div class=\"ks-faclv-c\"><div class=\"ks-eyebrow\" style=\"margin:0\">Level 3</div><div class=\"ks-faclv-cost\">282,000 funds</div><ul><li><b>No mass or size limit</b></li></ul></div></div><div class=\"ks-callout\"><b>When to upgrade</b>Small jets fit level 1. Spaceplanes that reach orbit are usually over 18 t, so they need level 2.</div>"
+  },
+  {
+   "id": "admin",
+   "h": "Administration",
+   "html": "<p>Strategies that trade one currency for another.</p><div class=\"ks-faclv\"><div class=\"ks-faclv-c\"><div class=\"ks-eyebrow\" style=\"margin:0\">Level 1</div><div class=\"ks-faclv-cost\">free (starting level)</div><ul><li><b>1 strategy</b> at a time, committing up to <b>25%</b></li></ul></div><div class=\"ks-faclv-c\"><div class=\"ks-eyebrow\" style=\"margin:0\">Level 2</div><div class=\"ks-faclv-cost\">150,000 funds</div><ul><li><b>3 strategies</b>, up to <b>60%</b></li></ul></div><div class=\"ks-faclv-c\"><div class=\"ks-eyebrow\" style=\"margin:0\">Level 3</div><div class=\"ks-faclv-cost\">563,000 funds</div><ul><li><b>5 strategies</b>, up to <b>100%</b></li></ul></div></div><div class=\"ks-callout\"><b>When to upgrade</b>The last building to upgrade, and only if you use strategies. See Administration strategies in Mission 5.</div>"
+  },
+  {
+   "id": "nolevel2",
+   "h": "Reaching orbit before the Tracking Station upgrade",
+   "html": "<p>Until the Tracking Station and Mission Control reach level 2, you can still reach orbit:</p><ol class=\"ks-steps\"><li>Fly the gravity turn as usual and keep burning until the far side of the orbit line in map view (<kbd>M</kbd>) is well clear of Kerbin, then cut the engine. Without the Ap marker this is a judgment call: a little high is safer than too low.</li><li>Coast up and watch the altitude readout at the top of the screen. When it stops rising (a few seconds of no change), you are at the apoapsis.</li><li>Point prograde and burn until the orbit line is a full loop around Kerbin that stays well above the surface everywhere.</li></ol><p class=\"ks-note\">Some players report that the orbit panel opened from the purple button at the lower left of map view still shows the Ap and Pe heights at level 1. Check yours. Either way, level 2 makes this easy, and maneuver nodes need it.</p>"
+  }
+ ]
+};
+</script>
 <script data-file="js/physics.js">
 // Orbital mechanics for the tools. Units: meters, seconds, kilograms, m/s. Two-body, patched conics, circular-orbit Hohmann transfers unless noted.
 var PHYS = (function () {
@@ -19728,7 +20296,7 @@ function route() {
   document.title = (out.title ? out.title + ' · ' : '') + 'Kerbal Flight School';
   if (out.after) out.after();
   // Reading tables (missions, throttle page) become labeled cards on narrow phones
-  if (v === 'learn' || v === 'throttle' || v === 'contracts') main.querySelectorAll('table.ks-t').forEach(function (t) {
+  if (v === 'learn' || v === 'throttle' || v === 'contracts' || v === 'facilities') main.querySelectorAll('table.ks-t').forEach(function (t) {
     var hs = t.querySelectorAll('thead th'); if (hs.length < 3) return;
     t.classList.add('ks-stack'); t.querySelectorAll('tbody tr').forEach(function (r) { r.querySelectorAll('td').forEach(function (td, i) { if (hs[i]) td.setAttribute('data-label', hs[i].textContent); }); });
   });
@@ -19752,6 +20320,7 @@ VIEWS.home = function () {
   html += '<h2>Explore</h2><div class="ks-tiles" style="margin-bottom:18px">' +
     tile('#/bodies', '🪐', 'Planets and moons', 'Gravity, atmosphere, low orbit and landing costs for all 17 bodies') +
     tile('#/throttle', '🎚️', 'Throttle and fuel loads', 'When to use full or partial throttle and tanks, and why') +
+    tile('#/facilities', '🏗️', 'Space Center upgrades', 'What every building unlocks at levels 1, 2 and 3, and what to buy first') +
     tile('#/contracts', '📋', 'Career contracts', 'Which contracts to take and how to finish each type') +
     tile('#/builds', '🔧', 'Example builds', 'Three worked builds for each flight, with part settings') +
     tile('#/complete', '🧱', 'Complete builds', 'Drawings, part lists and staging, by Career facility level') +
@@ -19785,6 +20354,7 @@ VIEWS.mission = function (id) {
   var html = crumb([['Home', '#/'], ['Learn', '#/learn'], ['Mission ' + m.n, '']]);
   html += '<div class="ks-mhead"><span class="n" aria-hidden="true">' + m.n + '</span><div><div class="ks-eyebrow" style="margin:0">Mission ' + m.n + ' of ' + KFS.missions.length + ' · ' + esc(m.level) + '</div><h1>' + esc(m.title) + '</h1></div></div>';
   html += '<div class="ks-callout ok"><b>Goal</b>' + esc(m.goal) + '</div>';
+  html += facBox(m);
   if (m.diag) html += diagram(m.diag);
   m.sections.forEach(function (s) { html += '<section class="ks-sec"><h2>' + esc(s.h) + '</h2>' + (s.diag ? diagram(s.diag) : '') + s.html + '</section>'; });
   var ex = (KFS.missionExtras || {})[m.id] || {};
@@ -20099,6 +20669,23 @@ VIEWS.contracts = function () {
   html += '<div class="ks-row"><button type="button" class="btn" onclick="nav(\'#/learn/5\')">Mission 5: Science and Career</button><button type="button" class="btn" onclick="nav(\'#/learn/6\')">Mission 6: the rescue walkthrough</button></div>';
   return { html: html, title: 'Career contracts' };
 };
+// ── Space Center upgrades ──
+VIEWS.facilities = function () {
+  var F = KFS.facilities, html = crumb([['Home', '#/'], ['Space Center upgrades', '']]) + '<h1>Space Center upgrades</h1><p class="ks-lead">' + esc(F.lead) + '</p>';
+  html += '<nav class="ks-keyjump" aria-label="Jump to a section">' + F.sections.map(function (s) { return '<button type="button" class="ks-chip" onclick="kyJump(\'' + s.id + '\')">' + esc(s.h) + '</button>'; }).join('') + '</nav>';
+  F.sections.forEach(function (s) { html += '<section class="ks-sec ks-keysec" id="ky-' + s.id + '"><h2>' + esc(s.h) + '</h2>' + s.html + '</section>'; });
+  html += '<div class="ks-row"><button type="button" class="btn" onclick="nav(\'#/learn/1\')">Mission 1: the Space Center</button><button type="button" class="btn" onclick="nav(\'#/learn/3\')">Mission 3: Reaching orbit</button><button type="button" class="btn" onclick="nav(\'#/complete\')">Complete builds by level</button></div>';
+  return { html: html, title: 'Space Center upgrades' };
+};
+// The box at the top of each mission: which building levels it needs in Career, linked to the upgrades page.
+function facBox(m) {
+  var F = KFS.facilities, list = F && F.missions[m.id]; if (!list || !list.length) return '';
+  var B = {}, tag = { need: 'Needed', help: 'Helps', ok: 'Level 1 is enough' };
+  F.buildings.forEach(function (b) { B[b.id] = b; });
+  var items = list.map(function (x) { var b = B[x[0]], cost = b.cost[x[1] - 1];
+    return '<li><span class="ks-factag ks-factag-' + x[2] + '">' + tag[x[2]] + '</span> <a href="#/facilities" data-sec="' + esc(b.name) + '" onclick="return secGo(this)">' + esc(b.name) + ' level ' + x[1] + '</a>' + (cost && x[2] !== 'ok' ? ' (' + cost.toLocaleString('en-US') + ' funds)' : '') + ': ' + esc(x[3]) + '</li>'; }).join('');
+  return '<div class="ks-callout warn ks-facbox"><b>Space Center upgrades for this mission (Career)</b><ul>' + items + '</ul><p class="ks-note" style="margin:6px 0 0">Upgrade a building by right-clicking it at the Space Center. <a href="#/facilities">Every level, its cost and the recommended order</a>. Science and Sandbox start with every building at level 3.</p></div>';
+}
 // ── Example builds ──
 function bdLinks(n) { var sc = ((KFS.builds || {}).scenarios || []).filter(function (s) { return s.mission === n; }); return sc.length ? '<p class="ks-note ks-noprint" style="margin-bottom:0">More example builds, three for each flight: ' + sc.map(function (s) { return '<a href="#/builds/' + s.id + '">' + esc(s.title) + '</a>'; }).join(', ') + '.</p>' : ''; }
 function bdBuild(b, sid) {
@@ -20232,7 +20819,7 @@ var SR = null, SRHITS = [];
 function srPages() {
   var p = [];
   KFS.missions.forEach(function (m) { p.push(['#/learn/' + m.n, 'mission', String(m.n)]); });
-  p.push(['#/builds', 'builds', null], ['#/complete', 'complete', null], ['#/contracts', 'contracts', null], ['#/throttle', 'throttle', null], ['#/keys', 'keys', null], ['#/glossary', 'glossary', null]);
+  p.push(['#/builds', 'builds', null], ['#/complete', 'complete', null], ['#/facilities', 'facilities', null], ['#/contracts', 'contracts', null], ['#/throttle', 'throttle', null], ['#/keys', 'keys', null], ['#/glossary', 'glossary', null]);
   TOOLS.forEach(function (t) { p.push(['#/tools/' + t.id, 'tool', t.id]); });
   p.push(['#/bodies', 'bodies', null]);
   KFS.bodies.forEach(function (b) { p.push(['#/bodies/' + b.id, 'body', b.id]); });
